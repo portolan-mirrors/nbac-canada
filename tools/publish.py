@@ -65,7 +65,8 @@ CONTENT_TYPES = {
     ".jpeg": "image/jpeg",
     ".webp": "image/webp",
     ".svg": "image/svg+xml",
-    ".tif": "image/tiff; application=geotiff",
+    # Every GeoTIFF this catalog publishes is a COG (tools/build_data.py).
+    ".tif": "image/tiff; application=geotiff; profile=cloud-optimized",
     ".tiff": "image/tiff; application=geotiff",
     ".laz": "application/vnd.laszip",
     ".xml": "application/xml",
