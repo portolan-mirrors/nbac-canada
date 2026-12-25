@@ -15,7 +15,7 @@ the Natural Resources Canada, Canadian Forest Service (Northern Forestry Centre)
 It is UInt16 in EPSG:3978 (NAD83 / Canada Atlas Lambert, metres), nodata 65535. NRCan's
 250 m version of the same raster (`NBAC_MRB_<date>_250m.zip` in the
 [CWFIS folder](https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/)) is not mirrored: it covers the same area at a coarser cell, and
-map clients drew it in place of the 30 m raster. The COG is the collection's own `data`
+map clients drew it in place of the 30 m raster ([nbac-canada#1](https://github.com/portolan-mirrors/nbac-canada/issues/1)). The COG is the collection's own `data`
 asset (a single-file collection), so there is no item and no `items.parquet`.
 
 ## Quickstart
