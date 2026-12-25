@@ -3,7 +3,7 @@
   "name": "Most recent burn by decade",
   "metadata": {
     "portolan:collection": "most-recent-burn",
-    "description": "Decade of the most recent burn from the 1 km RGBA overview (1970s #440154, 1980s #414487, 1990s #2a788e, 2000s #22a884, 2010s #7ad151, 2020s #fde725); transparent where NBAC maps no fire. Needs maplibre-cog-protocol for cog:// sources."
+    "description": "Decade of the most recent burn from the RGBA overview (Web Mercator, about 1.2 km) (1970s #440154, 1980s #414487, 1990s #2a788e, 2000s #22a884, 2010s #7ad151, 2020s #fde725); transparent where NBAC maps no fire. Needs maplibre-cog-protocol for cog:// sources."
   },
   "sources": {
     "most-recent-burn": {

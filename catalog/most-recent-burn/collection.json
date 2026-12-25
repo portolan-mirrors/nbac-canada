@@ -140,34 +140,34 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 29652,
-      "file:checksum": "1220cd1fedb3482d542d13a1ddeb9d9fb8eba83eec0a77c5680217214a988738b3e4"
+      "file:size": 29959,
+      "file:checksum": "122066990ec22ee54a0ea9e5d648825b5299c9764421e18e3ab3d218716f4401c722"
     },
     "overview": {
       "href": "./overview.tif",
       "type": "image/tiff; application=geotiff; profile=cloud-optimized",
-      "title": "Overview: most recent burn by decade, 1 km RGBA COG",
-      "description": "Derived by this mirror from the 250 m raster (nearest neighbour to 1 km), one colour per decade of the most recent burn; transparent where NBAC maps no fire. For display only.",
+      "title": "Overview: most recent burn by decade, RGBA COG (Web Mercator, about 1.2 km)",
+      "description": "Derived by this mirror from the 250 m raster (nearest neighbour to 1 km, then to Web Mercator at zoom 7, about 1.2 km, on the GoogleMapsCompatible grid), one colour per decade of the most recent burn; transparent where NBAC maps no fire. For display only.",
       "roles": [
         "visual",
         "overview"
       ],
       "start_datetime": "1972-01-01T00:00:00Z",
       "end_datetime": "2026-12-31T23:59:59Z",
-      "file:size": 1177563,
-      "file:checksum": "122091091f452e892b0a096f9e5d22c88187751e66e3fe67bfe841becb77e252b490",
-      "proj:code": "EPSG:3978",
+      "file:size": 2477997,
+      "file:checksum": "1220d748802778532bcd9b9b6098b843bdaa941001d94b042abf95707cbae258cc45",
+      "proj:code": "EPSG:3857",
       "proj:shape": [
-        3459,
-        5306
+        7168,
+        11264
       ],
       "proj:transform": [
-        1000.0,
+        1222.99245256282,
         0.0,
-        -2307184.843699999,
+        -16906647.664228424,
         0.0,
-        -1000.1445504481063,
-        2764588.4475999996
+        -1222.99245256282,
+        12836528.782099359
       ],
       "bands": [
         {
@@ -175,9 +175,9 @@
           "data_type": "uint8",
           "statistics": {
             "maximum": 253.0,
-            "mean": 7.8938,
+            "mean": 4.5004,
             "minimum": 0.0,
-            "stddev": 37.6994
+            "stddev": 28.6273
           }
         },
         {
@@ -185,9 +185,9 @@
           "data_type": "uint8",
           "statistics": {
             "maximum": 231.0,
-            "mean": 10.1521,
+            "mean": 5.8252,
             "minimum": 0.0,
-            "stddev": 43.0284
+            "stddev": 32.9229
           }
         },
         {
@@ -195,9 +195,9 @@
           "data_type": "uint8",
           "statistics": {
             "maximum": 142.0,
-            "mean": 5.8746,
+            "mean": 3.4145,
             "minimum": 0.0,
-            "stddev": 25.0697
+            "stddev": 19.3614
           }
         },
         {
@@ -205,9 +205,9 @@
           "data_type": "uint8",
           "statistics": {
             "maximum": 255.0,
-            "mean": 16.115,
+            "mean": 9.308,
             "minimum": 0.0,
-            "stddev": 62.0454
+            "stddev": 47.8215
           }
         }
       ]
@@ -216,13 +216,13 @@
       "href": "./styles/decade.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Most recent burn by decade",
-      "description": "Decade of the most recent burn from the 1 km RGBA overview (1970s #440154, 1980s #414487, 1990s #2a788e, 2000s #22a884, 2010s #7ad151, 2020s #fde725); transparent where NBAC maps no fire. Needs maplibre-cog-protocol for cog:// sources.",
+      "description": "Decade of the most recent burn from the RGBA overview (Web Mercator, about 1.2 km) (1970s #440154, 1980s #414487, 1990s #2a788e, 2000s #22a884, 2010s #7ad151, 2020s #fde725); transparent where NBAC maps no fire. Needs maplibre-cog-protocol for cog:// sources.",
       "roles": [
         "style",
         "default"
       ],
-      "file:size": 1001,
-      "file:checksum": "12206fd1d6b4926fc69491398311f2fbc9462418e5f265945591418875ec6b12a8f0"
+      "file:size": 1025,
+      "file:checksum": "1220724eb7f6a2140af054499a436a9bb6ce72cef57e9fe9a3f6b649a1ce2843ecab"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -232,8 +232,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 165207,
-      "file:checksum": "1220f482d95165f1bc70776716916611f8134edb37e068cf2537d7beeb661bb2d5ea"
+      "file:size": 165117,
+      "file:checksum": "122064d30443c92edaf1163922cba8a9ad2e046cbb581ecc6aaa239e5917c7caf092"
     },
     "mrb-metadata": {
       "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/METADATA_EN_NBAC_MRB_Dataset_71e65a89-8f05-416d-bb46-c619f1654fc1.pdf",

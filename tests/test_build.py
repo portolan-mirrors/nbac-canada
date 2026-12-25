@@ -227,6 +227,9 @@ with tempfile.TemporaryDirectory(prefix="nbac 'test ") as tmp:
     check(rep["min"] == 1975 and rep["max"] == 2026, "the report has the year range")
     ov = bd.build_overview(out)
     check(ov["band_stats"][3]["maximum"] == 255, "the overview has an alpha band")
+    with rasterio.open(out / nbac.MRB / "overview.tif") as o:
+        check(o.crs.to_epsg() == 3857 and ov["crs"] == "EPSG:3857",
+              "the overview is Web Mercator, as maplibre-cog-protocol needs")
     check(not list(out.rglob("*.aux.xml")), "no GDAL .aux.xml sidecar is left beside the outputs")
     m2 = t / "m2"
     m2.mkdir()

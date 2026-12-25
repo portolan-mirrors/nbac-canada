@@ -7,9 +7,10 @@ collection's bbox to 3:2 in Web Mercator and draws the default style over
 the local PMTiles on the Esri World Light Gray canvas. Gate 1: a probe with
 no basemap must differ from a blank render and be at least 15% larger.
 
-The raster collection has no MapLibre style (MapLibre cannot read a COG), so
-its thumbnail is the RGBA overview COG warped to the same Web Mercator frame
-with rasterio and composited over the same basemap render. Its Gate 1: at
+The raster collection's default style reads the RGBA overview COG through
+maplibre-cog-protocol, which chiitiler does not load, so its thumbnail is the
+same overview warped to the same Web Mercator frame with rasterio and
+composited over the same basemap render. Its Gate 1: at
 least 0.5% of the pixels carry data colour. Only a render that passes
 replaces the thumbnail; otherwise the previous image stays and the script
 exits 1. Gate 2, looking at the image, stays a person's or an agent's job.

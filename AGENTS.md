@@ -30,13 +30,13 @@ to NRCan's or the Government of Canada's logos, so the catalog icon is drawn by
 | `tools/build_report.json` | `tools/build_data.py` (counts, content hashes, extents, value counts, source sha256) |
 | `tools/upstream.json` | `tools/sync.py` (what the last probe saw in the CWFIS listing) |
 | `tools/fields.json` | `tools/fields.py` (NRCan's attribute definitions from a zip's `.shp.xml`) |
-| `catalog/**/*.json`, `catalog/**/README.md`, `catalog/burned-areas/styles/*.json`, `catalog/burned-areas/<decade>/AGENTS.md` | `tools/make_catalog.py` |
+| `catalog/**/*.json`, `catalog/**/README.md`, `catalog/*/styles/*.json`, `catalog/burned-areas/<decade>/AGENTS.md` | `tools/make_catalog.py` |
 | `catalog/*/thumbnail.png` | `tools/thumbnail.py` (chiitiler) |
 | `catalog/_assets/icon.png` | `tools/icon.py` |
 
 The root and collection `AGENTS.md` files are hand-written. Every claim in them is quoted
 from NRCan's metadata or measured with the query beside it. `tests/test_queries.py` runs
-every SQL block and every `<!-- claim-check: ... -->` in `catalog/**/*.md`.
+every SQL and Python block and every `<!-- claim-check: ... -->` in `catalog/**/*.md`.
 
 ### Rebuild by hand
 

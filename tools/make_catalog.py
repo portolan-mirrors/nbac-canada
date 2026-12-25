@@ -300,7 +300,7 @@ def mrb_style_assets(cdir: Path) -> dict:
     of the most recent burn). MapLibre reads it through maplibre-cog-protocol,
     which needs an absolute cog:// URL."""
     legend = ", ".join(f"{lo}s {c}" for lo, c in nbac.MRB_DECADES)
-    desc = (f"Decade of the most recent burn from the 1 km RGBA overview ({legend}); "
+    desc = (f"Decade of the most recent burn from the RGBA overview (Web Mercator, about 1.2 km) ({legend}); "
             "transparent where NBAC maps no fire. Needs maplibre-cog-protocol for cog:// sources.")
     obj = {
         "version": 8, "name": "Most recent burn by decade",
@@ -371,6 +371,14 @@ def table_columns(cols: list) -> list[dict]:
 
 
 # --- burned-areas ----------------------------------------------------------------------
+def item_updated(old: dict, info: dict, up: dict) -> str:
+    """When the item's data last changed: kept while its data file's checksum
+    is the same, else the sync that published the new file."""
+    prev = old.get("properties", {}).get("updated")
+    same = old.get("assets", {}).get("data", {}).get("file:checksum") == info.get("file:checksum")
+    return prev if prev and same else up.get("data_synced") or up["synced"]
+
+
 def year_item(y: int, r: dict, up: dict, data_dir: Path | None, archives: dict) -> dict:
     iid = nbac.year_item_id(y)
     path = CAT / nbac.POLY / nbac.item_rel(y)
@@ -389,7 +397,7 @@ def year_item(y: int, r: dict, up: dict, data_dir: Path | None, archives: dict) 
             "title": f"NBAC fire year {y} ({release})",
             "description": f"Burned area polygons NBAC maps for fire year {y}, release {release} "
                            f"of {vdate[:4]}-{vdate[4:6]}-{vdate[6:]}: {nbac.RELEASES[release]}.",
-            "datetime": None,
+            "datetime": None, "updated": item_updated(old, info, up),
             "start_datetime": year_interval(y, y)[0], "end_datetime": year_interval(y, y)[1],
             "license": nbac.LICENSE_ID,
             "nbac:release": release, "nbac:version": vtag,
@@ -634,7 +642,8 @@ def mrb_item(res: str, r: dict, up: dict, data_dir: Path | None, archives: dict)
             "description": f"Each {res} cell holds the year of the most recent fire NBAC maps "
                            f"there ({r['min']} to {r['max']}); 65535 where NBAC maps no fire. "
                            f"NRCan's version of {vdate[:4]}-{vdate[4:6]}-{vdate[6:]}.",
-            "datetime": None, "start_datetime": year_interval(r["min"], r["max"])[0],
+            "datetime": None, "updated": item_updated(old, info, up),
+            "start_datetime": year_interval(r["min"], r["max"])[0],
             "end_datetime": year_interval(r["min"], r["max"])[1],
             "license": nbac.LICENSE_ID, "nbac:version": vdate,
             "proj:code": f"EPSG:{nbac.CRS_EPSG}", "proj:shape": r["shape"],
@@ -690,14 +699,16 @@ def mrb_collection(rep: dict, up: dict, data_dir: Path | None, archives: dict) -
                   "roles": ["collection-mirror"],
                   **measured(data_dir, f"{nbac.MRB}/items.parquet", oa.get("items", {}), "items")},
         "overview": {"href": "./overview.tif", "type": COG_TYPE,
-                     "title": "Overview: most recent burn by decade, 1 km RGBA COG",
+                     "title": "Overview: most recent burn by decade, RGBA COG (Web Mercator, about 1.2 km)",
                      "description": "Derived by this mirror from the 250 m raster (nearest "
-                                    "neighbour to 1 km), one colour per decade of the most recent "
-                                    "burn; transparent where NBAC maps no fire. For display only.",
+                                    "neighbour to 1 km, then to Web Mercator at zoom 7, about 1.2 km, on the "
+                                    "GoogleMapsCompatible grid), one colour per decade of the "
+                                    "most recent burn; transparent where NBAC maps no fire. For "
+                                    "display only.",
                      "roles": ["visual", "overview"],
                      "start_datetime": interval[0], "end_datetime": interval[1],
                      **measured(data_dir, f"{nbac.MRB}/overview.tif", oa.get("overview", {}), "overview"),
-                     "proj:code": f"EPSG:{nbac.CRS_EPSG}", "proj:shape": ov["shape"],
+                     "proj:code": ov["crs"], "proj:shape": ov["shape"],
                      "proj:transform": ov["transform"],
                      "bands": [{"name": n, "data_type": "uint8", "statistics": s}
                                for n, s in zip(("red", "green", "blue", "alpha"), ov["band_stats"])]},
@@ -972,7 +983,7 @@ with rasterio.open("{cog}") as ds:
 
 - `nbac-mrb-30m/nbac_mrb_30m.tif` and `nbac-mrb-250m/nbac_mrb_250m.tif`: cloud-optimized
   GeoTIFFs, DEFLATE with a horizontal predictor, 512 px tiles, nearest-neighbour overviews.
-- [`overview.tif`]({PUBLIC}/{nbac.MRB}/overview.tif): an RGBA 1 km rendering of the 250 m
+- [`overview.tif`]({PUBLIC}/{nbac.MRB}/overview.tif): an RGBA rendering (Web Mercator, about 1.2 km) of the 250 m
   raster by decade of the most recent burn ({legend}). For display, not for analysis.
 - [`items.parquet`]({PUBLIC}/{nbac.MRB}/items.parquet): both items as stac-geoparquet.
 

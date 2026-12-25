@@ -14,7 +14,8 @@ before publishing; the public base URL, in its HTTPS and its s3:// form, is
 then rewritten to that directory.
 With QUERY_LOCAL_COLLECTIONS (comma-separated ids) as well, only those
 collections are read locally and the rest from the bucket: the sync job's
-partial rebuilds set it.
+partial rebuilds set it. In that mode a .tif a block names that is not in
+the local build (the raster a sync did not rebuild) is read from the bucket.
 
 Marker before a fence, on its own line:
     <!-- query: no-rows -->   the query may return no rows
@@ -84,7 +85,14 @@ def localise(sql: str, local: str | None, only: set[str] | None) -> str:
             continue
         for cid in sorted(only):
             sql = sql.replace(f"{pub}{cid}/", f"{base}{cid}/")
-    return sql
+    if only is None:
+        return sql
+    # A partial sync rebuilds one raster of most-recent-burn, say: a named
+    # raster file this run did not build stays on the bucket.
+    def keep_live(m: re.Match) -> str:
+        path = m.group(0)
+        return path if Path(path).exists() else PUBLIC + path[len(base):]
+    return re.sub(re.escape(base) + r"[^'\"\s*{}]+\.tif\b", keep_live, sql)
 
 
 def main() -> int:

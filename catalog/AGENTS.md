@@ -32,8 +32,17 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/nbac-canada/burned-
 ORDER BY SIZE_HA DESC LIMIT 3;
 ```
 
-To scan every year, read the hive glob from S3 (the bucket is public; set only its region),
-or `items.parquet` to find the partitions first:
+To scan every year, read the hive glob from S3 (the bucket is public; set only its region):
+
+```sql
+INSTALL httpfs; LOAD httpfs; SET s3_region = 'us-west-2';
+SELECT YEAR, count(DISTINCT NFIREID) AS fires
+FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=*/*.parquet',
+                  hive_partitioning = true)
+GROUP BY YEAR ORDER BY YEAR DESC LIMIT 5;
+```
+
+or read `items.parquet` to find the partitions first:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;

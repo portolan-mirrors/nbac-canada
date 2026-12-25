@@ -27,7 +27,8 @@ mrb <res>  NBAC_MRB_<date>_<res>.zip. The GeoTIFF rewritten as a COG
            with its projection recorded as EPSG:3978. Guard: the count of each
            pixel value equals the raster attribute table NRCan ships with it.
 overview   most-recent-burn/overview.tif: the 250 m raster at 1 km, coloured
-           by decade (tools/nbac.py MRB_DECADES) as an 8-bit RGBA COG.
+           by decade (tools/nbac.py MRB_DECADES) as an 8-bit RGBA COG, warped
+           to Web Mercator (GoogleMapsCompatible grid, zoom 7).
            Rebuilt with the 250 m raster.
 
 Outputs are built in a private staging directory and promoted into
@@ -434,7 +435,9 @@ def build_mrb(zpath: Path, res: str, vdate: str, out: Path) -> dict:
 
 
 def build_overview(out: Path) -> dict:
-    """An 8-bit RGBA COG of the 250 m raster at 1 km, one colour per decade."""
+    """An 8-bit RGBA COG of the 250 m raster at 1 km, one colour per decade, in
+    Web Mercator on the GoogleMapsCompatible grid: maplibre-cog-protocol (the
+    default style's cog:// source) reads only EPSG:3857 COGs."""
     import numpy as np
     import rasterio
     import rasterio.shutil
@@ -463,13 +466,16 @@ def build_overview(out: Path) -> dict:
                          rasterio.enums.ColorInterp.blue, rasterio.enums.ColorInterp.alpha]
     try:
         rasterio.shutil.copy(str(tmp), str(dest), driver="COG", COMPRESS="DEFLATE",
-                             BLOCKSIZE="512", OVERVIEW_RESAMPLING="NEAREST")
+                             TILING_SCHEME="GoogleMapsCompatible", ZOOM_LEVEL_STRATEGY="UPPER",
+                             RESAMPLING="NEAREST",
+                             OVERVIEW_RESAMPLING="NEAREST", ADD_ALPHA="NO")
     finally:
         tmp.unlink(missing_ok=True)
     # No PAM: statistics would otherwise land in an overview.tif.aux.xml.
     with rasterio.Env(GDAL_PAM_ENABLED="NO"), rasterio.open(dest) as o:
+        check(o.crs.to_epsg() == 3857, f"{dest.name}: not EPSG:3857")
         stats = o.stats(indexes=[1, 2, 3, 4], approx=False)
-        return {"shape": [h, w], "transform": list(transform)[:6],
+        return {"crs": "EPSG:3857", "shape": [o.height, o.width], "transform": list(o.transform)[:6],
                 "valid_percent": round(100 * float(valid.mean()), 4),
                 "band_stats": [{"minimum": s.min, "maximum": s.max, "mean": round(s.mean, 4),
                                 "stddev": round(s.std, 4)} for s in stats]}

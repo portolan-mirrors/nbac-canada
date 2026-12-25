@@ -33,14 +33,17 @@ with rasterio.open(url) as ds:
 
 ## Time since fire for a set of points
 
-Sample the 250 m COG at point locations (here two towns, in longitude and latitude):
+Sample the 250 m COG at point locations, in longitude and latitude. Here: south of Fort
+McMurray, Lytton and Enterprise, which burned in recent fires, and Yellowknife townsite, where
+NBAC maps no fire:
 
 ```python
 import rasterio
 from pyproj import Transformer
 
 url = "https://data.source.coop/portolan-mirrors/nbac-canada/most-recent-burn/nbac-mrb-250m/nbac_mrb_250m.tif"
-pts = {"Fort McMurray": (-111.38, 56.73), "Yellowknife": (-114.37, 62.45)}
+pts = {"south of Fort McMurray": (-111.30, 56.62), "Lytton": (-121.58, 50.23),
+       "Enterprise": (-116.14, 60.55), "Yellowknife": (-114.37, 62.45)}
 with rasterio.open(url) as ds:
     t = Transformer.from_crs(4326, ds.crs, always_xy=True)
     for name, (lon, lat) in pts.items():
@@ -57,7 +60,7 @@ with rasterio.open(url) as ds:
   up years no fire had.
 - Each item's `nbac:version` is the date of NRCan's raster (in its file name). The polygons
   carry their own `VERSION`; compare the two before combining them.
-- `overview.tif` is a coloured picture of the 250 m raster at 1 km (decades as colours, alpha
+- `overview.tif` is a coloured picture of the 250 m raster in Web Mercator at about 1.2 km (decades as colours, alpha
   for no fire). It is for display; do not read years from its RGB values.
 
 ## Provenance

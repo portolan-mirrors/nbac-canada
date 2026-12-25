@@ -35,7 +35,7 @@ with rasterio.open("https://data.source.coop/portolan-mirrors/nbac-canada/most-r
 
 - `nbac-mrb-30m/nbac_mrb_30m.tif` and `nbac-mrb-250m/nbac_mrb_250m.tif`: cloud-optimized
   GeoTIFFs, DEFLATE with a horizontal predictor, 512 px tiles, nearest-neighbour overviews.
-- [`overview.tif`](https://data.source.coop/portolan-mirrors/nbac-canada/most-recent-burn/overview.tif): an RGBA 1 km rendering of the 250 m
+- [`overview.tif`](https://data.source.coop/portolan-mirrors/nbac-canada/most-recent-burn/overview.tif): an RGBA rendering (Web Mercator, about 1.2 km) of the 250 m
   raster by decade of the most recent burn (1970s #440154 · 1980s #414487 · 1990s #2a788e · 2000s #22a884 · 2010s #7ad151 · 2020s #fde725). For display, not for analysis.
 - [`items.parquet`](https://data.source.coop/portolan-mirrors/nbac-canada/most-recent-burn/items.parquet): both items as stac-geoparquet.
 

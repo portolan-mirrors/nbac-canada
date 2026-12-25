@@ -134,8 +134,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 46176,
-      "file:checksum": "1220af01b8090b3f5ddafde88c3d5c8e04771d8219dda304e2561ae5ed34a2baa4bf"
+      "file:size": 46483,
+      "file:checksum": "1220cd60ce392a5c67c47876c06ba2ef77fd75e03d78e256420c04bf76c647bd7015"
     },
     "pmtiles": {
       "href": "./burned-areas.pmtiles",
