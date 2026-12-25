@@ -77,6 +77,13 @@ zips' sha256.
   - `changed=false`: nothing to do.
   Never run `upload_data.py` without `--data-dir` after a sync: that replaces the live files
   without their archives.
+- A sync that published but could not commit (the commit job's rebase hit a conflict, or its
+  push failed) leaves the bucket ahead of git, and publish.yml's `check_sync.py --allow-behind`
+  then refuses every metadata publish. To recover: download the run's `synced-metadata`
+  artifact, check out the commit the sync ran from, unpack the artifact over it and commit,
+  then `git rebase origin/main`, resolve the conflict and push; publish.yml publishes the
+  result. Never unpack the artifact over the newest main: it holds all of `catalog/` and would
+  revert edits merged during the rebuild.
 - `tools/publish.py` is the only metadata uploader. Do not use `portolan push` here.
 - `sync.yml` and `publish.yml` share the `publish` concurrency group.
 

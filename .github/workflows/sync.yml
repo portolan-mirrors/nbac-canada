@@ -227,7 +227,8 @@ jobs:
       # The commit is made on the commit the sync ran from, then rebased onto
       # main, so a merge during the rebuild is kept and never overwritten by
       # the artifact. A real conflict fails the run and the report job opens
-      # an issue (the bucket is then ahead of git; see AGENTS.md).
+      # an issue (the bucket is then ahead of git: AGENTS.md, "How the catalog
+      # publishes", has the recovery).
       - name: Commit the synced metadata and rebase it onto main
         env:
           GH_TOKEN: ${{ github.token }}
@@ -270,6 +271,6 @@ jobs:
           title="Sync failed"
           n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number,title \
                 --jq "[.[] | select(.title == \"$title\")][0].number // empty")
-          body="The sync run failed: $RUN. A probe that exits 2 means a fire year, a raster or a document is gone from the CWFIS listing, or one year has two zips; a person must review that before the mirror changes. A build guard (a changed schema, projection or pixel count) also stops the run. See tools/sync.py."
+          body="The sync run failed: $RUN. A probe that exits 2 means a fire year, a raster or a document is gone from the CWFIS listing, or one year has two zips; a person must review that before the mirror changes. A build guard (a changed schema, projection or pixel count) also stops the run. If the commit job failed after the publish, the bucket is ahead of git: recover as AGENTS.md (How the catalog publishes) says. See tools/sync.py."
           if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"
           else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi
