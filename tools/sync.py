@@ -40,11 +40,13 @@ rebuild (only when a year or a raster changed, or with --force)
        uploaded create-only. A live file that differs is accepted only as an
        interrupted run of this same rebuild: its archive must hold the
        recorded file and the live file must equal what this run built.
-    5. tools/make_catalog.py with the new files and archives, then
-       tools/thumbnail.py if a chiitiler server is up, then make_catalog.py
-       again for the thumbnail checksums.
-    6. Stage, hard-linked: archives under <work>/stage-archive and new data
-       under <work>/stage-data. The workflow uploads the archives first, the
+    5. Stage, hard-linked, exactly the files this run publishes: archives
+       under <work>/stage-archive, the changed years, rasters, tiles and
+       overview under <work>/stage-data. tools/make_catalog.py measures
+       only stage-data (and writes items.parquet there), so every other
+       asset keeps its recorded size and checksum. Then tools/thumbnail.py
+       if a chiitiler server is up, and make_catalog.py again for the
+       thumbnail checksums. The workflow uploads the archives first, the
        data next and the metadata last.
 
     On a failure the generated catalog files, tools/build_report.json and
@@ -186,12 +188,17 @@ def multihash(path: Path) -> str:
     return "1220" + h.hexdigest()
 
 
+# The hand-written guides; make_catalog.py writes the decade AGENTS.md files.
+HAND_WRITTEN = ("AGENTS.md", f"{nbac.POLY}/AGENTS.md", f"{nbac.MRB}/AGENTS.md")
+
+
 def generated_files() -> list[Path]:
     """Every file tools/make_catalog.py and tools/thumbnail.py write under
-    catalog/ (the hand-written AGENTS.md guides are never touched by a
-    rollback)."""
+    catalog/: what a failed sync rolls back. The hand-written guides and the
+    icon are never touched."""
     return sorted(p for p in CATALOG.rglob("*")
-                  if p.is_file() and p.name != "AGENTS.md" and "_assets" not in p.parts)
+                  if p.is_file() and p.relative_to(CATALOG).as_posix() not in HAND_WRITTEN
+                  and "_assets" not in p.parts)
 
 
 # The documents a collection lists as assets, hashed so each can carry a
@@ -460,7 +467,21 @@ def rebuild(args, work: Path, old: dict, new: dict, diff: dict, stamp: str,
         if live:
             resumes.append((rel, live))
         archive_args += ["--archive", f"mrb:{r}:{label}:{path}"]
-    catalog = [sys.executable, str(ROOT / "tools" / "make_catalog.py"), "--data-dir", str(publish)]
+    # stage-data holds exactly the files this run publishes, and the catalog
+    # measures only those: every other asset keeps its recorded size and
+    # checksum, whatever publish/ holds (a stale local copy, or tiles rebuilt
+    # from unchanged years).
+    files = [f"{nbac.POLY}/{nbac.year_parquet_rel(y)}" for y in changed_years]
+    files += [f"{nbac.MRB}/{nbac.mrb_cog_rel(r)}" for r in changed_mrb]
+    if changed_years:
+        files.append(f"{nbac.POLY}/{nbac.POLY}.pmtiles")
+    if "250m" in changed_mrb:
+        files.append(f"{nbac.MRB}/overview.tif")
+    for rel in files:
+        dest = data_stage / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        os.link(publish / rel, dest)
+    catalog = [sys.executable, str(ROOT / "tools" / "make_catalog.py"), "--data-dir", str(data_stage)]
     subprocess.run(catalog + archive_args, check=True)
     for rel, live in resumes:
         mine = multihash(publish / rel)
@@ -471,21 +492,17 @@ def rebuild(args, work: Path, old: dict, new: dict, diff: dict, stamp: str,
     thumbs = ([nbac.POLY] if changed_years else []) + ([nbac.MRB] if "250m" in changed_mrb else [])
     if thumbs:
         t = subprocess.run([sys.executable, str(ROOT / "tools" / "thumbnail.py"),
-                            "--data-dir", str(publish), "--only", ",".join(thumbs)])
+                            "--data-dir", str(data_stage), "--only", ",".join(thumbs)])
         if t.returncode != 0:
             print("thumbnail render failed or no server; the previous thumbnails stay")
     subprocess.run(catalog, check=True)
-    files = [f"{nbac.POLY}/{nbac.year_parquet_rel(y)}" for y in changed_years]
-    files += [f"{nbac.MRB}/{nbac.mrb_cog_rel(r)}" for r in changed_mrb]
-    if changed_years:
-        files.append(f"{nbac.POLY}/{nbac.POLY}.pmtiles")
-    if "250m" in changed_mrb:
-        files.append(f"{nbac.MRB}/overview.tif")
-    files += [f"{c}/items.parquet" for c in nbac.COLLECTION_IDS]
-    for rel in files:
-        dest = data_stage / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        os.link(publish / rel, dest)
+    # The new item indexes go to publish/ too, so the documented queries can
+    # read them there beside the borrowed years.
+    for c in nbac.COLLECTION_IDS:
+        rel = f"{c}/items.parquet"
+        (publish / rel).parent.mkdir(parents=True, exist_ok=True)
+        (publish / rel).unlink(missing_ok=True)
+        os.link(data_stage / rel, publish / rel)
     print(f"staged years {changed_years} and rasters {changed_mrb}: archives in {stage}, "
           f"new files in {data_stage}")
     output(changed="true", years=",".join(map(str, changed_years)), mrb=",".join(changed_mrb))

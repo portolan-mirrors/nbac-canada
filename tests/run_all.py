@@ -25,6 +25,7 @@ TESTS = [
     "test_conformance.py",
     "test_layout.py",
     "test_sync.py",
+    "test_sync_rebuild.py",
     "test_build.py",
 ]
 

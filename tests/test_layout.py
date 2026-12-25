@@ -22,7 +22,9 @@
 6. Every data, source, archive, visual, style and thumbnail asset has
    file:size and file:checksum (PTL-AST-003). Styles and thumbnails must
    match the file in git; source assets must match the build report; with
-   LAYOUT_DATA_DIR=<publish dir> every live data file is checked too.
+   LAYOUT_DATA_DIR=<publish dir> every live data file is checked too; with
+   LAYOUT_PARTIAL=1 as well, only the files that directory holds (a sync's
+   stage-data).
 
     python3 tests/test_layout.py
 """
@@ -64,6 +66,10 @@ def multihash(path: Path) -> str:
 report = load(ROOT / "tools" / "build_report.json")
 up = load(ROOT / "tools" / "upstream.json")
 DATA_DIR = Path(os.environ["LAYOUT_DATA_DIR"]).resolve() if os.environ.get("LAYOUT_DATA_DIR") else None
+# A sync stages only the files it rebuilt: with LAYOUT_PARTIAL=1 a live file
+# absent from LAYOUT_DATA_DIR is not checked (it keeps its recorded size and
+# checksum), and every file present must match.
+PARTIAL = os.environ.get("LAYOUT_PARTIAL") == "1"
 SOURCES = {r["source"]["name"]: r["source"] for r in [*report["years"].values(), *report["mrb"].values()]}
 FILE_ROLES = {"data", "source", "archive", "visual", "style", "thumbnail", "collection-mirror", "overview"}
 LIVE = {"data", "visual", "collection-mirror"}
@@ -116,7 +122,8 @@ def check_files(assets: dict, where: str, base: Path, publish_rel: Path | None) 
         elif DATA_DIR and publish_rel is not None and roles & LIVE:
             built = (DATA_DIR / publish_rel / href).resolve()
             if not built.is_file():
-                fail(f"{where}: asset {key} ({href}) is missing from the local build")
+                if not PARTIAL:
+                    fail(f"{where}: asset {key} ({href}) is missing from the local build")
             elif a.get("file:size") != built.stat().st_size or a.get("file:checksum") != multihash(built):
                 fail(f"{where}: asset {key} does not match the local build")
 

@@ -151,7 +151,8 @@ jobs:
             # year locally, most-recent-burn only when a raster was rebuilt.
             local="burned-areas"
             if [ -n "$MRB" ]; then local="$local,most-recent-burn"; fi
-            LAYOUT_DATA_DIR="$RUNNER_TEMP/work/publish" python3 tests/test_layout.py
+            # Only the staged files are checked; the rest keep their records.
+            LAYOUT_DATA_DIR="$RUNNER_TEMP/work/stage-data" LAYOUT_PARTIAL=1 python3 tests/test_layout.py
             QUERY_DATA_DIR="$RUNNER_TEMP/work/publish" QUERY_LOCAL_COLLECTIONS="$local" \
               python3 tests/test_queries.py
           else
@@ -213,21 +214,45 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/download-artifact@v4
         with:
           name: synced-metadata
 
-      - name: Commit the synced metadata
+      # The commit is made on the commit the sync ran from, then rebased onto
+      # main, so a merge during the rebuild is kept and never overwritten by
+      # the artifact. A real conflict fails the run and the report job opens
+      # an issue (the bucket is then ahead of git; see AGENTS.md).
+      - name: Commit the synced metadata and rebase it onto main
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add catalog tools/upstream.json tools/build_report.json tools/fields.json
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "chore(sync): record the CWFIS NBAC listing as of $(date -u +%F)"
-          git push
+          start=$(git rev-parse HEAD~1)
+          for i in 1 2 3; do
+            git fetch -q origin main
+            git rebase origin/main || { git rebase --abort; echo "conflict with main"; exit 1; }
+            if git push origin HEAD:main; then
+              # A push with GITHUB_TOKEN starts no workflow, and a publish run
+              # queued for a commit merged meanwhile skips itself (it is no
+              # longer the tip), so publish the merged tip.
+              if [ "$(git rev-parse HEAD~1)" != "$start" ]; then
+                gh workflow run publish.yml --ref main --repo "$GITHUB_REPOSITORY"
+              fi
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "could not push after three attempts"; exit 1
 
   report:
     needs: [probe, rebuild, commit]
