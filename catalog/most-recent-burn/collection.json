@@ -154,8 +154,8 @@
       ],
       "start_datetime": "1972-01-01T00:00:00Z",
       "end_datetime": "2026-12-31T23:59:59Z",
-      "file:size": 2477997,
-      "file:checksum": "1220d748802778532bcd9b9b6098b843bdaa941001d94b042abf95707cbae258cc45",
+      "file:size": 2478017,
+      "file:checksum": "1220344a6ec6164fc92fcac87c55a12fe6997a5bc994035d2ae478d1fa82193c346b",
       "proj:code": "EPSG:3857",
       "proj:shape": [
         7168,
@@ -175,9 +175,9 @@
           "data_type": "uint8",
           "statistics": {
             "maximum": 253.0,
-            "mean": 4.5004,
-            "minimum": 0.0,
-            "stddev": 28.6273
+            "mean": 123.2922,
+            "minimum": 34.0,
+            "stddev": 88.3488
           }
         },
         {
@@ -185,9 +185,9 @@
           "data_type": "uint8",
           "statistics": {
             "maximum": 231.0,
-            "mean": 5.8252,
-            "minimum": 0.0,
-            "stddev": 32.9229
+            "mean": 159.5866,
+            "minimum": 1.0,
+            "stddev": 71.8096
           }
         },
         {
@@ -195,9 +195,9 @@
           "data_type": "uint8",
           "statistics": {
             "maximum": 142.0,
-            "mean": 3.4145,
-            "minimum": 0.0,
-            "stddev": 19.3614
+            "mean": 93.5422,
+            "minimum": 37.0,
+            "stddev": 42.8837
           }
         },
         {

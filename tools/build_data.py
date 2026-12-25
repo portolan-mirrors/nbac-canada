@@ -458,8 +458,11 @@ def build_overview(out: Path) -> dict:
             rgba[b][m] = int(colour[1 + 2 * b:3 + 2 * b], 16)
     rgba[3][valid] = 255
     tmp = dest.with_name("overview.tmp.tif")
+    # ALPHA=YES writes ExtraSamples=associated-alpha, which is what makes band
+    # 4 ColorInterp=Alpha in the COG; ALPHA=UNSPECIFIED left it Undefined, so
+    # readers drew the transparent area as an opaque fourth channel.
     prof = {"driver": "GTiff", "width": w, "height": h, "count": 4, "dtype": "uint8",
-            "crs": crs, "transform": transform, "photometric": "RGB", "alpha": "UNSPECIFIED"}
+            "crs": crs, "transform": transform, "photometric": "RGB", "alpha": "YES"}
     with rasterio.open(tmp, "w", **prof) as o:
         o.write(rgba)
         o.colorinterp = [rasterio.enums.ColorInterp.red, rasterio.enums.ColorInterp.green,
@@ -474,6 +477,7 @@ def build_overview(out: Path) -> dict:
     # No PAM: statistics would otherwise land in an overview.tif.aux.xml.
     with rasterio.Env(GDAL_PAM_ENABLED="NO"), rasterio.open(dest) as o:
         check(o.crs.to_epsg() == 3857, f"{dest.name}: not EPSG:3857")
+        check(o.colorinterp[3] == rasterio.enums.ColorInterp.alpha, f"{dest.name}: band 4 is not alpha")
         stats = o.stats(indexes=[1, 2, 3, 4], approx=False)
         return {"crs": "EPSG:3857", "shape": [o.height, o.width], "transform": list(o.transform)[:6],
                 "valid_percent": round(100 * float(valid.mean()), 4),
