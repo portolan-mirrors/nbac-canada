@@ -950,8 +950,8 @@ with rasterio.open("{cog}") as ds:
 
 ## Known limitations
 
-- A cell shows only the latest fire. Where fires overlap, the earlier ones are not in these
-  rasters; use the [polygons](../{nbac.POLY}/README.md) for fire frequency.
+- A cell shows only the latest fire. Where fires overlap, the earlier ones are not in the
+  raster; use the [polygons](../{nbac.POLY}/README.md) for fire frequency.
 - The raster is NRCan's product of one version date (`nbac:version` on the collection, from
   its file name); the polygons carry their own `VERSION`, so compare the two before combining them.
 - The pixel counts were checked against NRCan's raster attribute table at every conversion.

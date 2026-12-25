@@ -10,12 +10,13 @@ query beside it. The published root is
   partition (`YEAR=<year>/nbac_<year>.parquet`) and one STAC item per fire year, the items
   grouped in decade subcatalogs. Start here for any question about a fire, a year or a region.
 - [`most-recent-burn`](most-recent-burn/AGENTS.md): NRCan's 30 m raster of the year each cell
-  last burned (one COG at collection level; NRCan's 250 m version is not mirrored). Use it for "how long since this place burned", not for counts or
+  last burned (one COG at collection level; NRCan's 250 m version is not mirrored). Use it
+  for "how long since this place burned", not for counts or
   areas of fires.
 
 The two collections come from the same NBAC version (the `VERSION` date in the polygons, the
 `nbac:version` of the raster collection); a fire year that later gets a new release changes the
-polygons before NRCan republishes the rasters.
+polygons before NRCan republishes the raster.
 
 ## How to read it
 
@@ -59,7 +60,7 @@ ORDER BY id DESC LIMIT 5;
   crossing a provincial, territorial, or national park boundary for a specific year").
 - NRCan warns that in the R2 release "some fire identifiers (NFIREID) may be revised", so do
   not join NFIREID across releases of the same year.
-- The rasters join to the polygons only spatially (a cell's value is the `YEAR` of the newest
+- The raster joins to the polygons only spatially (a cell's value is the `YEAR` of the newest
   polygon covering it).
 
 ## Quirks that produce silently wrong answers
