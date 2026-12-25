@@ -157,6 +157,8 @@ GROUP BY FIRECAUS ORDER BY hectares DESC;
 | `CL` | CFB Cold Lake |
 | `BO` | CFB Borden |
 
+The metadata gives `GB` more than one meaning (Georgian Bay Islands National Park of Canada or CFB Goose Bay). Decode `ADMIN_DIV` together with `ADMIN_NAME`: 'PC' for a park, 'DND' for a base.
+
 ## Known limitations
 
 - A fire that crosses a provincial, territorial or national park boundary is split into one row

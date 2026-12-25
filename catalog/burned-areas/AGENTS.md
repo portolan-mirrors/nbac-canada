@@ -117,6 +117,12 @@ SELECT FIRECAUS, count(*) AS polygons, min(YEAR) AS first_year, max(YEAR) AS las
 FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=*/*.parquet', hive_partitioning = true)
 GROUP BY FIRECAUS ORDER BY polygons DESC;
 ```
+- **One code, two places.** NRCan's coded values give `ADMIN_DIV` 'GB' two meanings:
+  Georgian Bay Islands National Park of Canada and CFB Goose Bay. Decode `ADMIN_DIV` with
+  `ADMIN_NAME` ('PC' for a park, 'DND' for a base), never by the code alone.
+
+<!-- claim-check: SELECT ADMIN_NAME FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=*/*.parquet') WHERE ADMIN_DIV = 'GB' AND ADMIN_NAME NOT IN ('PC', 'DND') -->
+
 - **Dates.** `HS_SDATE`/`HS_EDATE` are the first and last CWFIS hotspot detected within the
   fire, `AG_SDATE`/`AG_EDATE` the agency's start and end dates, and `CAPDATE` the acquisition
   date of the source data (GPS, air photo or satellite image). Any can be null.

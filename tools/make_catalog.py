@@ -182,10 +182,6 @@ def doc_assets(up: dict, keys: list[str]) -> dict:
         "summary-stats": ("NBAC summary statistics workbook (XLSX) at CWFIS",
                           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                           ["metadata"], "NRCan's own tables of area burned by year and region."),
-        "composite": ("All years in one shapefile zip (NBAC_1972to<year>) at CWFIS",
-                      "application/zip", ["source"],
-                      "NRCan's single-file composite of every fire year. This mirror converts "
-                      "the per-year zips instead, which carry the same attributes."),
     }
     out = {}
     for k in keys:
@@ -756,6 +752,14 @@ def poly_readme(coll: dict, rep: dict, up: dict) -> str:
     dropped_years = [y for y in years if ry[str(y)]["dropped_columns"]]
     div = nbac.fields()["ADMIN_DIV"]["values"]
     div_table = "\n".join(f"| `{v['value']}` | {v['meaning']} |" for v in div)
+    codes = [v["value"] for v in div]
+    dup = sorted({c for c in codes if codes.count(c) > 1})
+    div_note = ("" if not dup else
+                "\n\nThe metadata gives " + ", ".join(f"`{c}`" for c in dup) + " more than one "
+                "meaning (" + "; ".join(" or ".join(v["meaning"] for v in div if v["value"] == c)
+                                        for c in dup)
+                + "). Decode `ADMIN_DIV` together with `ADMIN_NAME`: 'PC' for a park, 'DND' for "
+                "a base.")
     styles = "\n".join(f"- **{a['title']}**{' (default)' if 'default' in a['roles'] else ''}: "
                        f"{a['description']}" for k, a in coll["assets"].items() if k.startswith("style-"))
     p0 = f"{PUBLIC}/{nbac.POLY}/{nbac.year_parquet_rel(years[-2])}"
@@ -830,7 +834,7 @@ GROUP BY FIRECAUS ORDER BY hectares DESC;
 
 | Code | Park or base |
 |---|---|
-{div_table}
+{div_table}{div_note}
 
 ## Known limitations
 

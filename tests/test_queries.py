@@ -82,23 +82,29 @@ def main() -> int:
     only = {c for c in only_env.split(",") if c} if only_env is not None else None
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs")
-    # A claim check is one statement, so it cannot set the bucket's region.
+    # The claim checks share this connection: each is one statement, so it
+    # cannot load an extension or set the bucket's region itself.
     con.execute("SET s3_region = 'us-west-2'")
     failures = 0
     n = 0
     for path, sql, before in blocks():
         n += 1
         sql = localise(sql, local, only)
+        # Each documented block runs as a reader would paste it: a fresh
+        # connection with no extension loaded and no setting carried over.
+        con_block = duckdb.connect()
         try:
             # DuckDB parses the block itself, so a ';' inside a string or a
             # comment is fine; the result is that of the last statement.
             rows = None
-            for stmt in con.extract_statements(sql):
-                rows = con.execute(stmt).fetchall()
+            for stmt in con_block.extract_statements(sql):
+                rows = con_block.execute(stmt).fetchall()
         except Exception as exc:  # noqa: BLE001
             print(f"FAIL  {path}: {exc}".splitlines()[0])
             failures += 1
             continue
+        finally:
+            con_block.close()
         if not rows and "query: no-rows" not in before:
             print(f"FAIL  {path}: no rows\n{sql}")
             failures += 1

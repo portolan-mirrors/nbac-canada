@@ -96,8 +96,12 @@ def check_files(assets: dict, where: str, base: Path, publish_rel: Path | None) 
             if not href.startswith(nbac.LISTING):
                 fail(f"{where}: source asset {key} is not in the CWFIS folder: {href}")
             src = SOURCES.get(Path(href).name)
-            if src and (a.get("file:checksum") != "1220" + src["sha256"]
-                        or a.get("file:size") != src["size"]):
+            if src is None:
+                if key == "source":
+                    fail(f"{where}: source asset {key} names {Path(href).name}, which the build "
+                         "report never converted (rerun tools/make_catalog.py)")
+            elif (a.get("file:checksum") != "1220" + src["sha256"]
+                  or a.get("file:size") != src["size"]):
                 fail(f"{where}: source asset {key} differs from the file the build converted")
             continue
         if "metadata" in roles and href.startswith(nbac.LISTING):
@@ -170,6 +174,17 @@ for cid in nbac.COLLECTION_IDS:
             fail(f"{where}: item JSON is not <id>/<id>.json")
         check_common(item, where, item["properties"].get("license"))
         check_files(item["assets"], where, ip.parent, ip.parent.relative_to(CAT))
+        # Each item's source is the zip its own report entry converted, not
+        # merely one the report knows.
+        iid = item["id"]
+        own = (report["mrb"].get(iid.removeprefix("nbac-mrb-")) if iid.startswith("nbac-mrb-")
+               else report["years"].get(iid.removeprefix("nbac-")))
+        src_href = item["assets"].get("source", {}).get("href", "")
+        if own is None:
+            fail(f"{where}: no build report entry for this item")
+        elif Path(src_href).name != own["source"]["name"]:
+            fail(f"{where}: source asset {Path(src_href).name} is not the zip the build report "
+                 f"converted for it ({own['source']['name']})")
         if "data" not in item["assets"] or "source" not in item["assets"]:
             fail(f"{where}: needs a data and a source asset")
     ids = sorted(load(p)["id"] for p in items if p.exists())
