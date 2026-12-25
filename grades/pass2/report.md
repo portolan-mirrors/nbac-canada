@@ -36,4 +36,4 @@ All four are minor.
 - **CWFIS catalogue pages and two DOIs:** they returned 403 (`facts.links.refused`). I checked the claims against NRCan's PDF metadata exports instead.
 - **Tile draw order:** I did not inspect it. The build code supports the claim.
 
-Evidence: [facts.json](facts.json), [report.json](report.json).
+Evidence: [report.json](report.json); `facts.json` is the grader's local fact file and is not committed.
