@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "NBAC: fire cause",
+  "metadata": {
+    "portolan:collection": "burned-areas",
+    "description": "Ignition source recorded by the agency (`FIRECAUS`): natural (most often lightning), human, undetermined, and the 'Undefined' value some years hold."
+  },
+  "sources": {
+    "burned-areas": {
+      "type": "vector",
+      "url": "pmtiles://../burned-areas.pmtiles",
+      "attribution": "NBAC, Natural Resources Canada (OGL-Canada)"
+    }
+  },
+  "layers": [
+    {
+      "source": "burned-areas",
+      "source-layer": "burned_areas",
+      "id": "fire-cause",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "FIRECAUS"
+          ],
+          "Natural",
+          "#1b9e77",
+          "Human",
+          "#d95f02",
+          "Undetermined",
+          "#7570b3",
+          "Undefined",
+          "#bdbdbd",
+          "#cccccc"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "source": "burned-areas",
+      "source-layer": "burned_areas",
+      "id": "fire-cause-outline",
+      "type": "line",
+      "minzoom": 7,
+      "paint": {
+        "line-color": "#333333",
+        "line-width": 0.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/render/v2.0.0/schema.json"
+  ],
+  "id": "nbac-mrb-30m",
+  "collection": "most-recent-burn",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -151.262337,
+          36.104566
+        ],
+        [
+          -30.853751,
+          36.104566
+        ],
+        [
+          -30.853751,
+          74.367088
+        ],
+        [
+          -151.262337,
+          74.367088
+        ],
+        [
+          -151.262337,
+          36.104566
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -151.262337,
+    36.104566,
+    -30.853751,
+    74.367088
+  ],
+  "properties": {
+    "title": "NBAC Most Recent Burn, 30m",
+    "description": "Each 30m cell holds the year of the most recent fire NBAC maps there (1972 to 2026); 65535 where NBAC maps no fire. NRCan's version of 2026-10-27.",
+    "datetime": null,
+    "start_datetime": "1972-01-01T00:00:00Z",
+    "end_datetime": "2026-12-31T23:59:59Z",
+    "license": "OGL-Canada-2.0",
+    "nbac:version": "20261027",
+    "proj:code": "EPSG:3978",
+    "proj:shape": [
+      115308,
+      176865
+    ],
+    "proj:transform": [
+      30.0,
+      0.0,
+      -2307184.843699999,
+      0.0,
+      -30.0,
+      2764458.4475999996
+    ],
+    "proj:bbox": [
+      -2307184.844,
+      -694781.552,
+      2998765.156,
+      2764458.448
+    ],
+    "raster:spatial_resolution": 30.0,
+    "renders": {
+      "default": {
+        "title": "Year of the most recent burn",
+        "assets": [
+          "data"
+        ],
+        "colormap_name": "viridis",
+        "rescale": [
+          [
+            1972,
+            2026
+          ]
+        ],
+        "nodata": 65535
+      }
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "National Burned Area Composite (NBAC), Canada"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "NBAC Most Recent Burn rasters (30 m and 250 m)"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "NBAC Most Recent Burn rasters (30 m and 250 m)"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/most-recent-burn/nbac-mrb-30m/nbac-mrb-30m.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "license",
+      "href": "https://open.canada.ca/en/open-government-licence-canada",
+      "type": "text/html",
+      "title": "Open Government Licence - Canada"
+    },
+    {
+      "rel": "via",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/",
+      "type": "text/html",
+      "title": "CWFIS download folder for NBAC (original source)"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./nbac_mrb_30m.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Most Recent Burn year, 30m, cloud-optimized GeoTIFF",
+      "description": "NRCan's GeoTIFF rewritten as a COG (DEFLATE, 512 px tiles, nearest-neighbour overviews); every pixel value unchanged.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 349754908,
+      "file:checksum": "1220d3a0ee325352379b494cfc1fb54b3f8fc55df129a026c57992d58c8f2333deec",
+      "bands": [
+        {
+          "name": "most_recent_burn_year",
+          "description": "Year of the most recent burn",
+          "data_type": "uint16",
+          "nodata": 65535,
+          "unit": "year",
+          "statistics": {
+            "minimum": 1972,
+            "maximum": 2026,
+            "valid_percent": 6.321
+          }
+        }
+      ]
+    },
+    "source": {
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/NBAC_MRB_20261027_30m.zip",
+      "type": "application/zip",
+      "title": "NBAC_MRB_20261027_30m.zip at CWFIS (GeoTIFF zip)",
+      "description": "The zip this item was converted from, as CWFIS serves it.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 211808806,
+      "file:checksum": "122026168480fd3fb9b949aae83363f949012e20e480a08ee8a56086574237be4163"
+    }
+  }
+}

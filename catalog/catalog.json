@@ -2,16 +2,24 @@
   "type": "Catalog",
   "stac_version": "1.1.0",
   "stac_extensions": [
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
   ],
-  "id": "example-catalog",
-  "title": "Example Catalog",
-  "description": "TODO(setup): one or two sentences saying what this catalog holds, who produced the data, and who it is for. A person and an agent both read this first.",
+  "id": "nbac-canada",
+  "title": "National Burned Area Composite (NBAC), Canada",
+  "description": "A mirror of Natural Resources Canada's [National Burned Area Composite](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2) (NBAC): the wildfire perimeters mapped in Canada for every fire year since 1972, as GeoParquet partitioned by year with vector tiles, and the Most Recent Burn rasters as cloud-optimized GeoTIFFs. Converted from the CWFIS downloads with the attributes and pixel values unchanged, under the Open Government Licence - Canada. Read the [agent guide](AGENTS.md) first.",
+  "updated": "2026-12-25T04:54:04Z",
   "links": [
     {
       "rel": "root",
       "href": "./catalog.json",
-      "type": "application/json"
+      "type": "application/json",
+      "title": "National Burned Area Composite (NBAC), Canada"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/catalog.json",
+      "type": "application/json",
+      "title": "National Burned Area Composite (NBAC), Canada"
     },
     {
       "rel": "describedby",
@@ -26,14 +34,58 @@
       "title": "Catalog agent guide"
     },
     {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Catalog icon (drawn for this mirror, not an NRCan logo)"
+    },
+    {
+      "rel": "license",
+      "href": "https://open.canada.ca/en/open-government-licence-canada",
+      "type": "text/html",
+      "title": "Open Government Licence - Canada"
+    },
+    {
+      "rel": "via",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/",
+      "type": "text/html",
+      "title": "CWFIS download folder for NBAC (original source)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/catalog.json",
+      "type": "text/html",
+      "title": "National Burned Area Composite (NBAC), Canada in the Portolan data browser"
+    },
+    {
       "rel": "vcs",
-      "href": "https://github.com/TODO(setup)",
+      "href": "https://github.com/portolan-mirrors/nbac-canada",
+      "type": "text/html",
       "title": "Source repository"
     },
     {
       "rel": "issues",
-      "href": "https://github.com/TODO(setup)/issues",
+      "href": "https://github.com/portolan-mirrors/nbac-canada/issues",
+      "type": "text/html",
       "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/nbac-canada",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./burned-areas/collection.json",
+      "type": "application/json",
+      "title": "NBAC burned area polygons, one partition per fire year"
+    },
+    {
+      "rel": "child",
+      "href": "./most-recent-burn/collection.json",
+      "type": "application/json",
+      "title": "NBAC Most Recent Burn rasters (30 m and 250 m)"
     }
   ]
 }

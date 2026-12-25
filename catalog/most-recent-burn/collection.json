@@ -1,0 +1,335 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/render/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "most-recent-burn",
+  "title": "NBAC Most Recent Burn rasters (30 m and 250 m)",
+  "description": "The Most Recent Burn rasters NRCan derives from the [NBAC](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/71e65a89-8f05-416d-bb46-c619f1654fc1) polygons: each cell holds the year of the most recent fire mapped there, at 30 m and at 250 m over Canada. One item per resolution, each a cloud-optimized GeoTIFF converted from the CWFIS GeoTIFF with every pixel value unchanged. Read the [agent guide](AGENTS.md): the rasters say when a place last burned, not how often, and 65535 marks no mapped fire.",
+  "license": "OGL-Canada-2.0",
+  "keywords": [
+    "wildfire",
+    "forest fire",
+    "burned area",
+    "fire perimeters",
+    "fire history",
+    "Canada",
+    "NBAC",
+    "CWFIS",
+    "Natural Resources Canada",
+    "Canadian Forest Service",
+    "FireMARS",
+    "raster",
+    "COG",
+    "time since fire"
+  ],
+  "providers": [
+    {
+      "name": "Natural Resources Canada, Canadian Forest Service (Northern Forestry Centre)",
+      "description": "Compiles NBAC each year from provincial, territorial and Parks Canada agency perimeters and its own satellite mapping, and publishes it through the Canadian Wildland Fire Information System (CWFIS) under the Open Government Licence - Canada.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://cwfis.cfs.nrcan.gc.ca"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the CWFIS zips to GeoParquet, PMTiles and cloud-optimized GeoTIFF with the attributes unchanged, writes the documentation, styles and thumbnails, and hosts the mirror on Source Cooperative.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/nbac-canada",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Contains information licensed under the Open Government Licence - Canada. Source: Natural Resources Canada, Canadian Forest Service, National Burned Area Composite (NBAC)",
+  "sci:citation": "Canadian Forest Service. National Burned Area Composite (NBAC). Natural Resources Canada, Canadian Forest Service, Northern Forestry Centre, Edmonton, Alberta. https://cwfis.cfs.nrcan.gc.ca",
+  "sci:publications": [
+    {
+      "doi": "10.1071/WF19201",
+      "citation": "Hall, R.J.; Skakun, R.S.; Metsaranta, J.M.; Landry, R.; Fraser, R.H.; Raymond, D.A.; Gartrell, J.M.; Decker, V. and Little, J.M. (2020). Generating annual estimates of forest fire disturbance in Canada: the National Burned Area Composite. International Journal of Wildland Fire."
+    },
+    {
+      "doi": "10.1071/WF24138",
+      "citation": "Skakun, R.; Castilla, G.; Jain P. (2024). Mapping wildfires in Canada with Landsat MSS to extend the National Burned Area Composite (NBAC) time series back to 1972. International Journal of Wildland Fire, 33, WF24138."
+    },
+    {
+      "doi": "10.3390/rs14133050",
+      "citation": "Skakun, R.; Castilla, G.; Metsaranta, J.; Whitman, E.; Rodrigue, S.; Little, J.; Groenewegen, K.; Coyle, M. (2022). Extending the National Burned Area Composite Time Series of Wildfires in Canada. Remote Sensing, 14, 3050."
+    },
+    {
+      "doi": "10.1088/1748-9326/abfb2c",
+      "citation": "Skakun, R.S.; Whitman, E.; Little, J.M.; and Parisien, M.-A. (2021). Area burned adjustments to historical wildland fires in Canada. Environmental Research Letters 16 064014."
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -151.264482,
+          36.103406,
+          -30.851299,
+          74.36827
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1972-01-01T00:00:00Z",
+          "2026-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T04:54:04Z",
+  "nbac:source_updated": "2026-11-25T14:45:04Z",
+  "item_assets": {
+    "data": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data"
+      ],
+      "title": "Year of the most recent burn, cloud-optimized GeoTIFF",
+      "bands": [
+        {
+          "name": "most_recent_burn_year",
+          "data_type": "uint16",
+          "nodata": 65535,
+          "unit": "year"
+        }
+      ]
+    },
+    "source": {
+      "type": "application/zip",
+      "roles": [
+        "source"
+      ],
+      "title": "The CWFIS GeoTIFF zip"
+    }
+  },
+  "renders": {
+    "default": {
+      "title": "Year of the most recent burn (250 m)",
+      "assets": [
+        "data"
+      ],
+      "colormap_name": "viridis",
+      "rescale": [
+        [
+          1972,
+          2026
+        ]
+      ],
+      "nodata": 65535
+    }
+  },
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "The two raster items as stac-geoparquet",
+      "description": "Every item of this collection as one stac-geoparquet table, with absolute asset hrefs.",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 29652,
+      "file:checksum": "1220cd1fedb3482d542d13a1ddeb9d9fb8eba83eec0a77c5680217214a988738b3e4"
+    },
+    "overview": {
+      "href": "./overview.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Overview: most recent burn by decade, 1 km RGBA COG",
+      "description": "Derived by this mirror from the 250 m raster (nearest neighbour to 1 km), one colour per decade of the most recent burn; transparent where NBAC maps no fire. For display only.",
+      "roles": [
+        "visual",
+        "overview"
+      ],
+      "start_datetime": "1972-01-01T00:00:00Z",
+      "end_datetime": "2026-12-31T23:59:59Z",
+      "file:size": 1177563,
+      "file:checksum": "122091091f452e892b0a096f9e5d22c88187751e66e3fe67bfe841becb77e252b490",
+      "proj:code": "EPSG:3978",
+      "proj:shape": [
+        3459,
+        5306
+      ],
+      "proj:transform": [
+        1000.0,
+        0.0,
+        -2307184.843699999,
+        0.0,
+        -1000.1445504481063,
+        2764588.4475999996
+      ],
+      "bands": [
+        {
+          "name": "red",
+          "data_type": "uint8",
+          "statistics": {
+            "maximum": 253.0,
+            "mean": 7.8938,
+            "minimum": 0.0,
+            "stddev": 37.6994
+          }
+        },
+        {
+          "name": "green",
+          "data_type": "uint8",
+          "statistics": {
+            "maximum": 231.0,
+            "mean": 10.1521,
+            "minimum": 0.0,
+            "stddev": 43.0284
+          }
+        },
+        {
+          "name": "blue",
+          "data_type": "uint8",
+          "statistics": {
+            "maximum": 142.0,
+            "mean": 5.8746,
+            "minimum": 0.0,
+            "stddev": 25.0697
+          }
+        },
+        {
+          "name": "alpha",
+          "data_type": "uint8",
+          "statistics": {
+            "maximum": 255.0,
+            "mean": 16.115,
+            "minimum": 0.0,
+            "stddev": 62.0454
+          }
+        }
+      ]
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "NBAC Most Recent Burn rasters (30 m and 250 m): default view over a light basemap",
+      "description": "Rendered by tools/thumbnail.py from the published data.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 165207,
+      "file:checksum": "1220f482d95165f1bc70776716916611f8134edb37e068cf2537d7beeb661bb2d5ea"
+    },
+    "mrb-metadata": {
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/METADATA_EN_NBAC_MRB_Dataset_71e65a89-8f05-416d-bb46-c619f1654fc1.pdf",
+      "type": "application/pdf",
+      "title": "NBAC Most Recent Burn metadata record (ISO 19115 NAP, PDF export) at CWFIS",
+      "description": "NRCan's metadata for the Most Recent Burn rasters.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 304949,
+      "file:checksum": "1220a7d76c822855d8692098d8672bfb3dc128f52fcaa9c9d9167acffd4e2c12fa98"
+    },
+    "mrb-readme": {
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/README_NBAC_MRB_Dataset.txt",
+      "type": "text/plain",
+      "title": "README_NBAC_MRB_Dataset.txt at CWFIS",
+      "description": "NRCan's note on the Most Recent Burn files.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 2954,
+      "file:checksum": "1220d3e6bd05b65f03793947df9c6da0ea8433ac804143be545a5f6e71da0efb374e"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National Burned Area Composite (NBAC), Canada"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National Burned Area Composite (NBAC), Canada"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/most-recent-burn/collection.json",
+      "type": "application/json",
+      "title": "NBAC Most Recent Burn rasters (30 m and 250 m)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/",
+      "type": "text/html",
+      "title": "CWFIS download folder for NBAC (original source)"
+    },
+    {
+      "rel": "related",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/71e65a89-8f05-416d-bb46-c619f1654fc1",
+      "type": "text/html",
+      "title": "NBAC Most Recent Burn catalogue page at CWFIS"
+    },
+    {
+      "rel": "license",
+      "href": "https://open.canada.ca/en/open-government-licence-canada",
+      "type": "text/html",
+      "title": "Open Government Licence - Canada"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/most-recent-burn/collection.json",
+      "type": "text/html",
+      "title": "NBAC Most Recent Burn rasters (30 m and 250 m) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/nbac-canada",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/nbac-canada/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/nbac-canada",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-mrb-30m/nbac-mrb-30m.json",
+      "type": "application/geo+json",
+      "title": "NBAC Most Recent Burn, 30m"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-mrb-250m/nbac-mrb-250m.json",
+      "type": "application/geo+json",
+      "title": "NBAC Most Recent Burn, 250m"
+    }
+  ]
+}

@@ -1,74 +1,99 @@
-<!-- ops-sync:begin — synced from portolan-sdi/portolan-ops. Edit there, not here. -->
-# Portolan agent norms
-
-All agents MUST read this document before starting work, with no exceptions, ever. (Claude Code does not read `AGENTS.md` but imports this file via a one-line `CLAUDE.md`.) Most of this content is synced downstream from `portolan-ops`. Put repo-specific instructions in `AGENTS.md`, never in `CLAUDE.md`, which the sync overwrites.
-
-## Ground rules
-
-Before you start work, read [norms/repos.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/repos.md). Also read each norm the task touches: [norms/ci.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/ci.md) for a workflow or CI change, [norms/prose.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/prose.md) for prose you publish, and [norms/docs.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/docs.md) for docs. The [policies](https://github.com/portolan-sdi/portolan-ops/blob/main/policies/) cover contribution, conduct, AI use, and security. Read the policy a task touches. Report a vulnerability as [SECURITY.md](https://github.com/portolan-sdi/portolan-ops/blob/main/policies/SECURITY.md) says.
-
-The [portolan-spec](https://github.com/portolan-sdi/portolan-spec) repo is the absolute ground truth for the Portolan spec. All other tools are downstream of it.
-
-Before documenting any command, flag, or API, verify that it exists.
-
-Use conventional commits always.
-
-All tickets and PRs MUST follow the [templates](https://github.com/portolan-sdi/portolan-ops/blob/main/templates/).
-
-GitHub applies issue forms only in the web UI. With `gh issue create`, write each form field as a `### <field label>` heading, in the form's order. Include each field the selected form requires. When the form has a Priority field, give one of `P0` to `P3` from the [priority rubric](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/repos.md#priority). Pass the form's type label with `--label`, and pass the body with `--body-file`.
-
-## Org-wide facts
-
-The canonical homepage is <https://www.portolan-sdi.org/>.
-
-Community discussion happens in the [Portolan Google Group](https://groups.google.com/g/portolan) and the [Portolan channel](https://cloudnativegeo.slack.com/archives/C0A1JBH9529) in Cloud-Native Geo Slack. Planning happens in [org-level GitHub projects](https://github.com/orgs/portolan-sdi/projects/1).
-
-Files between `ops-sync` markers are synced from [portolan-ops](https://github.com/portolan-sdi/portolan-ops). They are overwritten on every sync run. To change one, edit it in portolan-ops.
-
-One canonical home per fact. If a value like a color, URL, or policy line exists in portolan-ops, link to it rather than copying it.
-<!-- ops-sync:end -->
-
 ## This Repository
 
-A template for a git-backed Portolan catalog. Repositories created from it
-inherit everything here, so a mistake in this file propagates.
+The git-backed Portolan catalog of Natural Resources Canada's
+[National Burned Area Composite](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2)
+(NBAC), published to `s3://portolan-mirrors/nbac-canada` and served at
+<https://data.source.coop/portolan-mirrors/nbac-canada/catalog.json>. It answers
+[portolan-data#50](https://github.com/portolan-sdi/portolan-data/issues/50). Maintainer contact:
+nissim@radiant.earth.
 
-### The publish boundary
+The mirror converts the zips in the [CWFIS NBAC folder](https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/):
+one shapefile per fire year becomes one GeoParquet hive partition (`burned-areas/YEAR=<y>/`)
+and one STAC item, grouped in decade subcatalogs, plus one PMTiles for all years; the two
+Most Recent Burn GeoTIFFs become COGs (one item each) with a derived RGBA overview. Data
+files live in the bucket, never in git.
 
-`catalog/` is the published catalog. Everything in it is published, and
-nothing outside it ever is. Do not move a file into `catalog/` to make it
-publish, and do not add a path outside `publish_dir` to `tools/publish.py`.
-The boundary is the only thing standing between a scratch file and a public
-bucket, and it holds because it is structural rather than a list of
-exclusions.
+### Licence
 
-### Data never enters git
+The data is under the Open Government Licence - Canada (`OGL-Canada-2.0`), as NRCan's ISO
+metadata states under "Legal constraints". Keep the attribution statement and NRCan's
+citation text exact (`tools/nbac.py` ATTRIBUTION and CITATION). The licence grants no right
+to NRCan's or the Government of Canada's logos, so the catalog icon is drawn by
+`tools/icon.py`. The code under `tools/` and `tests/` is Apache-2.0 (LICENSE).
 
-Never commit a GeoParquet, COG, PMTiles, Zarr, or COPC file. If a gate needs
-bytes to check, generate them in CI. Git keeps every version of a binary
-forever and deleting it later reclaims nothing.
+### Generated files: edit the generator
 
-### The conformance allow-list
+| File | Generated by |
+|---|---|
+| `<work>/publish/**` (GeoParquet, PMTiles, COGs, overview) | `tools/build_data.py` |
+| `<work>/publish/*/items.parquet` | `tools/make_catalog.py --data-dir` |
+| `tools/build_report.json` | `tools/build_data.py` (counts, content hashes, extents, value counts, source sha256) |
+| `tools/upstream.json` | `tools/sync.py` (what the last probe saw in the CWFIS listing) |
+| `tools/fields.json` | `tools/fields.py` (NRCan's attribute definitions from a zip's `.shp.xml`) |
+| `catalog/**/*.json`, `catalog/**/README.md`, `catalog/burned-areas/styles/*.json`, `catalog/burned-areas/<decade>/AGENTS.md` | `tools/make_catalog.py` |
+| `catalog/*/thumbnail.png` | `tools/thumbnail.py` (chiitiler) |
+| `catalog/_assets/icon.png` | `tools/icon.py` |
 
-`ACCEPTED` in `tests/test_conformance.py` ships empty. Never add an entry
-without a matching row in `docs/conformance.md` giving the rule, where it
-fires, why it is accepted, and the issue tracking its removal.
+The root and collection `AGENTS.md` files are hand-written. Every claim in them is quoted
+from NRCan's metadata or measured with the query beside it. `tests/test_queries.py` runs
+every SQL block and every `<!-- claim-check: ... -->` in `catalog/**/*.md`.
 
-### Published agent guides
+### Rebuild by hand
 
-Every claim in a `catalog/**/AGENTS.md` is either quoted from a source or
-measured from the data. An invented join key or column name produces a
-confident wrong answer that nothing downstream catches.
+```bash
+uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt 'rashid>=0.5.2,<0.6.0' pyflakes
+npm install --global stac-node-validator@2.0.0
+# also needs tippecanoe 2.82 on PATH
+export PATH="$PWD/.venv/bin:$PATH"
+python tools/build_data.py --work ../nbac-canada-work          # every year, the tiles and the rasters
+python tools/make_catalog.py --data-dir ../nbac-canada-work/publish
+python tools/thumbnail.py --data-dir ../nbac-canada-work/publish   # chiitiler running
+python tools/make_catalog.py --data-dir ../nbac-canada-work/publish
+CI_LIGHT=1 python tests/run_all.py
+LAYOUT_DATA_DIR=../nbac-canada-work/publish python tests/test_layout.py
+QUERY_DATA_DIR=../nbac-canada-work/publish python tests/test_queries.py
+```
 
-### The links back to this repository
+`tools/sync.py --init` wrote the first `tools/upstream.json`; the first build filled in the
+zips' sha256.
 
-`catalog/catalog.json` ships a `vcs` link and an `issues` link. Both hrefs are
-setup placeholders, so `tests/test_setup.py` catches a half-edited repository.
-The Portolan spec recommends these two links for a git-backed catalog. See
-[git-backed catalogs](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md),
-which merged in August 2026.
+### How the catalog publishes
 
-Keep both hrefs absolute. The repository sits outside the published catalog,
-so a relative href resolves against the public base URL. Each placeholder
-holds a `://`, because `tests/test_links.py` treats an href without one as a
-path and looks for it on disk.
+- Metadata publishes on merge: `.github/workflows/publish.yml` runs `tools/publish.py --confirm`
+  for every push to `main` (uploading only what changed), with the portolan-mirrors org OIDC
+  role. A run whose commit is no longer the tip of `main` does not publish.
+- Data: `tools/upload_data.py --confirm` from the maintainer's machine (Source Cooperative
+  login, AWS profile `source-coop-proxy`), or the sync workflow when NRCan replaces a zip.
+- A sync by hand: `python tools/sync.py --work ../nbac-canada-work`. Exit 2 (a year, a raster
+  or a document gone from the listing, or two zips for one year) needs a person's review; any
+  other non-zero exit is a failed run, so upload nothing. On exit 0, act on the last `changed=`
+  line, as sync.yml does:
+  - `changed=true`: upload in this order, then commit `catalog/` and `tools/*.json` and push
+    (publish.yml publishes the metadata):
+    1. `python tools/upload_data.py --confirm --create-only --data-dir ../nbac-canada-work/stage-archive`
+       (only if the directory exists: a new fire year has nothing to archive)
+    2. `python tools/upload_data.py --confirm --force --data-dir ../nbac-canada-work/stage-data`
+  - `changed=metadata`: upload nothing; commit and push `catalog/` and `tools/*.json`.
+  - `changed=false`: nothing to do.
+  Never run `upload_data.py` without `--data-dir` after a sync: that replaces the live files
+  without their archives.
+- `tools/publish.py` is the only metadata uploader. Do not use `portolan push` here.
+- `sync.yml` and `publish.yml` share the `publish` concurrency group.
+
+### Layout decisions
+
+- burned-areas is a partitioned collection (`partition:scheme` hive, key `YEAR`). Each
+  partition is an item, so the collection has `items.parquet`; 20 or more items in one list
+  would be a flat list (PORTO-CORE-078), hence the decade subcatalogs.
+  `tests/test_layout.py` fails if a collection with items lacks `items.parquet`; a single-file
+  collection (PORTO-CORE-017) would be exempt.
+- The GeoParquet stays in EPSG:3978, the shapefiles' projection; the PMTiles are WGS 84.
+- Attribute values are copied unchanged. The only edits: YEAR and NFIREID cast from double to
+  integer, GDAL's row number and ArcGIS's `Shape_Area` (two years) dropped, invalid polygons
+  repaired with ST_MakeValid. The build stops on a schema, definition or projection change.
+- The MRB COGs keep every pixel; the build checks the value counts against NRCan's raster
+  attribute table. Their CRS is written as EPSG:3978 (the files name it
+  "Canada_Lambert_Conformal_Conic"; `same_as_epsg3978` checks it is the same projection).
+- Earlier versions are archived under `burned-areas/versions/<year>/<VERSION>.parquet` and
+  `most-recent-burn/nbac-mrb-<res>/versions/<date>/`, and listed as `version-<label>` assets.
+  The PMTiles, the overview and `items.parquet` are derived and are not archived.

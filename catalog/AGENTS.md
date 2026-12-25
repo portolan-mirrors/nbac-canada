@@ -1,37 +1,68 @@
-# AGENTS.md — Example Catalog
+# Agent guide: National Burned Area Composite (NBAC), Canada
 
-Guidance for AI agents and automated clients working with this catalog.
-
-**One rule survives every edit to this file.** Every claim here is either quoted
-from a source or measured from the data. If you cannot point at where a fact
-came from, it does not belong in this file. An agent acting on an invented join
-key or an invented column name produces a confident wrong answer, and nothing
-downstream catches it.
+Every claim here is quoted from Natural Resources Canada's metadata or measured with the
+query beside it. The published root is
+<https://data.source.coop/portolan-mirrors/nbac-canada/catalog.json>.
 
 ## What this catalog holds
 
-TODO(setup): the collections, and what each one covers. Name the public root
-URL so a client that arrived here by another route can orient itself.
+- [`burned-areas`](burned-areas/AGENTS.md): NBAC's burned area polygons, one GeoParquet hive
+  partition (`YEAR=<year>/nbac_<year>.parquet`) and one STAC item per fire year, the items
+  grouped in decade subcatalogs. Start here for any question about a fire, a year or a region.
+- [`most-recent-burn`](most-recent-burn/AGENTS.md): NRCan's rasters of the year each cell last
+  burned, 30 m and 250 m. Use them for "how long since this place burned", not for counts or
+  areas of fires.
+
+The two collections come from the same NBAC version (the `VERSION` date in the polygons, the
+`nbac:version` of the raster items); a fire year that later gets a new release changes the
+polygons before NRCan republishes the rasters.
 
 ## How to read it
 
-TODO(setup): one worked query per format you publish, each one run against the
-published files before it was written down.
+The GeoParquet is in EPSG:3978 (NAD83 / Canada Atlas Lambert, metres), not WGS 84. In DuckDB
+1.5 or later, set `geometry_always_xy` before you transform, or the axes come out swapped:
+
+```sql
+INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
+SET geometry_always_xy = true;
+SELECT GID, ADMIN_NAME, round(SIZE_HA) AS ha,
+       ST_AsText(ST_Centroid(ST_Transform(geometry, 'EPSG:3978', 'EPSG:4326'))) AS centroid_lonlat
+FROM read_parquet('https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=2023/nbac_2023.parquet')
+ORDER BY SIZE_HA DESC LIMIT 3;
+```
+
+To scan every year, read the hive glob from S3 (the bucket is public; set only its region),
+or `items.parquet` to find the partitions first:
+
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT id, "nbac:release", "table:row_count"
+FROM read_parquet('https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/items.parquet')
+ORDER BY id DESC LIMIT 5;
+```
 
 ## Join keys
 
-TODO(setup): the columns that join collections to each other, and their types.
-State which side is unique. If no two collections join, say that instead.
+- Within `burned-areas`, a fire is `(YEAR, NFIREID)`, or `GID` (`<year>_<NFIREID>`). A fire
+  that crosses a provincial, territorial or national park boundary has one row per
+  jurisdiction under the same key (NRCan: NFIREID "is the common ID used to link a fire event
+  crossing a provincial, territorial, or national park boundary for a specific year").
+- NRCan warns that in the R2 release "some fire identifiers (NFIREID) may be revised", so do
+  not join NFIREID across releases of the same year.
+- The rasters join to the polygons only spatially (a cell's value is the `YEAR` of the newest
+  polygon covering it).
 
 ## Quirks that produce silently wrong answers
 
-TODO(setup): the traps. A projection that is not WGS84, so lengths come out in
-feet. A column whose name differs from the one the source documentation uses. A
-category field with inconsistent casing. A geometry column that GDAL names
-`geometry_bbox` where the query you copied says `bbox`. These are the entries
-that earn this file, so write them as you find them.
+- Severity columns (`SEV_*`) hold -9999 where severity was not mapped. Averages that do not
+  filter it out are wrong.
+- `SIZE_HA` is NRCan's area in Canada Albers Equal Area, adjusted where `ADJ_FLAG` is 'true'.
+  `ST_Area(geometry)` in EPSG:3978 (a conformal projection) is not the same number.
+- The hive key turns `YEAR` into BIGINT when DuckDB reads the glob with partitioning on; the
+  column inside each file is INTEGER.
+- Rows overlap across years where land burned twice; summing areas over years counts it twice.
 
 ## Structure
 
-Assets and structural links resolve relative to the object that carries them.
-Catalogs here carry no `self` link, so a client tracks its own location.
+Assets and structural links resolve relative to the object that carries them. Each catalog,
+collection and item also has an absolute `self` link under the public root.

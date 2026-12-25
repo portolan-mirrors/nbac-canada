@@ -1,0 +1,10435 @@
+{
+ "mrb": {
+  "250m": {
+   "bbox": [
+    -151.264482,
+    36.103406,
+    -30.851299,
+    74.36827
+   ],
+   "max": 2026,
+   "min": 1972,
+   "nodata": 65535,
+   "overviews": [
+    2,
+    4,
+    8,
+    16
+   ],
+   "pixel_hash": "627097ca62a4f14cafe07ba1a8edd316e19c9d2c5d253e11276c30179b5a1300",
+   "proj_bbox": [
+    -2307184.844,
+    -694911.552,
+    2998815.156,
+    2764588.448
+   ],
+   "res": "250m",
+   "shape": [
+    13838,
+    21224
+   ],
+   "source": {
+    "name": "NBAC_MRB_20261027_250m.zip",
+    "sha256": "ccad67d162b660a43302082c7e3d2ad58aef894c6c6a83f43aaf7af0ebff0618",
+    "size": 10187753
+   },
+   "transform": [
+    250.0,
+    0.0,
+    -2307184.843699999,
+    0.0,
+    -250.0,
+    2764588.4475999996
+   ],
+   "value_counts": {
+    "1972": 52570,
+    "1973": 200655,
+    "1974": 108059,
+    "1975": 96683,
+    "1976": 301573,
+    "1977": 144601,
+    "1978": 21749,
+    "1979": 230529,
+    "1980": 471597,
+    "1981": 488289,
+    "1982": 219270,
+    "1983": 198837,
+    "1984": 97284,
+    "1985": 92541,
+    "1986": 115017,
+    "1987": 111732,
+    "1988": 146832,
+    "1989": 868208,
+    "1990": 102134,
+    "1991": 219893,
+    "1992": 124052,
+    "1993": 267499,
+    "1994": 697202,
+    "1995": 769448,
+    "1996": 241442,
+    "1997": 102871,
+    "1998": 566691,
+    "1999": 233371,
+    "2000": 80519,
+    "2001": 87298,
+    "2002": 348739,
+    "2003": 255247,
+    "2004": 379756,
+    "2005": 225585,
+    "2006": 259199,
+    "2007": 218639,
+    "2008": 185878,
+    "2009": 108859,
+    "2010": 400720,
+    "2011": 261162,
+    "2012": 220601,
+    "2013": 581256,
+    "2014": 526636,
+    "2015": 417891,
+    "2016": 171412,
+    "2017": 444840,
+    "2018": 272568,
+    "2019": 239704,
+    "2020": 32719,
+    "2021": 569689,
+    "2022": 212480,
+    "2023": 2263972,
+    "2024": 745049,
+    "2025": 1120986,
+    "2026": 642092
+   },
+   "version_date": "20261027"
+  },
+  "30m": {
+   "bbox": [
+    -151.262337,
+    36.104566,
+    -30.853751,
+    74.367088
+   ],
+   "max": 2026,
+   "min": 1972,
+   "nodata": 65535,
+   "overviews": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+   ],
+   "pixel_hash": "7ee5f4d76e271542b2da1c860b6b3f4260696e382c5e60dbcace175736e7f216",
+   "proj_bbox": [
+    -2307184.844,
+    -694781.552,
+    2998765.156,
+    2764458.448
+   ],
+   "res": "30m",
+   "shape": [
+    115308,
+    176865
+   ],
+   "source": {
+    "name": "NBAC_MRB_20261027_30m.zip",
+    "sha256": "26168480fd3fb9b949aae83363f949012e20e480a08ee8a56086574237be4163",
+    "size": 211808806
+   },
+   "transform": [
+    30.0,
+    0.0,
+    -2307184.843699999,
+    0.0,
+    -30.0,
+    2764458.4475999996
+   ],
+   "value_counts": {
+    "1972": 3646606,
+    "1973": 13929651,
+    "1974": 7519853,
+    "1975": 6712746,
+    "1976": 20941286,
+    "1977": 10030503,
+    "1978": 1514333,
+    "1979": 16011173,
+    "1980": 32763883,
+    "1981": 33890888,
+    "1982": 15234451,
+    "1983": 13813622,
+    "1984": 6762596,
+    "1985": 6437329,
+    "1986": 7992211,
+    "1987": 7768163,
+    "1988": 10199474,
+    "1989": 60294101,
+    "1990": 7091653,
+    "1991": 15270337,
+    "1992": 8616373,
+    "1993": 18574261,
+    "1994": 48414309,
+    "1995": 53457900,
+    "1996": 16757374,
+    "1997": 7147608,
+    "1998": 39336410,
+    "1999": 16204182,
+    "2000": 5584775,
+    "2001": 6053757,
+    "2002": 24243759,
+    "2003": 17720520,
+    "2004": 26370046,
+    "2005": 15651114,
+    "2006": 17990256,
+    "2007": 15192283,
+    "2008": 12906185,
+    "2009": 7563699,
+    "2010": 27824163,
+    "2011": 18141401,
+    "2012": 15312893,
+    "2013": 40371505,
+    "2014": 36569318,
+    "2015": 29003012,
+    "2016": 11907974,
+    "2017": 30888904,
+    "2018": 18922311,
+    "2019": 16649782,
+    "2020": 2270161,
+    "2021": 39564542,
+    "2022": 14753459,
+    "2023": 157196024,
+    "2024": 51701144,
+    "2025": 77839631,
+    "2026": 44585629
+   },
+   "version_date": "20261027"
+  }
+ },
+ "overview": {
+  "band_stats": [
+   {
+    "maximum": 253.0,
+    "mean": 7.8938,
+    "minimum": 0.0,
+    "stddev": 37.6994
+   },
+   {
+    "maximum": 231.0,
+    "mean": 10.1521,
+    "minimum": 0.0,
+    "stddev": 43.0284
+   },
+   {
+    "maximum": 142.0,
+    "mean": 5.8746,
+    "minimum": 0.0,
+    "stddev": 25.0697
+   },
+   {
+    "maximum": 255.0,
+    "mean": 16.115,
+    "minimum": 0.0,
+    "stddev": 62.0454
+   }
+  ],
+  "shape": [
+   3459,
+   5306
+  ],
+  "transform": [
+   1000.0,
+   0.0,
+   -2307184.843699999,
+   0.0,
+   -1000.1445504481063,
+   2764588.4475999996
+  ],
+  "valid_percent": 6.3196
+ },
+ "pmtiles": {
+  "layer": "burned_areas",
+  "tile_columns": [
+   "YEAR",
+   "GID",
+   "NFIREID",
+   "FIRECAUS",
+   "BASRC",
+   "SIZE_HA",
+   "ADMIN_NAME",
+   "AG_SDATE",
+   "HS_SDATE",
+   "PRESCRIBED"
+  ],
+  "tippecanoe": [
+   "-Z0",
+   "-z11",
+   "--drop-smallest-as-needed",
+   "--extend-zooms-if-still-dropping",
+   "--simplification=4",
+   "--detect-shared-borders",
+   "--preserve-input-order",
+   "--maximum-tile-bytes=1000000"
+  ],
+  "years": [
+   1972,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ]
+ },
+ "years": {
+  "1972": {
+   "bbox": [
+    -140.958059,
+    46.771177,
+    -58.855401,
+    68.01935
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 334,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2205480.701,
+    -129220.029,
+    2186941.403,
+    2581590.153
+   ],
+   "release": "R2",
+   "repaired": 1,
+   "row_hash": "2993384094705626026099:334",
+   "rows": 334,
+   "sev_null_rows": 334,
+   "source": {
+    "name": "NBAC_1972_R2_20261027.zip",
+    "sha256": "8f375a3ee33ee8a95d61efc4ed634446efc65770ef450d94789d4ea90e2c44c6",
+    "size": 3033483
+   },
+   "sum_size_ha": 587967.236,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 270,
+     "true": 64
+    },
+    "ADMIN_NAME": {
+     "AB": 27,
+     "BC": 102,
+     "MB": 60,
+     "NL": 2,
+     "NT": 69,
+     "ON": 20,
+     "PC": 1,
+     "QC": 6,
+     "SK": 23,
+     "YT": 24
+    },
+    "BASRC": {
+     "Agency": 247,
+     "MAFiMS": 87
+    },
+    "FIRECAUS": {
+     "Human": 95,
+     "Natural": 134,
+     "Undetermined": 105
+    },
+    "FIREMAPM": {
+     "Buffered points": 3,
+     "Manually delineated": 146,
+     "Processed imagery": 87,
+     "Undefined": 98
+    },
+    "FIREMAPS": {
+     "Aerial photography": 24,
+     "Aerial survey": 4,
+     "Landsat MSS": 87,
+     "Other sources": 25,
+     "Satellite undefined": 3,
+     "Undefined": 191
+    },
+    "PRESCRIBED": {
+     "None": 334
+    }
+   },
+   "version_date": "20261027",
+   "year": 1972
+  },
+  "1973": {
+   "bbox": [
+    -134.446968,
+    47.691142,
+    -59.212425,
+    67.81945
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [
+    "Shape_Area"
+   ],
+   "fires": 512,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2195345.245,
+    -41730.145,
+    2169842.147,
+    2376383.619
+   ],
+   "release": "R2",
+   "repaired": 0,
+   "row_hash": "4972059211616356661679:516",
+   "rows": 516,
+   "sev_null_rows": 516,
+   "source": {
+    "name": "NBAC_1973_R2_20261027.zip",
+    "sha256": "4fbd91655a3de9fac6976ed70c54ef8c2334cf8e9457b818f84f655799ff3bc4",
+    "size": 7509796
+   },
+   "sum_size_ha": 1821107.916,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 421,
+     "true": 95
+    },
+    "ADMIN_NAME": {
+     "AB": 9,
+     "BC": 122,
+     "MB": 129,
+     "NL": 2,
+     "NT": 176,
+     "ON": 6,
+     "PC": 3,
+     "QC": 27,
+     "SK": 40,
+     "YT": 2
+    },
+    "BASRC": {
+     "Agency": 327,
+     "MAFiMS": 189
+    },
+    "FIRECAUS": {
+     "Human": 121,
+     "Natural": 151,
+     "Undetermined": 244
+    },
+    "FIREMAPM": {
+     "Buffered points": 3,
+     "Manually delineated": 121,
+     "Processed imagery": 189,
+     "Undefined": 203
+    },
+    "FIREMAPS": {
+     "Aerial photography": 5,
+     "Aerial survey": 1,
+     "Landsat MSS": 189,
+     "Other sources": 6,
+     "Undefined": 315
+    },
+    "PRESCRIBED": {
+     "None": 516
+    }
+   },
+   "version_date": "20261027",
+   "year": 1973
+  },
+  "1974": {
+   "bbox": [
+    -137.621774,
+    46.677854,
+    -60.324184,
+    68.88528
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 373,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2302494.233,
+    -81442.802,
+    2260852.691,
+    2612174.722
+   ],
+   "release": "R2",
+   "repaired": 0,
+   "row_hash": "3300544562319434108828:375",
+   "rows": 375,
+   "sev_null_rows": 375,
+   "source": {
+    "name": "NBAC_1974_R2_20261027.zip",
+    "sha256": "b1b833ffc4c0ddc405bae817a7fbb63bd229728f39467aa90f7f07a0e46b6e59",
+    "size": 5581044
+   },
+   "sum_size_ha": 899595.8,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 352,
+     "true": 23
+    },
+    "ADMIN_NAME": {
+     "AB": 11,
+     "BC": 140,
+     "MB": 52,
+     "NL": 8,
+     "NT": 28,
+     "ON": 50,
+     "PC": 4,
+     "QC": 75,
+     "SK": 3,
+     "YT": 4
+    },
+    "BASRC": {
+     "Agency": 203,
+     "MAFiMS": 172
+    },
+    "FIRECAUS": {
+     "Human": 140,
+     "Natural": 110,
+     "Undetermined": 125
+    },
+    "FIREMAPM": {
+     "Buffered points": 10,
+     "Manually delineated": 137,
+     "Processed imagery": 172,
+     "Undefined": 56
+    },
+    "FIREMAPS": {
+     "Aerial photography": 11,
+     "Aerial survey": 4,
+     "Landsat MSS": 172,
+     "Other sources": 1,
+     "Satellite undefined": 2,
+     "Undefined": 185
+    },
+    "PRESCRIBED": {
+     "None": 375
+    }
+   },
+   "version_date": "20261027",
+   "year": 1974
+  },
+  "1975": {
+   "bbox": [
+    -140.493608,
+    45.920257,
+    -56.397413,
+    68.763452
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 295,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2180963.023,
+    -160779.152,
+    2428996.782,
+    2764440.964
+   ],
+   "release": "R2",
+   "repaired": 0,
+   "row_hash": "2801615474556101905416:298",
+   "rows": 298,
+   "sev_null_rows": 298,
+   "source": {
+    "name": "NBAC_1975_R2_20261027.zip",
+    "sha256": "bdea5a5549e3c0d4705fef06f96fe4685147b6d86dfcea2c430114cd6a167da3",
+    "size": 3353155
+   },
+   "sum_size_ha": 798909.414,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 271,
+     "true": 27
+    },
+    "ADMIN_NAME": {
+     "AB": 8,
+     "BC": 86,
+     "MB": 51,
+     "NL": 1,
+     "NT": 74,
+     "ON": 21,
+     "PC": 3,
+     "QC": 19,
+     "SK": 10,
+     "YT": 25
+    },
+    "BASRC": {
+     "Agency": 157,
+     "MAFiMS": 141
+    },
+    "FIRECAUS": {
+     "Human": 84,
+     "Natural": 116,
+     "Undetermined": 98
+    },
+    "FIREMAPM": {
+     "Buffered points": 7,
+     "Manually delineated": 82,
+     "Processed imagery": 141,
+     "Undefined": 68
+    },
+    "FIREMAPS": {
+     "Aerial photography": 6,
+     "Aerial survey": 3,
+     "Landsat MSS": 141,
+     "Other sources": 8,
+     "Undefined": 140
+    },
+    "PRESCRIBED": {
+     "None": 298
+    }
+   },
+   "version_date": "20261027",
+   "year": 1975
+  },
+  "1976": {
+   "bbox": [
+    -140.59004,
+    45.280655,
+    -54.034628,
+    69.020428
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1540,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -1908324.696,
+    -61287.083,
+    2825490.28,
+    2597286.892
+   ],
+   "release": "R2",
+   "repaired": 0,
+   "row_hash": "14465113515759628704553:1548",
+   "rows": 1548,
+   "sev_null_rows": 1548,
+   "source": {
+    "name": "NBAC_1976_R2_20261027.zip",
+    "sha256": "f16c87f27f6427693b4d39f847943ef33de046d1390275554948011db0af1ce4",
+    "size": 12236828
+   },
+   "sum_size_ha": 2305888.535,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1457,
+     "true": 91
+    },
+    "ADMIN_NAME": {
+     "AB": 15,
+     "BC": 53,
+     "MB": 1101,
+     "NL": 32,
+     "NS": 1,
+     "NT": 104,
+     "ON": 118,
+     "PC": 2,
+     "QC": 107,
+     "SK": 10,
+     "YT": 5
+    },
+    "BASRC": {
+     "Agency": 1200,
+     "MAFiMS": 348
+    },
+    "FIRECAUS": {
+     "Human": 85,
+     "Natural": 242,
+     "Undetermined": 1221
+    },
+    "FIREMAPM": {
+     "Buffered points": 774,
+     "Manually delineated": 45,
+     "Processed imagery": 348,
+     "Undefined": 381
+    },
+    "FIREMAPS": {
+     "Aerial photography": 11,
+     "Aerial survey": 11,
+     "Landsat MSS": 348,
+     "Other sources": 10,
+     "Satellite undefined": 1,
+     "Undefined": 1167
+    },
+    "PRESCRIBED": {
+     "None": 1548
+    }
+   },
+   "version_date": "20261027",
+   "year": 1976
+  },
+  "1977": {
+   "bbox": [
+    -140.474013,
+    46.217543,
+    -60.350253,
+    68.429168
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1126,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2056150.472,
+    -138700.773,
+    2256446.166,
+    2733071.13
+   ],
+   "release": "R2",
+   "repaired": 0,
+   "row_hash": "10198825684056535388976:1132",
+   "rows": 1132,
+   "sev_null_rows": 1132,
+   "source": {
+    "name": "NBAC_1977_R2_20261027.zip",
+    "sha256": "b95258fe86b956f03824f1c31085241f10aa5e203151a4c07d4a65d3811dc490",
+    "size": 6577580
+   },
+   "sum_size_ha": 1187695.906,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1050,
+     "true": 82
+    },
+    "ADMIN_NAME": {
+     "AB": 10,
+     "BC": 35,
+     "MB": 923,
+     "NL": 2,
+     "NT": 53,
+     "ON": 48,
+     "PC": 5,
+     "QC": 21,
+     "SK": 17,
+     "YT": 18
+    },
+    "BASRC": {
+     "Agency": 997,
+     "MAFiMS": 135
+    },
+    "FIRECAUS": {
+     "Human": 65,
+     "Natural": 115,
+     "Undetermined": 952
+    },
+    "FIREMAPM": {
+     "Buffered points": 644,
+     "Manually delineated": 39,
+     "Processed imagery": 135,
+     "Undefined": 314
+    },
+    "FIREMAPS": {
+     "Aerial photography": 1,
+     "Aerial survey": 3,
+     "Landsat MSS": 135,
+     "Other sources": 19,
+     "Undefined": 974
+    },
+    "PRESCRIBED": {
+     "None": 1132
+    }
+   },
+   "version_date": "20261027",
+   "year": 1977
+  },
+  "1978": {
+   "bbox": [
+    -138.500654,
+    45.499629,
+    -61.827097,
+    65.517549
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 497,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2178427.452,
+    -210948.875,
+    2249972.994,
+    2360859.68
+   ],
+   "release": "R2",
+   "repaired": 0,
+   "row_hash": "4552080572123072877618:497",
+   "rows": 497,
+   "sev_null_rows": 497,
+   "source": {
+    "name": "NBAC_1978_R2_20261027.zip",
+    "sha256": "713135b4b43c483fc1c93c902e24d09a967223f272694d82c9b21ddb7a0b487e",
+    "size": 1931229
+   },
+   "sum_size_ha": 251734.699,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 477,
+     "true": 20
+    },
+    "ADMIN_NAME": {
+     "AB": 10,
+     "BC": 72,
+     "MB": 372,
+     "NT": 17,
+     "ON": 8,
+     "PC": 1,
+     "QC": 8,
+     "SK": 6,
+     "YT": 3
+    },
+    "BASRC": {
+     "Agency": 458,
+     "MAFiMS": 39
+    },
+    "FIRECAUS": {
+     "Human": 56,
+     "Natural": 54,
+     "Undetermined": 387
+    },
+    "FIREMAPM": {
+     "Buffered points": 289,
+     "Manually delineated": 69,
+     "Processed imagery": 39,
+     "Undefined": 100
+    },
+    "FIREMAPS": {
+     "Aerial photography": 8,
+     "Landsat MSS": 39,
+     "Other sources": 3,
+     "Undefined": 447
+    },
+    "PRESCRIBED": {
+     "None": 497
+    }
+   },
+   "version_date": "20261027",
+   "year": 1978
+  },
+  "1979": {
+   "bbox": [
+    -140.31941,
+    46.860183,
+    -65.522548,
+    68.329519
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1044,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2290443.997,
+    3.843,
+    1849065.333,
+    2723783.501
+   ],
+   "release": "R2",
+   "repaired": 0,
+   "row_hash": "9520162731506181934967:1053",
+   "rows": 1053,
+   "sev_null_rows": 1053,
+   "source": {
+    "name": "NBAC_1979_R2_20261027.zip",
+    "sha256": "16716a390f169f8246af0c8b712b83ef9d544fcfed0a016e256c448a34fa4831",
+    "size": 12694064
+   },
+   "sum_size_ha": 2524932.096,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1007,
+     "true": 46
+    },
+    "ADMIN_NAME": {
+     "AB": 25,
+     "BC": 163,
+     "MB": 689,
+     "NL": 1,
+     "NT": 101,
+     "ON": 26,
+     "PC": 12,
+     "QC": 4,
+     "SK": 28,
+     "YT": 4
+    },
+    "BASRC": {
+     "Agency": 876,
+     "MAFiMS": 177
+    },
+    "FIRECAUS": {
+     "Human": 139,
+     "Natural": 178,
+     "Undetermined": 736
+    },
+    "FIREMAPM": {
+     "Buffered points": 534,
+     "Manually delineated": 159,
+     "Processed imagery": 177,
+     "Undefined": 183
+    },
+    "FIREMAPS": {
+     "Aerial photography": 16,
+     "Landsat MSS": 177,
+     "Other sources": 6,
+     "Undefined": 854
+    },
+    "PRESCRIBED": {
+     "None": 1053
+    }
+   },
+   "version_date": "20261027",
+   "year": 1979
+  },
+  "1980": {
+   "bbox": [
+    -140.412783,
+    43.877223,
+    -55.936295,
+    68.077925
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 515,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2179905.78,
+    -57767.942,
+    2682810.464,
+    2659898.826
+   ],
+   "release": "R2",
+   "repaired": 1,
+   "row_hash": "4857192447383641121465:528",
+   "rows": 528,
+   "sev_null_rows": 528,
+   "source": {
+    "name": "NBAC_1980_R2_20261027.zip",
+    "sha256": "e62140ecf8c58885765a38397126533c28a7c653dcd8f6a807d9c2465173f8b9",
+    "size": 11767191
+   },
+   "sum_size_ha": 4722220.602,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 364,
+     "true": 164
+    },
+    "ADMIN_NAME": {
+     "AB": 47,
+     "BC": 123,
+     "MB": 105,
+     "NL": 1,
+     "NS": 1,
+     "NT": 60,
+     "ON": 60,
+     "PC": 16,
+     "QC": 16,
+     "SK": 81,
+     "YT": 18
+    },
+    "BASRC": {
+     "Agency": 323,
+     "MAFiMS": 205
+    },
+    "FIRECAUS": {
+     "Human": 191,
+     "Natural": 240,
+     "Undetermined": 97
+    },
+    "FIREMAPM": {
+     "Buffered points": 13,
+     "Manually delineated": 151,
+     "Processed imagery": 205,
+     "Undefined": 159
+    },
+    "FIREMAPS": {
+     "Aerial photography": 35,
+     "Landsat MSS": 206,
+     "Other sources": 17,
+     "Undefined": 270
+    },
+    "PRESCRIBED": {
+     "None": 528
+    }
+   },
+   "version_date": "20261027",
+   "year": 1980
+  },
+  "1981": {
+   "bbox": [
+    -138.113845,
+    46.825161,
+    -54.190937,
+    64.77381
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 443,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2080992.434,
+    -65939.119,
+    2825560.874,
+    2268663.521
+   ],
+   "release": "R2",
+   "repaired": 1,
+   "row_hash": "4123709233203820174738:452",
+   "rows": 452,
+   "sev_null_rows": 452,
+   "source": {
+    "name": "NBAC_1981_R2_20261027.zip",
+    "sha256": "1d1fd8f936aa773195fd7ad41ecb4c4a841b8b586596f61a876c7f516d0d7318",
+    "size": 17028743
+   },
+   "sum_size_ha": 5115169.354,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 349,
+     "true": 103
+    },
+    "ADMIN_NAME": {
+     "AB": 29,
+     "BC": 108,
+     "MB": 85,
+     "NL": 3,
+     "NT": 37,
+     "ON": 55,
+     "PC": 22,
+     "QC": 27,
+     "SK": 83,
+     "YT": 3
+    },
+    "BASRC": {
+     "Agency": 238,
+     "MAFiMS": 214
+    },
+    "FIRECAUS": {
+     "Human": 112,
+     "Natural": 278,
+     "Undetermined": 62
+    },
+    "FIREMAPM": {
+     "Buffered points": 5,
+     "Manually delineated": 115,
+     "Processed imagery": 214,
+     "Undefined": 118
+    },
+    "FIREMAPS": {
+     "Aerial photography": 16,
+     "Landsat MSS": 215,
+     "Other sources": 17,
+     "Undefined": 204
+    },
+    "PRESCRIBED": {
+     "None": 452
+    }
+   },
+   "version_date": "20261027",
+   "year": 1981
+  },
+  "1982": {
+   "bbox": [
+    -140.862215,
+    46.46068,
+    -53.960496,
+    68.37082
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 352,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2139408.866,
+    -28283.792,
+    2835171.57,
+    2551115.734
+   ],
+   "release": "R2",
+   "repaired": 0,
+   "row_hash": "3373356254373107931853:362",
+   "rows": 362,
+   "sev_null_rows": 362,
+   "source": {
+    "name": "NBAC_1982_R2_20261027.zip",
+    "sha256": "1b189a9eac05510ed5182571b0e6ff97ea6bf9691d828da8f625e4809f990940",
+    "size": 6574681
+   },
+   "sum_size_ha": 1660195.33,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 298,
+     "true": 64
+    },
+    "ADMIN_NAME": {
+     "AB": 65,
+     "BC": 93,
+     "MB": 20,
+     "NB": 2,
+     "NL": 3,
+     "NT": 84,
+     "ON": 6,
+     "PC": 5,
+     "QC": 27,
+     "SK": 26,
+     "YT": 31
+    },
+    "BASRC": {
+     "Agency": 220,
+     "MAFiMS": 142
+    },
+    "FIRECAUS": {
+     "Human": 84,
+     "Natural": 250,
+     "Undetermined": 28
+    },
+    "FIREMAPM": {
+     "Buffered points": 11,
+     "Manually delineated": 121,
+     "Processed imagery": 142,
+     "Undefined": 88
+    },
+    "FIREMAPS": {
+     "Aerial photography": 40,
+     "Landsat MSS": 149,
+     "Other sources": 22,
+     "Undefined": 151
+    },
+    "PRESCRIBED": {
+     "None": 362
+    }
+   },
+   "version_date": "20261027",
+   "year": 1982
+  },
+  "1983": {
+   "bbox": [
+    -141.001419,
+    46.691123,
+    -57.182491,
+    67.344505
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 398,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2127236.852,
+    -53460.681,
+    2592728.572,
+    2566878.341
+   ],
+   "release": "R2",
+   "repaired": 0,
+   "row_hash": "3750742098206849467499:403",
+   "rows": 403,
+   "sev_null_rows": 403,
+   "source": {
+    "name": "NBAC_1983_R2_20261027.zip",
+    "sha256": "af8eb5f97a3607e66e3b91d3b92a79dec823fc5f1394d680ae49569619fb485e",
+    "size": 10765899
+   },
+   "sum_size_ha": 1806190.868,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 307,
+     "true": 96
+    },
+    "ADMIN_NAME": {
+     "AB": 4,
+     "BC": 77,
+     "MB": 19,
+     "NB": 1,
+     "NL": 6,
+     "NT": 82,
+     "ON": 72,
+     "PC": 17,
+     "QC": 65,
+     "SK": 21,
+     "YT": 39
+    },
+    "BASRC": {
+     "Agency": 216,
+     "MAFiMS": 187
+    },
+    "FIRECAUS": {
+     "Human": 106,
+     "Natural": 271,
+     "Undetermined": 26
+    },
+    "FIREMAPM": {
+     "Buffered points": 16,
+     "Manually delineated": 96,
+     "Processed imagery": 187,
+     "Undefined": 104
+    },
+    "FIREMAPS": {
+     "Aerial photography": 3,
+     "Landsat": 1,
+     "Landsat MSS": 195,
+     "Other sources": 20,
+     "Undefined": 184
+    },
+    "PRESCRIBED": {
+     "None": 401,
+     "true": 2
+    }
+   },
+   "version_date": "20261027",
+   "year": 1983
+  },
+  "1984": {
+   "bbox": [
+    -138.927221,
+    43.523369,
+    -55.949337,
+    68.05569
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 380,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2214827.686,
+    -66048.446,
+    2630471.44,
+    2657209.592
+   ],
+   "release": "R2",
+   "repaired": 0,
+   "row_hash": "3535583994912315236961:387",
+   "rows": 387,
+   "sev_null_rows": 387,
+   "source": {
+    "name": "NBAC_1984_R2_20261027.zip",
+    "sha256": "5aaa0f4005c6f11f8be9b094a27f0202938e7b2888ac8278b054fabb8b833ff5",
+    "size": 5611440
+   },
+   "sum_size_ha": 880480.855,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 340,
+     "true": 47
+    },
+    "ADMIN_NAME": {
+     "AB": 24,
+     "BC": 93,
+     "MB": 87,
+     "NL": 3,
+     "NS": 4,
+     "NT": 69,
+     "ON": 28,
+     "PC": 15,
+     "QC": 3,
+     "SK": 45,
+     "YT": 16
+    },
+    "BASRC": {
+     "Agency": 196,
+     "MAFiMS": 191
+    },
+    "FIRECAUS": {
+     "Human": 119,
+     "Natural": 190,
+     "Undetermined": 78
+    },
+    "FIREMAPM": {
+     "Buffered points": 11,
+     "Manually delineated": 92,
+     "Processed imagery": 191,
+     "Undefined": 93
+    },
+    "FIREMAPS": {
+     "Aerial photography": 10,
+     "Landsat": 186,
+     "Landsat MSS": 16,
+     "Other sources": 10,
+     "Undefined": 165
+    },
+    "PRESCRIBED": {
+     "None": 384,
+     "true": 3
+    }
+   },
+   "version_date": "20261027",
+   "year": 1984
+  },
+  "1985": {
+   "bbox": [
+    -140.713242,
+    45.879557,
+    -53.981233,
+    68.337169
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 409,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2307184.844,
+    -144387.116,
+    2772467.642,
+    2566540.116
+   ],
+   "release": "R2",
+   "repaired": 0,
+   "row_hash": "3843764964166959791122:411",
+   "rows": 411,
+   "sev_null_rows": 411,
+   "source": {
+    "name": "NBAC_1985_R2_20261027.zip",
+    "sha256": "c83470f4125c10b3c76520a498fca8bef5ca59239d21039853bd0f1ca5df29ae",
+    "size": 6061572
+   },
+   "sum_size_ha": 699015.549,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 397,
+     "true": 14
+    },
+    "ADMIN_NAME": {
+     "AB": 19,
+     "BC": 235,
+     "MB": 31,
+     "NB": 2,
+     "NL": 20,
+     "NT": 28,
+     "ON": 8,
+     "PC": 9,
+     "QC": 32,
+     "SK": 20,
+     "YT": 7
+    },
+    "BASRC": {
+     "Agency": 211,
+     "MAFiMS": 200
+    },
+    "FIRECAUS": {
+     "Human": 164,
+     "Natural": 215,
+     "Undefined": 1,
+     "Undetermined": 31
+    },
+    "FIREMAPM": {
+     "Buffered points": 13,
+     "Manually delineated": 182,
+     "Processed imagery": 200,
+     "Undefined": 16
+    },
+    "FIREMAPS": {
+     "Aerial photography": 14,
+     "Landsat": 196,
+     "Landsat MSS": 4,
+     "Other sources": 2,
+     "Undefined": 195
+    },
+    "PRESCRIBED": {
+     "None": 410,
+     "true": 1
+    }
+   },
+   "version_date": "20261027",
+   "year": 1985
+  },
+  "1986": {
+   "bbox": [
+    -141.001328,
+    45.500837,
+    -52.676513,
+    68.658638
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 362,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2130138.431,
+    -57971.351,
+    2981026.017,
+    2600911.355
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "3429241129578849819537:363",
+   "rows": 363,
+   "sev_null_rows": 10,
+   "source": {
+    "name": "NBAC_1986_R3_20261027.zip",
+    "sha256": "92de7fe2b073b7227663b10260ae9ec1c741456e86b8c246cf692c012378c2d5",
+    "size": 9023256
+   },
+   "sum_size_ha": 815548.056,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 345,
+     "true": 18
+    },
+    "ADMIN_NAME": {
+     "AB": 14,
+     "BC": 121,
+     "DND": 1,
+     "MB": 12,
+     "NB": 12,
+     "NL": 18,
+     "NT": 42,
+     "ON": 37,
+     "PC": 7,
+     "QC": 34,
+     "SK": 16,
+     "YT": 49
+    },
+    "BASRC": {
+     "Agency": 131,
+     "C2C": 140,
+     "MAFiMS": 89,
+     "TFMS": 3
+    },
+    "FIRECAUS": {
+     "Human": 161,
+     "Natural": 170,
+     "Undefined": 1,
+     "Undetermined": 31
+    },
+    "FIREMAPM": {
+     "Buffered points": 13,
+     "Manually delineated": 87,
+     "Processed imagery": 232,
+     "Undefined": 31
+    },
+    "FIREMAPS": {
+     "Aerial photography": 6,
+     "Aerial survey": 5,
+     "Landsat": 235,
+     "Undefined": 117
+    },
+    "PRESCRIBED": {
+     "None": 361,
+     "true": 2
+    }
+   },
+   "version_date": "20261027",
+   "year": 1986
+  },
+  "1987": {
+   "bbox": [
+    -140.279919,
+    44.274578,
+    -53.492127,
+    68.593958
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 565,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2228010.475,
+    -62615.326,
+    2952114.125,
+    2673454.022
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "5151978309898230206381:567",
+   "rows": 567,
+   "sev_null_rows": 2,
+   "source": {
+    "name": "NBAC_1987_R3_20261027.zip",
+    "sha256": "0a1db55a37882903fb775c69fcb96aeb8cb92ad10e240bb74a40b3871f7080cb",
+    "size": 12064688
+   },
+   "sum_size_ha": 900360.112,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 523,
+     "true": 44
+    },
+    "ADMIN_NAME": {
+     "AB": 41,
+     "BC": 167,
+     "MB": 46,
+     "NL": 12,
+     "NS": 4,
+     "NT": 121,
+     "ON": 53,
+     "PC": 7,
+     "QC": 34,
+     "SK": 70,
+     "YT": 12
+    },
+    "BASRC": {
+     "Agency": 185,
+     "C2C": 235,
+     "MAFiMS": 138,
+     "TFMS": 9
+    },
+    "FIRECAUS": {
+     "Human": 213,
+     "Natural": 303,
+     "Undetermined": 51
+    },
+    "FIREMAPM": {
+     "Buffered points": 13,
+     "Manually delineated": 117,
+     "Processed imagery": 383,
+     "Undefined": 54
+    },
+    "FIREMAPS": {
+     "Aerial photography": 10,
+     "Aerial survey": 5,
+     "Landsat": 385,
+     "Other sources": 6,
+     "Undefined": 161
+    },
+    "PRESCRIBED": {
+     "None": 561,
+     "true": 6
+    }
+   },
+   "version_date": "20261027",
+   "year": 1987
+  },
+  "1988": {
+   "bbox": [
+    -140.85205,
+    45.098366,
+    -61.524206,
+    69.580799
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 559,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2217144.455,
+    -276248.883,
+    2406909.14,
+    2650154.251
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "5202998531053175179055:563",
+   "rows": 563,
+   "sev_null_rows": 1,
+   "source": {
+    "name": "NBAC_1988_R3_20261027.zip",
+    "sha256": "cecfe52708183186b0bc810ea634c2c6493003c06863f142228a76662b416d05",
+    "size": 14003406
+   },
+   "sum_size_ha": 1222793.761,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 526,
+     "true": 37
+    },
+    "ADMIN_NAME": {
+     "AB": 17,
+     "BC": 79,
+     "MB": 115,
+     "NB": 1,
+     "NL": 3,
+     "NS": 1,
+     "NT": 43,
+     "ON": 148,
+     "PC": 4,
+     "QC": 104,
+     "SK": 42,
+     "YT": 6
+    },
+    "BASRC": {
+     "Agency": 127,
+     "C2C": 262,
+     "MAFiMS": 168,
+     "TFMS": 6
+    },
+    "FIRECAUS": {
+     "Human": 146,
+     "Natural": 336,
+     "Undefined": 1,
+     "Undetermined": 80
+    },
+    "FIREMAPM": {
+     "Buffered points": 33,
+     "Manually delineated": 41,
+     "Processed imagery": 436,
+     "Undefined": 53
+    },
+    "FIREMAPS": {
+     "Aerial photography": 3,
+     "Aerial survey": 3,
+     "Landsat": 437,
+     "Undefined": 120
+    },
+    "PRESCRIBED": {
+     "None": 561,
+     "true": 2
+    }
+   },
+   "version_date": "20261027",
+   "year": 1988
+  },
+  "1989": {
+   "bbox": [
+    -140.842405,
+    46.326522,
+    -55.905139,
+    69.307058
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1244,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2145253.981,
+    -53701.808,
+    2687433.583,
+    2568896.514
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "11492961268778330181561:1262",
+   "rows": 1262,
+   "sev_null_rows": 8,
+   "source": {
+    "name": "NBAC_1989_R3_20261027.zip",
+    "sha256": "620202149ec68ae9097e74f6c1ccd725a6cfa5efe8f00d99a6eca5e0059c1c67",
+    "size": 56534937
+   },
+   "sum_size_ha": 6687682.914,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1208,
+     "true": 54
+    },
+    "ADMIN_NAME": {
+     "AB": 17,
+     "BC": 110,
+     "MB": 325,
+     "NB": 2,
+     "NL": 17,
+     "NT": 222,
+     "ON": 200,
+     "PC": 14,
+     "QC": 143,
+     "SK": 144,
+     "YT": 68
+    },
+    "BASRC": {
+     "Agency": 178,
+     "C2C": 430,
+     "MAFiMS": 637,
+     "TFMS": 17
+    },
+    "FIRECAUS": {
+     "Human": 168,
+     "Natural": 819,
+     "Undetermined": 275
+    },
+    "FIREMAPM": {
+     "Buffered points": 39,
+     "Manually delineated": 49,
+     "Processed imagery": 1084,
+     "Undefined": 90
+    },
+    "FIREMAPS": {
+     "Aerial photography": 2,
+     "Aerial survey": 10,
+     "Landsat": 1092,
+     "Undefined": 158
+    },
+    "PRESCRIBED": {
+     "None": 1258,
+     "true": 4
+    }
+   },
+   "version_date": "20261027",
+   "year": 1989
+  },
+  "1990": {
+   "bbox": [
+    -140.851184,
+    43.778274,
+    -57.193001,
+    68.277854
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 528,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2210869.677,
+    -160663.964,
+    2592155.322,
+    2675039.045
+   ],
+   "release": "R3",
+   "repaired": 1,
+   "row_hash": "5182464347288174245891:532",
+   "rows": 532,
+   "sev_null_rows": 0,
+   "source": {
+    "name": "NBAC_1990_R3_20261027.zip",
+    "sha256": "87175462cef2c491b3b6f8c217bb021e3a24d849ac37a39a33fc8da4725f9aae",
+    "size": 10759741
+   },
+   "sum_size_ha": 870473.192,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 508,
+     "true": 24
+    },
+    "ADMIN_NAME": {
+     "AB": 64,
+     "BC": 116,
+     "DND": 1,
+     "MB": 55,
+     "NB": 2,
+     "NL": 18,
+     "NS": 3,
+     "NT": 39,
+     "ON": 73,
+     "PC": 9,
+     "QC": 68,
+     "SK": 57,
+     "YT": 27
+    },
+    "BASRC": {
+     "Agency": 132,
+     "C2C": 275,
+     "MAFiMS": 122,
+     "TFMS": 3
+    },
+    "FIRECAUS": {
+     "Human": 107,
+     "Natural": 352,
+     "Undetermined": 73
+    },
+    "FIREMAPM": {
+     "Buffered points": 37,
+     "Manually delineated": 62,
+     "Processed imagery": 400,
+     "Undefined": 33
+    },
+    "FIREMAPS": {
+     "Aerial photography": 24,
+     "Aerial survey": 2,
+     "Landsat": 402,
+     "Undefined": 104
+    },
+    "PRESCRIBED": {
+     "None": 529,
+     "true": 3
+    }
+   },
+   "version_date": "20261027",
+   "year": 1990
+  },
+  "1991": {
+   "bbox": [
+    -141.001414,
+    43.787521,
+    -58.607543,
+    68.49055
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 601,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2097523.603,
+    -234714.161,
+    2530125.166,
+    2513406.447
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "5818113162685586363748:610",
+   "rows": 610,
+   "sev_null_rows": 9,
+   "source": {
+    "name": "NBAC_1991_R3_20261027.zip",
+    "sha256": "4ad607ec1c8385e87a53f37b99a8b8cc5ec6dbc7873315eff1061248616cf0a6",
+    "size": 17373042
+   },
+   "sum_size_ha": 1551623.541,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 574,
+     "true": 36
+    },
+    "ADMIN_NAME": {
+     "AB": 22,
+     "BC": 78,
+     "DND": 4,
+     "MB": 78,
+     "NB": 4,
+     "NL": 24,
+     "NS": 9,
+     "NT": 93,
+     "ON": 100,
+     "PC": 17,
+     "QC": 87,
+     "SK": 47,
+     "YT": 47
+    },
+    "BASRC": {
+     "Agency": 147,
+     "C2C": 258,
+     "MAFiMS": 192,
+     "TFMS": 13
+    },
+    "FIRECAUS": {
+     "Human": 186,
+     "Natural": 304,
+     "Undefined": 1,
+     "Undetermined": 119
+    },
+    "FIREMAPM": {
+     "Buffered points": 46,
+     "Manually delineated": 45,
+     "Processed imagery": 467,
+     "Undefined": 52
+    },
+    "FIREMAPS": {
+     "Aerial photography": 5,
+     "Aerial survey": 4,
+     "Landsat": 477,
+     "Undefined": 124
+    },
+    "PRESCRIBED": {
+     "None": 605,
+     "true": 5
+    }
+   },
+   "version_date": "20261027",
+   "year": 1991
+  },
+  "1992": {
+   "bbox": [
+    -141.00142,
+    44.809524,
+    -61.540412,
+    68.229349
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 353,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2123987.291,
+    -154285.744,
+    2497563.738,
+    2568459.835
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "3280484715922382000908:355",
+   "rows": 355,
+   "sev_null_rows": 1,
+   "source": {
+    "name": "NBAC_1992_R3_20261027.zip",
+    "sha256": "4882a9a29559486c5283a302d5e6d993e83270b4982919f9cebecd53999f6558",
+    "size": 8998092
+   },
+   "sum_size_ha": 884511.396,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 342,
+     "true": 13
+    },
+    "ADMIN_NAME": {
+     "AB": 17,
+     "BC": 75,
+     "MB": 54,
+     "NB": 5,
+     "NL": 8,
+     "NS": 4,
+     "NT": 57,
+     "ON": 47,
+     "PC": 7,
+     "QC": 36,
+     "SK": 31,
+     "YT": 14
+    },
+    "BASRC": {
+     "Agency": 80,
+     "C2C": 154,
+     "MAFiMS": 119,
+     "TFMS": 2
+    },
+    "FIRECAUS": {
+     "Human": 99,
+     "Natural": 195,
+     "Undefined": 1,
+     "Undetermined": 60
+    },
+    "FIREMAPM": {
+     "Buffered points": 31,
+     "Manually delineated": 18,
+     "Processed imagery": 276,
+     "Undefined": 30
+    },
+    "FIREMAPS": {
+     "Aerial photography": 4,
+     "Aerial survey": 2,
+     "Landsat": 277,
+     "Undefined": 72
+    },
+    "PRESCRIBED": {
+     "None": 351,
+     "true": 4
+    }
+   },
+   "version_date": "20261027",
+   "year": 1992
+  },
+  "1993": {
+   "bbox": [
+    -140.81362,
+    45.766702,
+    -62.20192,
+    69.426112
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 382,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2126269.959,
+    -19484.762,
+    2190930.591,
+    2580827.094
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "3511584916737324223644:384",
+   "rows": 384,
+   "sev_null_rows": 2,
+   "source": {
+    "name": "NBAC_1993_R3_20261027.zip",
+    "sha256": "032a68fa6fbbffb9f22b6b87bbf93a936e887256066e05b16344d7c626595b54",
+    "size": 12840561
+   },
+   "sum_size_ha": 1963685.511,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 374,
+     "true": 10
+    },
+    "ADMIN_NAME": {
+     "AB": 49,
+     "BC": 44,
+     "DND": 3,
+     "MB": 26,
+     "NB": 1,
+     "NL": 9,
+     "NT": 128,
+     "ON": 20,
+     "PC": 9,
+     "QC": 15,
+     "SK": 48,
+     "YT": 32
+    },
+    "BASRC": {
+     "Agency": 94,
+     "C2C": 172,
+     "MAFiMS": 108,
+     "TFMS": 10
+    },
+    "FIRECAUS": {
+     "Human": 69,
+     "Natural": 236,
+     "Undefined": 1,
+     "Undetermined": 78
+    },
+    "FIREMAPM": {
+     "Buffered points": 28,
+     "Manually delineated": 23,
+     "Processed imagery": 291,
+     "Undefined": 42
+    },
+    "FIREMAPS": {
+     "Aerial photography": 16,
+     "Aerial survey": 1,
+     "Landsat": 291,
+     "Undefined": 76
+    },
+    "PRESCRIBED": {
+     "None": 380,
+     "true": 4
+    }
+   },
+   "version_date": "20261027",
+   "year": 1993
+  },
+  "1994": {
+   "bbox": [
+    -140.909392,
+    44.038806,
+    -55.479014,
+    67.887086
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 720,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2121992.675,
+    -157563.915,
+    2719098.553,
+    2577906.667
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "6784450638783417897707:732",
+   "rows": 732,
+   "sev_null_rows": 2,
+   "source": {
+    "name": "NBAC_1994_R3_20261027.zip",
+    "sha256": "51048c479a49dfb5bc331102ba0758e2da45ec0f4ad2d3a7d81d931a2997f02b",
+    "size": 44215499
+   },
+   "sum_size_ha": 5046312.671,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 703,
+     "true": 29
+    },
+    "ADMIN_NAME": {
+     "AB": 45,
+     "BC": 111,
+     "DND": 2,
+     "MB": 126,
+     "NL": 7,
+     "NS": 1,
+     "NT": 178,
+     "ON": 57,
+     "PC": 22,
+     "QC": 40,
+     "SK": 59,
+     "YT": 84
+    },
+    "BASRC": {
+     "Agency": 195,
+     "C2C": 256,
+     "MAFiMS": 269,
+     "TFMS": 12
+    },
+    "FIRECAUS": {
+     "Human": 93,
+     "Natural": 457,
+     "Undetermined": 182
+    },
+    "FIREMAPM": {
+     "Buffered points": 49,
+     "Direct from GPS": 13,
+     "Manually delineated": 40,
+     "Processed imagery": 539,
+     "Undefined": 91
+    },
+    "FIREMAPS": {
+     "Aerial photography": 3,
+     "Aerial survey": 16,
+     "Landsat": 547,
+     "Undefined": 166
+    },
+    "PRESCRIBED": {
+     "None": 729,
+     "true": 3
+    }
+   },
+   "version_date": "20261027",
+   "year": 1994
+  },
+  "1995": {
+   "bbox": [
+    -140.905834,
+    45.608357,
+    -61.173654,
+    69.380325
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 799,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2154606.727,
+    -104610.753,
+    2232483.147,
+    2642814.895
+   ],
+   "release": "R3",
+   "repaired": 2,
+   "row_hash": "7527651508276530813011:806",
+   "rows": 806,
+   "sev_null_rows": 4,
+   "source": {
+    "name": "NBAC_1995_R3_20261027.zip",
+    "sha256": "44655632392e50881050bebf9b5abed2fc7bd2a4888119968e87fbceff2a4b8c",
+    "size": 56977684
+   },
+   "sum_size_ha": 5770473.159,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 771,
+     "true": 35
+    },
+    "ADMIN_NAME": {
+     "AB": 26,
+     "BC": 58,
+     "MB": 114,
+     "NB": 4,
+     "NL": 3,
+     "NT": 65,
+     "ON": 193,
+     "PC": 31,
+     "QC": 194,
+     "SK": 76,
+     "YT": 42
+    },
+    "BASRC": {
+     "Agency": 152,
+     "C2C": 356,
+     "MAFiMS": 294,
+     "TFMS": 4
+    },
+    "FIRECAUS": {
+     "Human": 138,
+     "Natural": 539,
+     "Undetermined": 129
+    },
+    "FIREMAPM": {
+     "Buffered points": 19,
+     "Direct from GPS": 46,
+     "Manually delineated": 23,
+     "Processed imagery": 654,
+     "Undefined": 64
+    },
+    "FIREMAPS": {
+     "Aerial photography": 6,
+     "Aerial survey": 48,
+     "Landsat": 661,
+     "Undefined": 91
+    },
+    "PRESCRIBED": {
+     "None": 802,
+     "true": 4
+    }
+   },
+   "version_date": "20261027",
+   "year": 1995
+  },
+  "1996": {
+   "bbox": [
+    -140.894368,
+    45.793857,
+    -53.972779,
+    68.083248
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 900,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2190795.726,
+    -115034.812,
+    2826610.378,
+    2551440.915
+   ],
+   "release": "R3",
+   "repaired": 1,
+   "row_hash": "8306640397686266580094:909",
+   "rows": 909,
+   "sev_null_rows": 3,
+   "source": {
+    "name": "NBAC_1996_R3_20261027.zip",
+    "sha256": "7a3813b77965542f5a54722e8e47aabe51b2fbbfea75208f59937400963c9bc4",
+    "size": 26162977
+   },
+   "sum_size_ha": 1787493.539,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 867,
+     "true": 42
+    },
+    "ADMIN_NAME": {
+     "AB": 8,
+     "BC": 38,
+     "DND": 1,
+     "MB": 93,
+     "NB": 8,
+     "NL": 28,
+     "NT": 163,
+     "ON": 179,
+     "PC": 35,
+     "QC": 299,
+     "SK": 24,
+     "YT": 33
+    },
+    "BASRC": {
+     "Agency": 183,
+     "C2C": 403,
+     "MAFiMS": 303,
+     "TFMS": 20
+    },
+    "FIRECAUS": {
+     "Human": 67,
+     "Natural": 668,
+     "Undefined": 1,
+     "Undetermined": 173
+    },
+    "FIREMAPM": {
+     "Buffered points": 14,
+     "Direct from GPS": 61,
+     "Manually delineated": 15,
+     "Processed imagery": 727,
+     "Undefined": 92
+    },
+    "FIREMAPS": {
+     "Aerial survey": 63,
+     "Landsat": 732,
+     "Undefined": 114
+    },
+    "PRESCRIBED": {
+     "None": 907,
+     "true": 2
+    }
+   },
+   "version_date": "20261027",
+   "year": 1996
+  },
+  "1997": {
+   "bbox": [
+    -140.618537,
+    43.986843,
+    -55.464239,
+    68.639774
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 385,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2097646.942,
+    -123240.204,
+    2742129.807,
+    2576876.716
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "3669261996304707765651:387",
+   "rows": 387,
+   "sev_null_rows": 6,
+   "source": {
+    "name": "NBAC_1997_R3_20261027.zip",
+    "sha256": "ff8ac9a38247b72a4f77c2588449202f942b6d7291796013d57acbe4530b283a",
+    "size": 10120870
+   },
+   "sum_size_ha": 707814.509,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 371,
+     "true": 16
+    },
+    "ADMIN_NAME": {
+     "AB": 19,
+     "BC": 19,
+     "MB": 64,
+     "NL": 5,
+     "NS": 4,
+     "NT": 43,
+     "ON": 42,
+     "PC": 34,
+     "QC": 123,
+     "SK": 22,
+     "YT": 12
+    },
+    "BASRC": {
+     "Agency": 120,
+     "C2C": 162,
+     "MAFiMS": 97,
+     "TFMS": 8
+    },
+    "FIRECAUS": {
+     "Human": 52,
+     "Natural": 254,
+     "Undetermined": 81
+    },
+    "FIREMAPM": {
+     "Buffered points": 12,
+     "Direct from GPS": 35,
+     "Manually delineated": 14,
+     "Processed imagery": 267,
+     "Undefined": 59
+    },
+    "FIREMAPS": {
+     "Aerial photography": 3,
+     "Aerial survey": 30,
+     "Ground survey": 6,
+     "Landsat": 268,
+     "Other sources": 1,
+     "Undefined": 79
+    },
+    "PRESCRIBED": {
+     "None": 384,
+     "true": 3
+    }
+   },
+   "version_date": "20261027",
+   "year": 1997
+  },
+  "1998": {
+   "bbox": [
+    -140.681827,
+    43.807571,
+    -53.929241,
+    67.856223
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1259,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2187553.315,
+    -316523.075,
+    2842055.862,
+    2524094.914
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "11722560467806691383654:1277",
+   "rows": 1277,
+   "sev_null_rows": 6,
+   "source": {
+    "name": "NBAC_1998_R3_20261027.zip",
+    "sha256": "adbb715ba192c5e2928183572514c25a000de38cf926f213c39036e2820107d1",
+    "size": 39987346
+   },
+   "sum_size_ha": 4117290.624,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1192,
+     "true": 85
+    },
+    "ADMIN_NAME": {
+     "AB": 139,
+     "BC": 145,
+     "DND": 2,
+     "MB": 213,
+     "NB": 1,
+     "NL": 11,
+     "NS": 2,
+     "NT": 173,
+     "ON": 153,
+     "PC": 92,
+     "QC": 68,
+     "SK": 231,
+     "YT": 47
+    },
+    "BASRC": {
+     "Agency": 582,
+     "C2C": 354,
+     "MAFiMS": 339,
+     "TFMS": 2
+    },
+    "FIRECAUS": {
+     "Human": 178,
+     "Natural": 797,
+     "Undetermined": 302
+    },
+    "FIREMAPM": {
+     "Buffered points": 29,
+     "Direct from GPS": 32,
+     "Manually delineated": 122,
+     "Processed imagery": 695,
+     "Undefined": 399
+    },
+    "FIREMAPS": {
+     "Aerial photography": 60,
+     "Aerial survey": 20,
+     "Ground survey": 12,
+     "Landsat": 707,
+     "Satellite undefined": 2,
+     "Undefined": 476
+    },
+    "PRESCRIBED": {
+     "None": 1263,
+     "true": 14
+    }
+   },
+   "version_date": "20261027",
+   "year": 1998
+  },
+  "1999": {
+   "bbox": [
+    -141.001389,
+    43.495361,
+    -53.589041,
+    68.857295
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 912,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2112328.92,
+    -268681.978,
+    2921834.015,
+    2633625.016
+   ],
+   "release": "R3",
+   "repaired": 1,
+   "row_hash": "8367411699021583027746:931",
+   "rows": 931,
+   "sev_null_rows": 5,
+   "source": {
+    "name": "NBAC_1999_R3_20261027.zip",
+    "sha256": "c8ab02e8eb9b690dc4d72830b2d7f6d73a541baa3537ab5923a2aa1e3ab4957a",
+    "size": 20584094
+   },
+   "sum_size_ha": 1660144.467,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 878,
+     "true": 53
+    },
+    "ADMIN_NAME": {
+     "AB": 114,
+     "BC": 76,
+     "DND": 2,
+     "MB": 287,
+     "NB": 7,
+     "NL": 14,
+     "NS": 6,
+     "NT": 65,
+     "NU": 3,
+     "ON": 117,
+     "PC": 49,
+     "QC": 51,
+     "SK": 83,
+     "YT": 57
+    },
+    "BASRC": {
+     "Agency": 401,
+     "C2C": 359,
+     "MAFiMS": 168,
+     "TFMS": 3
+    },
+    "FIRECAUS": {
+     "Human": 181,
+     "Natural": 406,
+     "Undefined": 1,
+     "Undetermined": 343
+    },
+    "FIREMAPM": {
+     "Buffered points": 27,
+     "Direct from GPS": 56,
+     "Manually delineated": 82,
+     "Processed imagery": 530,
+     "Undefined": 236
+    },
+    "FIREMAPS": {
+     "Aerial photography": 33,
+     "Aerial survey": 25,
+     "Ground survey": 21,
+     "Landsat": 541,
+     "Undefined": 311
+    },
+    "PRESCRIBED": {
+     "None": 916,
+     "true": 15
+    }
+   },
+   "version_date": "20261027",
+   "year": 1999
+  },
+  "2000": {
+   "bbox": [
+    -139.965481,
+    43.236263,
+    -56.561751,
+    67.442605
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 801,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2180014.494,
+    -536031.458,
+    2614781.402,
+    2590486.567
+   ],
+   "release": "R3",
+   "repaired": 2,
+   "row_hash": "7385746242674096797789:807",
+   "rows": 807,
+   "sev_null_rows": 10,
+   "source": {
+    "name": "NBAC_2000_R3_20261027.zip",
+    "sha256": "9f2c69375fc9160d8d598ff137195a48c8a74e4ef2164094f8c77251735ee1d0",
+    "size": 8982274
+   },
+   "sum_size_ha": 586752.809,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 773,
+     "true": 34
+    },
+    "ADMIN_NAME": {
+     "AB": 67,
+     "BC": 68,
+     "DND": 1,
+     "MB": 287,
+     "NB": 1,
+     "NL": 39,
+     "NS": 1,
+     "NT": 110,
+     "NU": 7,
+     "ON": 33,
+     "PC": 86,
+     "QC": 56,
+     "SK": 39,
+     "YT": 12
+    },
+    "BASRC": {
+     "Agency": 473,
+     "C2C": 188,
+     "MAFiMS": 138,
+     "TFMS": 8
+    },
+    "FIRECAUS": {
+     "Human": 101,
+     "Natural": 328,
+     "Undefined": 1,
+     "Undetermined": 377
+    },
+    "FIREMAPM": {
+     "Buffered points": 207,
+     "Direct from GPS": 44,
+     "Manually delineated": 53,
+     "Processed imagery": 336,
+     "Undefined": 167
+    },
+    "FIREMAPS": {
+     "Aerial photography": 4,
+     "Aerial survey": 37,
+     "Ground survey": 7,
+     "Landsat": 343,
+     "Undefined": 416
+    },
+    "PRESCRIBED": {
+     "None": 792,
+     "true": 15
+    }
+   },
+   "version_date": "20261027",
+   "year": 2000
+  },
+  "2001": {
+   "bbox": [
+    -140.580266,
+    43.860607,
+    -59.885859,
+    69.365052
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 823,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2082938.156,
+    -416081.993,
+    2424916.205,
+    2665665.808
+   ],
+   "release": "R3",
+   "repaired": 3,
+   "row_hash": "7705233633002536930635:832",
+   "rows": 832,
+   "sev_null_rows": 10,
+   "source": {
+    "name": "NBAC_2001_R3_20261027.zip",
+    "sha256": "1d4ff9bf7e0d9b7fff4a374eaf66bcae3397d3490677a1f5d29b901679f02de4",
+    "size": 8611720
+   },
+   "sum_size_ha": 634857.656,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 799,
+     "true": 33
+    },
+    "ADMIN_NAME": {
+     "AB": 60,
+     "BC": 24,
+     "DND": 7,
+     "MB": 421,
+     "NB": 3,
+     "NL": 3,
+     "NS": 1,
+     "NT": 40,
+     "ON": 84,
+     "PC": 67,
+     "QC": 36,
+     "SK": 65,
+     "YT": 21
+    },
+    "BASRC": {
+     "Agency": 521,
+     "C2C": 207,
+     "MAFiMS": 101,
+     "TFMS": 3
+    },
+    "FIRECAUS": {
+     "Human": 92,
+     "Natural": 280,
+     "Undefined": 3,
+     "Undetermined": 457
+    },
+    "FIREMAPM": {
+     "Buffered points": 262,
+     "Direct from GPS": 48,
+     "Manually delineated": 44,
+     "Processed imagery": 312,
+     "Undefined": 166
+    },
+    "FIREMAPS": {
+     "Aerial photography": 12,
+     "Aerial survey": 27,
+     "Ground survey": 9,
+     "Landsat": 330,
+     "Other sources": 1,
+     "Undefined": 453
+    },
+    "PRESCRIBED": {
+     "None": 816,
+     "true": 16
+    }
+   },
+   "version_date": "20261027",
+   "year": 2001
+  },
+  "2002": {
+   "bbox": [
+    -139.240286,
+    45.535537,
+    -53.97321,
+    68.360163
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 849,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -1939804.019,
+    -205344.407,
+    2829480.332,
+    2676360.411
+   ],
+   "release": "R3",
+   "repaired": 2,
+   "row_hash": "7730334810729726665480:854",
+   "rows": 854,
+   "sev_null_rows": 8,
+   "source": {
+    "name": "NBAC_2002_R3_20261027.zip",
+    "sha256": "255788d1647c1df6be1710a964926ab235ba077b14d12f6b2382293a7f2adbef",
+    "size": 31508117
+   },
+   "sum_size_ha": 2587305.878,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 806,
+     "true": 48
+    },
+    "ADMIN_NAME": {
+     "AB": 95,
+     "BC": 27,
+     "DND": 3,
+     "MB": 265,
+     "NB": 2,
+     "NL": 6,
+     "NT": 32,
+     "ON": 109,
+     "PC": 62,
+     "QC": 124,
+     "SK": 118,
+     "YT": 11
+    },
+    "BASRC": {
+     "Agency": 418,
+     "C2C": 284,
+     "MAFiMS": 150,
+     "TFMS": 2
+    },
+    "FIRECAUS": {
+     "Human": 102,
+     "Natural": 424,
+     "Undetermined": 328
+    },
+    "FIREMAPM": {
+     "Buffered points": 129,
+     "Direct from GPS": 56,
+     "Manually delineated": 53,
+     "Processed imagery": 438,
+     "Undefined": 178
+    },
+    "FIREMAPS": {
+     "Aerial photography": 32,
+     "Aerial survey": 35,
+     "Ground survey": 11,
+     "Landsat": 443,
+     "Undefined": 333
+    },
+    "PRESCRIBED": {
+     "None": 842,
+     "true": 12
+    }
+   },
+   "version_date": "20261027",
+   "year": 2002
+  },
+  "2003": {
+   "bbox": [
+    -140.981593,
+    44.104488,
+    -60.247514,
+    68.485192
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1156,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2062182.82,
+    -216056.528,
+    2447947.196,
+    2563139.819
+   ],
+   "release": "R3",
+   "repaired": 1,
+   "row_hash": "10979208490619286874471:1168",
+   "rows": 1168,
+   "sev_null_rows": 7,
+   "source": {
+    "name": "NBAC_2003_R3_20261027.zip",
+    "sha256": "3f7ad59841ec200c8023b47b8142811426775b4e3c3460685de794648994d2a2",
+    "size": 24639662
+   },
+   "sum_size_ha": 1775650.266,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1102,
+     "true": 66
+    },
+    "ADMIN_NAME": {
+     "AB": 113,
+     "BC": 143,
+     "DND": 1,
+     "MB": 429,
+     "NL": 20,
+     "NS": 5,
+     "NT": 75,
+     "NU": 12,
+     "ON": 105,
+     "PC": 88,
+     "QC": 93,
+     "SK": 58,
+     "YT": 26
+    },
+    "BASRC": {
+     "Agency": 691,
+     "C2C": 299,
+     "MAFiMS": 167,
+     "TFMS": 11
+    },
+    "FIRECAUS": {
+     "Human": 156,
+     "Natural": 475,
+     "Undetermined": 537
+    },
+    "FIREMAPM": {
+     "Buffered points": 191,
+     "Direct from GPS": 145,
+     "Manually delineated": 49,
+     "Processed imagery": 528,
+     "Undefined": 255
+    },
+    "FIREMAPS": {
+     "Aerial photography": 15,
+     "Aerial survey": 80,
+     "Ground survey": 67,
+     "Landsat": 553,
+     "Undefined": 453
+    },
+    "PRESCRIBED": {
+     "None": 1151,
+     "true": 17
+    }
+   },
+   "version_date": "20261027",
+   "year": 2003
+  },
+  "2004": {
+   "bbox": [
+    -141.00135,
+    42.256086,
+    -60.01732,
+    67.565226
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 902,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2109661.998,
+    -645570.279,
+    2598536.73,
+    2619598.613
+   ],
+   "release": "R3",
+   "repaired": 2,
+   "row_hash": "8274125105924491009347:909",
+   "rows": 909,
+   "sev_null_rows": 9,
+   "source": {
+    "name": "NBAC_2004_R3_20261027.zip",
+    "sha256": "dc5ef0553f812bf58c319c502a6b1052387ac1e815ce70c0a5636a4e3d5ceae7",
+    "size": 18872984
+   },
+   "sum_size_ha": 2847558.515,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 888,
+     "true": 21
+    },
+    "ADMIN_NAME": {
+     "AB": 210,
+     "BC": 140,
+     "DND": 1,
+     "MB": 57,
+     "NB": 2,
+     "NL": 1,
+     "NS": 2,
+     "NT": 155,
+     "NU": 2,
+     "ON": 9,
+     "PC": 72,
+     "QC": 13,
+     "SK": 98,
+     "YT": 147
+    },
+    "BASRC": {
+     "Agency": 386,
+     "C2C": 149,
+     "MAFiMS": 374
+    },
+    "FIRECAUS": {
+     "Human": 120,
+     "Natural": 711,
+     "Undetermined": 78
+    },
+    "FIREMAPM": {
+     "Buffered points": 12,
+     "Direct from GPS": 127,
+     "Manually delineated": 135,
+     "Processed imagery": 538,
+     "Undefined": 97
+    },
+    "FIREMAPS": {
+     "Aerial photography": 23,
+     "Aerial survey": 47,
+     "Ground survey": 88,
+     "Landsat": 603,
+     "MODIS": 8,
+     "Other sources": 3,
+     "Undefined": 137
+    },
+    "PRESCRIBED": {
+     "None": 903,
+     "true": 6
+    }
+   },
+   "version_date": "20261027",
+   "year": 2004
+  },
+  "2005": {
+   "bbox": [
+    -141.001343,
+    42.256084,
+    -60.225717,
+    66.567849
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 945,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2127055.004,
+    -645570.451,
+    2530190.778,
+    2533599.474
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "8726140891058959452617:953",
+   "rows": 953,
+   "sev_null_rows": 13,
+   "source": {
+    "name": "NBAC_2005_R3_20261027.zip",
+    "sha256": "8d7e5b7f98bf6ec4a7d2e31da94c94c4565e019b79db749915837559c493c124",
+    "size": 14218052
+   },
+   "sum_size_ha": 1630379.973,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 921,
+     "true": 32
+    },
+    "ADMIN_NAME": {
+     "AB": 119,
+     "BC": 53,
+     "DND": 2,
+     "MB": 213,
+     "NB": 2,
+     "NL": 8,
+     "NS": 2,
+     "NT": 140,
+     "ON": 58,
+     "PC": 76,
+     "QC": 180,
+     "SK": 81,
+     "YT": 19
+    },
+    "BASRC": {
+     "Agency": 446,
+     "C2C": 183,
+     "MAFiMS": 324
+    },
+    "FIRECAUS": {
+     "Human": 209,
+     "Natural": 689,
+     "Undefined": 3,
+     "Undetermined": 52
+    },
+    "FIREMAPM": {
+     "Buffered points": 149,
+     "Direct from GPS": 108,
+     "Manually delineated": 25,
+     "Processed imagery": 517,
+     "Undefined": 154
+    },
+    "FIREMAPS": {
+     "Aerial photography": 2,
+     "Aerial survey": 31,
+     "Ground survey": 83,
+     "Landsat": 529,
+     "Other sources": 2,
+     "Satellite undefined": 3,
+     "Undefined": 303
+    },
+    "PRESCRIBED": {
+     "None": 941,
+     "true": 12
+    }
+   },
+   "version_date": "20261027",
+   "year": 2005
+  },
+  "2006": {
+   "bbox": [
+    -140.75342,
+    43.230317,
+    -54.011266,
+    67.747911
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1573,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2151801.045,
+    -536669.292,
+    2832550.201,
+    2476164.046
+   ],
+   "release": "R3",
+   "repaired": 4,
+   "row_hash": "14873572360647978610561:1583",
+   "rows": 1583,
+   "sev_null_rows": 39,
+   "source": {
+    "name": "NBAC_2006_R3_20261027.zip",
+    "sha256": "b54885e6834b1246b486b38a54d27a79479ce2b3276ea0b422c3cb1f94549f83",
+    "size": 17459804
+   },
+   "sum_size_ha": 1875529.872,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1509,
+     "true": 74
+    },
+    "ADMIN_NAME": {
+     "AB": 181,
+     "BC": 238,
+     "MB": 597,
+     "NB": 1,
+     "NL": 3,
+     "NS": 4,
+     "NT": 99,
+     "NU": 2,
+     "ON": 139,
+     "PC": 96,
+     "QC": 89,
+     "SK": 103,
+     "YT": 31
+    },
+    "BASRC": {
+     "Agency": 1012,
+     "C2C": 296,
+     "MAFiMS": 266,
+     "TFMS": 9
+    },
+    "FIRECAUS": {
+     "Human": 407,
+     "Natural": 1116,
+     "Undetermined": 60
+    },
+    "FIREMAPM": {
+     "Buffered points": 484,
+     "Direct from GPS": 234,
+     "Manually delineated": 57,
+     "Processed imagery": 591,
+     "Undefined": 217
+    },
+    "FIREMAPS": {
+     "Aerial photography": 27,
+     "Aerial survey": 120,
+     "Ground survey": 123,
+     "Landsat": 604,
+     "Other sources": 1,
+     "Satellite hotspots": 1,
+     "Satellite undefined": 6,
+     "Undefined": 701
+    },
+    "PRESCRIBED": {
+     "None": 1567,
+     "true": 16
+    }
+   },
+   "version_date": "20261027",
+   "year": 2006
+  },
+  "2007": {
+   "bbox": [
+    -141.000044,
+    44.659126,
+    -53.775844,
+    69.367211
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1175,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2185650.863,
+    -247182.39,
+    2830424.167,
+    2713685.411
+   ],
+   "release": "R3",
+   "repaired": 1,
+   "row_hash": "10934341821667542043466:1179",
+   "rows": 1179,
+   "sev_null_rows": 76,
+   "source": {
+    "name": "NBAC_2007_R3_20261027.zip",
+    "sha256": "07be24d74fd793e0018e17eb2cb491ebf07e283121a469732816b145d4fb714c",
+    "size": 14510823
+   },
+   "sum_size_ha": 1528675.901,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1152,
+     "true": 27
+    },
+    "ADMIN_NAME": {
+     "AB": 136,
+     "BC": 293,
+     "DND": 1,
+     "MB": 324,
+     "NB": 2,
+     "NL": 14,
+     "NS": 2,
+     "NT": 83,
+     "NU": 2,
+     "ON": 33,
+     "PC": 48,
+     "QC": 156,
+     "SK": 39,
+     "YT": 46
+    },
+    "BASRC": {
+     "Agency": 822,
+     "C2C": 163,
+     "MAFiMS": 191,
+     "TFMS": 3
+    },
+    "FIRECAUS": {
+     "Human": 417,
+     "Natural": 695,
+     "Undefined": 2,
+     "Undetermined": 65
+    },
+    "FIREMAPM": {
+     "Buffered points": 247,
+     "Direct from GPS": 345,
+     "Manually delineated": 46,
+     "Processed imagery": 416,
+     "Undefined": 125
+    },
+    "FIREMAPS": {
+     "Aerial photography": 2,
+     "Aerial survey": 297,
+     "Ground survey": 92,
+     "Landsat": 439,
+     "MODIS": 1,
+     "Other sources": 13,
+     "Undefined": 335
+    },
+    "PRESCRIBED": {
+     "None": 1165,
+     "true": 14
+    }
+   },
+   "version_date": "20261027",
+   "year": 2007
+  },
+  "2008": {
+   "bbox": [
+    -140.511449,
+    44.638392,
+    -53.809727,
+    68.05891
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1250,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2201485.426,
+    -113275.762,
+    2838893.807,
+    2704028.238
+   ],
+   "release": "R3",
+   "repaired": 3,
+   "row_hash": "11908243755051277416637:1259",
+   "rows": 1259,
+   "sev_null_rows": 88,
+   "source": {
+    "name": "NBAC_2008_R3_20261027.zip",
+    "sha256": "8eb1d34a47de13c74c5a46c045ecc58b986495191cc06f721a1a3539a1f7b903",
+    "size": 12106176
+   },
+   "sum_size_ha": 1378368.15,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1245,
+     "true": 14
+    },
+    "ADMIN_NAME": {
+     "AB": 203,
+     "BC": 360,
+     "DND": 2,
+     "MB": 317,
+     "NB": 1,
+     "NL": 4,
+     "NS": 2,
+     "NT": 143,
+     "NU": 4,
+     "ON": 10,
+     "PC": 76,
+     "QC": 22,
+     "SK": 88,
+     "YT": 27
+    },
+    "BASRC": {
+     "Agency": 905,
+     "C2C": 128,
+     "MAFiMS": 224,
+     "TFMS": 2
+    },
+    "FIRECAUS": {
+     "Human": 463,
+     "Natural": 741,
+     "Undetermined": 55
+    },
+    "FIREMAPM": {
+     "Buffered points": 260,
+     "Direct from GPS": 540,
+     "Manually delineated": 49,
+     "Processed imagery": 354,
+     "Undefined": 56
+    },
+    "FIREMAPS": {
+     "Aerial photography": 12,
+     "Aerial survey": 630,
+     "Ground survey": 134,
+     "Landsat": 376,
+     "MODIS": 4,
+     "Other sources": 35,
+     "Undefined": 68
+    },
+    "PRESCRIBED": {
+     "None": 1239,
+     "true": 20
+    }
+   },
+   "version_date": "20261027",
+   "year": 2008
+  },
+  "2009": {
+   "bbox": [
+    -141.000052,
+    44.580574,
+    -53.826289,
+    67.338331
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1214,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2189302.389,
+    -190658.485,
+    2839302.872,
+    2609776.439
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "11102598076602345394710:1221",
+   "rows": 1221,
+   "sev_null_rows": 71,
+   "source": {
+    "name": "NBAC_2009_R3_20261027.zip",
+    "sha256": "46ca6f4d86af7a6c3028f69071cba3b4871f465b351b971d9a3f201f81264013",
+    "size": 9332099
+   },
+   "sum_size_ha": 772100.551,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1185,
+     "true": 36
+    },
+    "ADMIN_NAME": {
+     "AB": 197,
+     "BC": 531,
+     "DND": 2,
+     "MB": 142,
+     "NL": 10,
+     "NS": 1,
+     "NT": 14,
+     "NU": 1,
+     "ON": 36,
+     "PC": 85,
+     "QC": 106,
+     "SK": 46,
+     "YT": 50
+    },
+    "BASRC": {
+     "Agency": 907,
+     "C2C": 195,
+     "MAFiMS": 118,
+     "TFMS": 1
+    },
+    "FIRECAUS": {
+     "Human": 394,
+     "Natural": 748,
+     "Undefined": 1,
+     "Undetermined": 78
+    },
+    "FIREMAPM": {
+     "Buffered points": 86,
+     "Direct from GPS": 678,
+     "Manually delineated": 52,
+     "Processed imagery": 324,
+     "Undefined": 81
+    },
+    "FIREMAPS": {
+     "Aerial photography": 19,
+     "Aerial survey": 577,
+     "Ground survey": 126,
+     "Landsat": 342,
+     "Other sources": 77,
+     "Satellite undefined": 15,
+     "Undefined": 65
+    },
+    "PRESCRIBED": {
+     "None": 1202,
+     "true": 19
+    }
+   },
+   "version_date": "20261027",
+   "year": 2009
+  },
+  "2010": {
+   "bbox": [
+    -141.000547,
+    42.252269,
+    -60.87134,
+    68.365219
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1585,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2187837.394,
+    -666264.196,
+    2172728.488,
+    2616130.275
+   ],
+   "release": "R3",
+   "repaired": 2,
+   "row_hash": "14720263424417828575886:1594",
+   "rows": 1594,
+   "sev_null_rows": 69,
+   "source": {
+    "name": "NBAC_2010_R3_20261027.zip",
+    "sha256": "160dea1fbca052b0862006e5500748cc5ebb1563477b7c02dcf38407aa40e5a5",
+    "size": 33049117
+   },
+   "sum_size_ha": 2799305.641,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1547,
+     "true": 47
+    },
+    "ADMIN_NAME": {
+     "AB": 276,
+     "BC": 348,
+     "MB": 488,
+     "NB": 1,
+     "NL": 2,
+     "NT": 101,
+     "NU": 4,
+     "ON": 44,
+     "PC": 66,
+     "QC": 71,
+     "SK": 158,
+     "YT": 35
+    },
+    "BASRC": {
+     "Agency": 1126,
+     "C2C": 167,
+     "MAFiMS": 299,
+     "TFMS": 2
+    },
+    "FIRECAUS": {
+     "Human": 527,
+     "Natural": 1027,
+     "Undetermined": 40
+    },
+    "FIREMAPM": {
+     "Buffered points": 279,
+     "Direct from GPS": 734,
+     "Manually delineated": 43,
+     "Processed imagery": 493,
+     "Undefined": 45
+    },
+    "FIREMAPS": {
+     "Aerial photography": 9,
+     "Aerial survey": 654,
+     "Ground survey": 177,
+     "Landsat": 489,
+     "MODIS": 8,
+     "Other sources": 165,
+     "Satellite undefined": 30,
+     "Undefined": 62
+    },
+    "PRESCRIBED": {
+     "None": 1582,
+     "true": 12
+    }
+   },
+   "version_date": "20261027",
+   "year": 2010
+  },
+  "2011": {
+   "bbox": [
+    -140.074379,
+    46.580954,
+    -60.244655,
+    69.2039
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 850,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2090779.411,
+    -181244.985,
+    2169194.826,
+    2632825.27
+   ],
+   "release": "R3",
+   "repaired": 1,
+   "row_hash": "7909111211565098651916:857",
+   "rows": 857,
+   "sev_null_rows": 30,
+   "source": {
+    "name": "NBAC_2011_R3_20261027.zip",
+    "sha256": "e55983e18e29857c6039a8f56c9fb8c60d32b7d445e31e358cd4853e723d7c67",
+    "size": 18398880
+   },
+   "sum_size_ha": 1929501.02,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 832,
+     "true": 25
+    },
+    "ADMIN_NAME": {
+     "AB": 147,
+     "BC": 102,
+     "DND": 1,
+     "MB": 252,
+     "NL": 11,
+     "NT": 82,
+     "NU": 1,
+     "ON": 123,
+     "PC": 41,
+     "QC": 35,
+     "SK": 42,
+     "YT": 20
+    },
+    "BASRC": {
+     "Agency": 567,
+     "C2C": 113,
+     "MAFiMS": 172,
+     "TFMS": 5
+    },
+    "FIRECAUS": {
+     "Human": 315,
+     "Natural": 480,
+     "Undefined": 2,
+     "Undetermined": 60
+    },
+    "FIREMAPM": {
+     "Buffered points": 136,
+     "Direct from GPS": 307,
+     "Manually delineated": 70,
+     "Processed imagery": 315,
+     "Undefined": 29
+    },
+    "FIREMAPS": {
+     "Aerial photography": 36,
+     "Aerial survey": 254,
+     "Ground survey": 88,
+     "Landsat": 321,
+     "Other sources": 105,
+     "Satellite undefined": 18,
+     "Undefined": 35
+    },
+    "PRESCRIBED": {
+     "None": 836,
+     "true": 21
+    }
+   },
+   "version_date": "20261027",
+   "year": 2011
+  },
+  "2012": {
+   "bbox": [
+    -140.973906,
+    45.575599,
+    -56.091128,
+    69.73071
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1419,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2124619.629,
+    -183383.036,
+    2628692.549,
+    2667973.378
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "13389869087332267049568:1431",
+   "rows": 1431,
+   "sev_null_rows": 46,
+   "source": {
+    "name": "NBAC_2012_R3_20261027.zip",
+    "sha256": "3022c65212ace3833cfca520bff16b49474f44741e75c30d1d416cae829e2e81",
+    "size": 17787186
+   },
+   "sum_size_ha": 1627579.036,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1376,
+     "true": 55
+    },
+    "ADMIN_NAME": {
+     "AB": 148,
+     "BC": 291,
+     "DND": 4,
+     "MB": 415,
+     "NL": 35,
+     "NT": 145,
+     "NU": 1,
+     "ON": 106,
+     "PC": 67,
+     "QC": 65,
+     "SK": 88,
+     "YT": 66
+    },
+    "BASRC": {
+     "Agency": 898,
+     "C2C": 209,
+     "MAFiMS": 319,
+     "TFMS": 5
+    },
+    "FIRECAUS": {
+     "Human": 400,
+     "Natural": 949,
+     "Undetermined": 82
+    },
+    "FIREMAPM": {
+     "Buffered points": 179,
+     "Direct from GPS": 563,
+     "Manually delineated": 59,
+     "Processed imagery": 569,
+     "Undefined": 61
+    },
+    "FIREMAPS": {
+     "Aerial photography": 14,
+     "Aerial survey": 467,
+     "Ground survey": 80,
+     "Landsat": 581,
+     "Other sources": 179,
+     "Satellite undefined": 30,
+     "Undefined": 80
+    },
+    "PRESCRIBED": {
+     "None": 1422,
+     "true": 9
+    }
+   },
+   "version_date": "20261027",
+   "year": 2012
+  },
+  "2013": {
+   "bbox": [
+    -140.940937,
+    43.651627,
+    -59.959176,
+    67.530757
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1443,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2172666.869,
+    -154851.937,
+    2602302.872,
+    2651344.317
+   ],
+   "release": "R3",
+   "repaired": 5,
+   "row_hash": "13610599458240556751993:1456",
+   "rows": 1456,
+   "sev_null_rows": 49,
+   "source": {
+    "name": "NBAC_2013_R3_20261027.zip",
+    "sha256": "a97d10c209f3917f0f1794bacfcfa669908b73bb003dc77d459c27230124a3a6",
+    "size": 37626567
+   },
+   "sum_size_ha": 3963366.249,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1433,
+     "true": 23
+    },
+    "ADMIN_NAME": {
+     "AB": 125,
+     "BC": 295,
+     "DND": 2,
+     "MB": 378,
+     "NB": 3,
+     "NL": 17,
+     "NS": 40,
+     "NT": 126,
+     "NU": 6,
+     "ON": 63,
+     "PC": 84,
+     "QC": 153,
+     "SK": 57,
+     "YT": 107
+    },
+    "BASRC": {
+     "Agency": 1037,
+     "C2C": 128,
+     "MAFiMS": 281,
+     "TFMS": 10
+    },
+    "FIRECAUS": {
+     "Human": 415,
+     "Natural": 959,
+     "Undefined": 1,
+     "Undetermined": 81
+    },
+    "FIREMAPM": {
+     "Buffered points": 150,
+     "Direct from GPS": 520,
+     "Manually delineated": 130,
+     "Processed imagery": 541,
+     "Undefined": 115
+    },
+    "FIREMAPS": {
+     "Aerial photography": 6,
+     "Aerial survey": 345,
+     "Ground survey": 318,
+     "Landsat": 567,
+     "Satellite undefined": 105,
+     "Undefined": 115
+    },
+    "PRESCRIBED": {
+     "None": 1444,
+     "true": 12
+    }
+   },
+   "version_date": "20261027",
+   "year": 2013
+  },
+  "2014": {
+   "bbox": [
+    -137.603042,
+    43.509388,
+    -53.846771,
+    67.545764
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1163,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2165160.279,
+    -176929.606,
+    2838669.725,
+    2497657.446
+   ],
+   "release": "R3",
+   "repaired": 4,
+   "row_hash": "10928907097490697377196:1174",
+   "rows": 1174,
+   "sev_null_rows": 36,
+   "source": {
+    "name": "NBAC_2014_R3_20261027.zip",
+    "sha256": "cb7ad211f4b24340f0dd2cc8b5690cecdfa1f5361184e7e2371ad2a2d9483a65",
+    "size": 23373006
+   },
+   "sum_size_ha": 3854055.32,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1144,
+     "true": 30
+    },
+    "ADMIN_NAME": {
+     "AB": 155,
+     "BC": 312,
+     "DND": 1,
+     "MB": 196,
+     "NL": 15,
+     "NS": 41,
+     "NT": 213,
+     "NU": 4,
+     "ON": 19,
+     "PC": 68,
+     "QC": 68,
+     "SK": 72,
+     "YT": 10
+    },
+    "BASRC": {
+     "Agency": 790,
+     "MAFiMS": 379,
+     "TFMS": 5
+    },
+    "FIRECAUS": {
+     "Human": 391,
+     "Natural": 719,
+     "Undetermined": 64
+    },
+    "FIREMAPM": {
+     "Buffered points": 107,
+     "Direct from GPS": 504,
+     "Manually delineated": 42,
+     "Processed imagery": 440,
+     "Undefined": 81
+    },
+    "FIREMAPS": {
+     "Aerial photography": 9,
+     "Aerial survey": 360,
+     "Ground survey": 230,
+     "Landsat": 421,
+     "Satellite undefined": 54,
+     "Undefined": 100
+    },
+    "PRESCRIBED": {
+     "None": 1163,
+     "true": 11
+    }
+   },
+   "version_date": "20261027",
+   "year": 2014
+  },
+  "2015": {
+   "bbox": [
+    -140.433572,
+    43.651977,
+    -53.826708,
+    68.590024
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1682,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2184178.959,
+    -173898.675,
+    2839491.131,
+    2608243.52
+   ],
+   "release": "R3",
+   "repaired": 2,
+   "row_hash": "15798679264087429442203:1698",
+   "rows": 1698,
+   "sev_null_rows": 47,
+   "source": {
+    "name": "NBAC_2015_R3_20261027.zip",
+    "sha256": "349e071318e95bda3c4bb9f07a9a98e360f2dfb0f09acbe5d1daac801c84646f",
+    "size": 34144538
+   },
+   "sum_size_ha": 3355048.108,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1623,
+     "true": 75
+    },
+    "ADMIN_NAME": {
+     "AB": 295,
+     "BC": 381,
+     "DND": 4,
+     "MB": 368,
+     "NL": 4,
+     "NS": 60,
+     "NT": 141,
+     "NU": 1,
+     "ON": 46,
+     "PC": 94,
+     "QC": 106,
+     "SK": 151,
+     "YT": 47
+    },
+    "BASRC": {
+     "Agency": 1285,
+     "MAFiMS": 411,
+     "TFMS": 2
+    },
+    "FIRECAUS": {
+     "Human": 528,
+     "Natural": 1109,
+     "Undetermined": 61
+    },
+    "FIREMAPM": {
+     "Buffered points": 152,
+     "Direct from GPS": 794,
+     "Manually delineated": 144,
+     "Processed imagery": 418,
+     "Undefined": 190
+    },
+    "FIREMAPS": {
+     "Aerial photography": 41,
+     "Aerial survey": 539,
+     "Ground survey": 391,
+     "Landsat": 557,
+     "Other sources": 11,
+     "Satellite undefined": 3,
+     "Undefined": 156
+    },
+    "PRESCRIBED": {
+     "None": 1680,
+     "true": 18
+    }
+   },
+   "version_date": "20261027",
+   "year": 2015
+  },
+  "2016": {
+   "bbox": [
+    -138.862686,
+    43.698444,
+    -53.822469,
+    68.602782
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 955,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2144328.382,
+    -324039.157,
+    2840513.812,
+    2556260.363
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "8782924751326704090004:962",
+   "rows": 962,
+   "sev_null_rows": 38,
+   "source": {
+    "name": "NBAC_2016_R3_20261027.zip",
+    "sha256": "227746dec5698f5e72f54e830bba2ba7dc0cb1bd32ad6cfbd4d17db9ec403b6c",
+    "size": 10674444
+   },
+   "sum_size_ha": 1211061.158,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 925,
+     "true": 37
+    },
+    "ADMIN_NAME": {
+     "AB": 124,
+     "BC": 211,
+     "DND": 3,
+     "MB": 158,
+     "NL": 10,
+     "NS": 50,
+     "NT": 100,
+     "NU": 2,
+     "ON": 20,
+     "PC": 61,
+     "QC": 170,
+     "SK": 49,
+     "YT": 4
+    },
+    "BASRC": {
+     "Agency": 782,
+     "MAFiMS": 177,
+     "TFMS": 3
+    },
+    "FIRECAUS": {
+     "Human": 416,
+     "Natural": 517,
+     "Undetermined": 29
+    },
+    "FIREMAPM": {
+     "Buffered points": 67,
+     "Direct from GPS": 457,
+     "Manually delineated": 136,
+     "Processed imagery": 187,
+     "Undefined": 115
+    },
+    "FIREMAPS": {
+     "Aerial photography": 15,
+     "Aerial survey": 175,
+     "Ground survey": 328,
+     "Landsat": 297,
+     "Other sources": 7,
+     "Satellite undefined": 1,
+     "Sentinel-2": 5,
+     "Undefined": 134
+    },
+    "PRESCRIBED": {
+     "None": 945,
+     "true": 17
+    }
+   },
+   "version_date": "20261027",
+   "year": 2016
+  },
+  "2017": {
+   "bbox": [
+    -141.001174,
+    43.560711,
+    -59.878718,
+    69.538732
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1522,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2191818.539,
+    -123394.196,
+    2606198.389,
+    2678965.718
+   ],
+   "release": "R3",
+   "repaired": 1,
+   "row_hash": "14023081157213251296371:1534",
+   "rows": 1534,
+   "sev_null_rows": 103,
+   "source": {
+    "name": "NBAC_2017_R3_20261027.zip",
+    "sha256": "73fbd1d480df1ba60e727642b5148b0d37e6c5a592009efa061131358e567eae",
+    "size": 28465973
+   },
+   "sum_size_ha": 3019005.7,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1459,
+     "true": 75
+    },
+    "ADMIN_NAME": {
+     "AB": 140,
+     "BC": 314,
+     "DND": 5,
+     "MB": 452,
+     "NL": 1,
+     "NS": 95,
+     "NT": 167,
+     "NU": 2,
+     "ON": 86,
+     "PC": 101,
+     "QC": 62,
+     "SK": 64,
+     "YT": 45
+    },
+    "BASRC": {
+     "Agency": 1228,
+     "MAFiMS": 304,
+     "TFMS": 2
+    },
+    "FIRECAUS": {
+     "Human": 428,
+     "Natural": 1082,
+     "Undetermined": 24
+    },
+    "FIREMAPM": {
+     "Buffered points": 211,
+     "Direct from GPS": 560,
+     "Manually delineated": 372,
+     "Processed imagery": 313,
+     "Undefined": 78
+    },
+    "FIREMAPS": {
+     "Aerial photography": 34,
+     "Aerial survey": 221,
+     "Ground survey": 505,
+     "Landsat": 560,
+     "Satellite undefined": 3,
+     "Sentinel-2": 51,
+     "Undefined": 160
+    },
+    "PRESCRIBED": {
+     "None": 1526,
+     "true": 8
+    }
+   },
+   "version_date": "20261027",
+   "year": 2017
+  },
+  "2018": {
+   "bbox": [
+    -140.999968,
+    43.537518,
+    -57.249023,
+    68.367698
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1693,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2290170.46,
+    -339947.087,
+    2602281.095,
+    2740035.055
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "15970931868463025372082:1707",
+   "rows": 1707,
+   "sev_null_rows": 59,
+   "source": {
+    "name": "NBAC_2018_R3_20261027.zip",
+    "sha256": "dcad13eca4809a0417fd9657b06580e16b662549c73582384e624962d66b2650",
+    "size": 26278417
+   },
+   "sum_size_ha": 1859883.553,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1598,
+     "true": 109
+    },
+    "ADMIN_NAME": {
+     "AB": 179,
+     "BC": 638,
+     "DND": 8,
+     "MB": 352,
+     "NB": 2,
+     "NL": 1,
+     "NS": 36,
+     "NT": 47,
+     "NU": 2,
+     "ON": 95,
+     "PC": 54,
+     "QC": 199,
+     "SK": 70,
+     "YT": 24
+    },
+    "BASRC": {
+     "Agency": 1386,
+     "MAFiMS": 320,
+     "TFMS": 1
+    },
+    "FIRECAUS": {
+     "Human": 493,
+     "Natural": 1173,
+     "Undetermined": 41
+    },
+    "FIREMAPM": {
+     "Buffered points": 21,
+     "Direct from GPS": 814,
+     "Manually delineated": 284,
+     "Processed imagery": 516,
+     "Undefined": 72
+    },
+    "FIREMAPS": {
+     "Aerial photography": 30,
+     "Aerial survey": 370,
+     "Ground survey": 443,
+     "Landsat": 367,
+     "Satellite undefined": 17,
+     "Sentinel-2": 157,
+     "Undefined": 323
+    },
+    "PRESCRIBED": {
+     "None": 1701,
+     "true": 6
+    }
+   },
+   "version_date": "20261027",
+   "year": 2018
+  },
+  "2019": {
+   "bbox": [
+    -141.001419,
+    45.135345,
+    -60.503469,
+    67.564558
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 894,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2185618.133,
+    -160456.49,
+    2315860.397,
+    2669865.857
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "8257417823777669656419:900",
+   "rows": 900,
+   "sev_null_rows": 49,
+   "source": {
+    "name": "NBAC_2019_R3_20261027.zip",
+    "sha256": "ce95dbd0366910819913bb8a03324f07bcc532bbc946412c53c9f979df99470b",
+    "size": 24937497
+   },
+   "sum_size_ha": 1599853.396,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 868,
+     "true": 32
+    },
+    "ADMIN_NAME": {
+     "AB": 162,
+     "BC": 145,
+     "DND": 2,
+     "MB": 221,
+     "NB": 1,
+     "NL": 2,
+     "NT": 101,
+     "NU": 1,
+     "ON": 32,
+     "PC": 64,
+     "QC": 84,
+     "SK": 40,
+     "YT": 45
+    },
+    "BASRC": {
+     "Agency": 657,
+     "MAFiMS": 242,
+     "TFMS": 1
+    },
+    "FIRECAUS": {
+     "Human": 326,
+     "Natural": 557,
+     "Undetermined": 17
+    },
+    "FIREMAPM": {
+     "Buffered points": 14,
+     "Direct from GPS": 339,
+     "Manually delineated": 150,
+     "Processed imagery": 347,
+     "Undefined": 50
+    },
+    "FIREMAPS": {
+     "Aerial photography": 18,
+     "Aerial survey": 107,
+     "Ground survey": 241,
+     "Landsat": 251,
+     "Satellite undefined": 11,
+     "Sentinel-2": 102,
+     "Undefined": 170
+    },
+    "PRESCRIBED": {
+     "None": 891,
+     "true": 9
+    }
+   },
+   "version_date": "20261027",
+   "year": 2019
+  },
+  "2020": {
+   "bbox": [
+    -139.56868,
+    43.738509,
+    -57.619345,
+    69.020548
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 672,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2101481.679,
+    -177814.003,
+    2594506.848,
+    2687631.342
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "6101452603255089523258:675",
+   "rows": 675,
+   "sev_null_rows": 51,
+   "source": {
+    "name": "NBAC_2020_R3_20261027.zip",
+    "sha256": "93c2c3df07ffde5a814eb5bf332e9809dba93b527fd1e9f4b583c04645966338",
+    "size": 4299462
+   },
+   "sum_size_ha": 216126.734,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 638,
+     "true": 37
+    },
+    "ADMIN_NAME": {
+     "AB": 37,
+     "BC": 107,
+     "DND": 3,
+     "MB": 113,
+     "NB": 1,
+     "NL": 6,
+     "NS": 43,
+     "NT": 42,
+     "NU": 2,
+     "ON": 38,
+     "PC": 49,
+     "QC": 215,
+     "SK": 13,
+     "YT": 6
+    },
+    "BASRC": {
+     "Agency": 576,
+     "MAFiMS": 97,
+     "TFMS": 2
+    },
+    "FIRECAUS": {
+     "Human": 353,
+     "Natural": 296,
+     "Undetermined": 26
+    },
+    "FIREMAPM": {
+     "Buffered points": 88,
+     "Direct from GPS": 321,
+     "Manually delineated": 121,
+     "Processed imagery": 106,
+     "Undefined": 39
+    },
+    "FIREMAPS": {
+     "Aerial photography": 3,
+     "Aerial survey": 38,
+     "Ground survey": 272,
+     "Landsat": 109,
+     "Satellite undefined": 8,
+     "Sentinel-2": 86,
+     "Undefined": 159
+    },
+    "PRESCRIBED": {
+     "None": 668,
+     "true": 7
+    }
+   },
+   "version_date": "20261027",
+   "year": 2020
+  },
+  "2021": {
+   "bbox": [
+    -140.097677,
+    43.54919,
+    -54.821752,
+    68.992603
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1699,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2302090.646,
+    -159919.194,
+    2784777.603,
+    2619782.539
+   ],
+   "release": "R3",
+   "repaired": 1,
+   "row_hash": "15948554053859745438877:1710",
+   "rows": 1710,
+   "sev_null_rows": 38,
+   "source": {
+    "name": "NBAC_2021_R3_20261027.zip",
+    "sha256": "a588e9121eda831f35e2783f6af5a8fb2e17d2501e101e118b69f0976a49cd53",
+    "size": 32180906
+   },
+   "sum_size_ha": 3802208.478,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1637,
+     "true": 73
+    },
+    "ADMIN_NAME": {
+     "AB": 195,
+     "BC": 431,
+     "MB": 392,
+     "NB": 2,
+     "NL": 1,
+     "NS": 17,
+     "NT": 99,
+     "NU": 1,
+     "ON": 102,
+     "PC": 44,
+     "QC": 152,
+     "SK": 228,
+     "YT": 46
+    },
+    "BASRC": {
+     "Agency": 1110,
+     "MAFiMS": 600
+    },
+    "FIRECAUS": {
+     "Human": 461,
+     "Natural": 1206,
+     "Undefined": 1,
+     "Undetermined": 42
+    },
+    "FIREMAPM": {
+     "Buffered points": 152,
+     "Direct from GPS": 539,
+     "Manually delineated": 280,
+     "Processed imagery": 630,
+     "Undefined": 109
+    },
+    "FIREMAPS": {
+     "Aerial photography": 41,
+     "Aerial survey": 173,
+     "Ground survey": 340,
+     "Landsat": 720,
+     "Satellite undefined": 16,
+     "Sentinel-2": 100,
+     "Undefined": 320
+    },
+    "PRESCRIBED": {
+     "None": 1704,
+     "true": 6
+    }
+   },
+   "version_date": "20261027",
+   "year": 2021
+  },
+  "2022": {
+   "bbox": [
+    -140.936327,
+    41.917393,
+    -55.365614,
+    68.849265
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1456,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2143427.099,
+    -694754.469,
+    2746052.505,
+    2654932.997
+   ],
+   "release": "R3",
+   "repaired": 0,
+   "row_hash": "13436337206483884945173:1467",
+   "rows": 1467,
+   "sev_null_rows": 41,
+   "source": {
+    "name": "NBAC_2022_R3_20261027.zip",
+    "sha256": "a5316c1573189e5d4dd32a702d272dce835282ed91f2da3f600fa44d1e504edd",
+    "size": 19806971
+   },
+   "sum_size_ha": 1457681.077,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1446,
+     "true": 21
+    },
+    "ADMIN_NAME": {
+     "AB": 202,
+     "BC": 370,
+     "DND": 5,
+     "MB": 190,
+     "NL": 8,
+     "NS": 13,
+     "NT": 169,
+     "NU": 17,
+     "ON": 15,
+     "PC": 62,
+     "QC": 124,
+     "SK": 103,
+     "YT": 189
+    },
+    "BASRC": {
+     "Agency": 897,
+     "MAFiMS": 554,
+     "TFMS": 16
+    },
+    "FIRECAUS": {
+     "Human": 382,
+     "Natural": 835,
+     "Undetermined": 250
+    },
+    "FIREMAPM": {
+     "Buffered points": 100,
+     "Direct from GPS": 500,
+     "Manually delineated": 256,
+     "Processed imagery": 571,
+     "Undefined": 40
+    },
+    "FIREMAPS": {
+     "Aerial photography": 31,
+     "Aerial survey": 290,
+     "Ground survey": 312,
+     "Landsat": 147,
+     "Satellite undefined": 26,
+     "Sentinel-2": 560,
+     "Undefined": 101
+    },
+    "PRESCRIBED": {
+     "None": 1451,
+     "true": 16
+    }
+   },
+   "version_date": "20261027",
+   "year": 2022
+  },
+  "2023": {
+   "bbox": [
+    -140.684798,
+    41.931772,
+    -58.85644,
+    69.059284
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 2203,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2184697.247,
+    -693228.602,
+    2606109.788,
+    2693220.951
+   ],
+   "release": "R3",
+   "repaired": 3,
+   "row_hash": "20573288736062542842863:2227",
+   "rows": 2227,
+   "sev_null_rows": 116,
+   "source": {
+    "name": "NBAC_2023_R3_20261027.zip",
+    "sha256": "57c1020891cb8559f82dfb7e989c01b34435935bb1df683f1352c7167ce4781b",
+    "size": 187022382
+   },
+   "sum_size_ha": 14796852.624,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 2200,
+     "true": 27
+    },
+    "ADMIN_NAME": {
+     "AB": 212,
+     "BC": 644,
+     "DND": 7,
+     "MB": 278,
+     "NB": 1,
+     "NL": 10,
+     "NS": 143,
+     "NT": 213,
+     "NU": 22,
+     "ON": 94,
+     "PC": 75,
+     "QC": 287,
+     "SK": 123,
+     "YT": 118
+    },
+    "BASRC": {
+     "Agency": 1178,
+     "MAFiMS": 1049
+    },
+    "FIRECAUS": {
+     "Human": 592,
+     "Natural": 1422,
+     "Undefined": 4,
+     "Undetermined": 209
+    },
+    "FIREMAPM": {
+     "Buffered points": 140,
+     "Direct from GPS": 612,
+     "Manually delineated": 245,
+     "Processed imagery": 1183,
+     "Undefined": 47
+    },
+    "FIREMAPS": {
+     "Aerial photography": 61,
+     "Aerial survey": 285,
+     "Ground survey": 423,
+     "Landsat": 434,
+     "Other sources": 7,
+     "Satellite hotspots": 6,
+     "Satellite undefined": 146,
+     "Sentinel-2": 682,
+     "Undefined": 183
+    },
+    "PRESCRIBED": {
+     "None": 2220,
+     "true": 7
+    }
+   },
+   "version_date": "20261027",
+   "year": 2023
+  },
+  "2024": {
+   "bbox": [
+    -141.001381,
+    41.938357,
+    -53.710043,
+    66.325077
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1922,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2131390.066,
+    -692497.65,
+    2868675.141,
+    2572853.896
+   ],
+   "release": "R3",
+   "repaired": 1,
+   "row_hash": "17646692012071554575640:1932",
+   "rows": 1932,
+   "sev_null_rows": 199,
+   "source": {
+    "name": "NBAC_2024_R3_20261027.zip",
+    "sha256": "2d4231e307dbe671583b78f1c7d50bac6ccc9843bb1d6976de1bc3a4e8ff06b2",
+    "size": 71198069
+   },
+   "sum_size_ha": 4918307.693,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1908,
+     "true": 24
+    },
+    "ADMIN_NAME": {
+     "AB": 231,
+     "BC": 421,
+     "DND": 9,
+     "MB": 285,
+     "NB": 4,
+     "NL": 27,
+     "NS": 20,
+     "NT": 113,
+     "NU": 5,
+     "ON": 66,
+     "PC": 64,
+     "PE": 8,
+     "QC": 457,
+     "SK": 142,
+     "YT": 80
+    },
+    "BASRC": {
+     "Agency": 1300,
+     "MAFiMS": 632
+    },
+    "FIRECAUS": {
+     "Human": 497,
+     "Natural": 1370,
+     "Undetermined": 65
+    },
+    "FIREMAPM": {
+     "Buffered points": 340,
+     "Direct from GPS": 518,
+     "Manually delineated": 150,
+     "Processed imagery": 645,
+     "Undefined": 279
+    },
+    "FIREMAPS": {
+     "Aerial photography": 54,
+     "Aerial survey": 171,
+     "Ground survey": 330,
+     "Landsat": 133,
+     "Satellite undefined": 16,
+     "Sentinel-2": 539,
+     "Undefined": 689
+    },
+    "PRESCRIBED": {
+     "None": 1920,
+     "true": 12
+    }
+   },
+   "version_date": "20261027",
+   "year": 2024
+  },
+  "2025": {
+   "bbox": [
+    -141.001312,
+    41.931956,
+    -52.894441,
+    69.27062
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [],
+   "fires": 1915,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2197991.159,
+    -693174.616,
+    2998755.322,
+    2716938.077
+   ],
+   "release": "R3",
+   "repaired": 1,
+   "row_hash": "17807310583887035154865:1934",
+   "rows": 1934,
+   "sev_null_rows": 102,
+   "source": {
+    "name": "NBAC_2025_R3_20261027.zip",
+    "sha256": "7d488eaf38780ad18fb1803df57aa1b65bdad1ba5a44be575e0e41afa1e7ca57",
+    "size": 96472887
+   },
+   "sum_size_ha": 7310703.965,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1907,
+     "true": 27
+    },
+    "ADMIN_NAME": {
+     "AB": 249,
+     "BC": 318,
+     "DND": 13,
+     "MB": 341,
+     "NB": 63,
+     "NL": 22,
+     "NS": 80,
+     "NT": 132,
+     "ON": 224,
+     "PC": 31,
+     "QC": 194,
+     "SK": 183,
+     "YT": 84
+    },
+    "BASRC": {
+     "Agency": 1126,
+     "MAFiMS": 808
+    },
+    "FIRECAUS": {
+     "Human": 836,
+     "Natural": 996,
+     "Undefined": 3,
+     "Undetermined": 99
+    },
+    "FIREMAPM": {
+     "Buffered points": 97,
+     "Direct from GPS": 590,
+     "Manually delineated": 249,
+     "Processed imagery": 819,
+     "Undefined": 179
+    },
+    "FIREMAPS": {
+     "Aerial photography": 1,
+     "Aerial survey": 171,
+     "Drone (UAV)": 1,
+     "Ground survey": 584,
+     "Landsat": 233,
+     "Other sources": 11,
+     "Satellite hotspots": 1,
+     "Satellite undefined": 15,
+     "Sentinel-2": 605,
+     "Undefined": 312
+    },
+    "PRESCRIBED": {
+     "None": 1918,
+     "true": 16
+    }
+   },
+   "version_date": "20261027",
+   "year": 2025
+  },
+  "2026": {
+   "bbox": [
+    -141.00145,
+    43.815396,
+    -52.710794,
+    68.550935
+   ],
+   "columns": [
+    [
+     "YEAR",
+     "INTEGER"
+    ],
+    [
+     "NFIREID",
+     "INTEGER"
+    ],
+    [
+     "BASRC",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPS",
+     "VARCHAR"
+    ],
+    [
+     "FIREMAPM",
+     "VARCHAR"
+    ],
+    [
+     "FIRECAUS",
+     "VARCHAR"
+    ],
+    [
+     "HS_SDATE",
+     "DATE"
+    ],
+    [
+     "HS_EDATE",
+     "DATE"
+    ],
+    [
+     "AG_SDATE",
+     "DATE"
+    ],
+    [
+     "AG_EDATE",
+     "DATE"
+    ],
+    [
+     "CAPDATE",
+     "DATE"
+    ],
+    [
+     "SIZE_HA",
+     "DOUBLE"
+    ],
+    [
+     "ADJ_FLAG",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_NAME",
+     "VARCHAR"
+    ],
+    [
+     "ADMIN_DIV",
+     "VARCHAR"
+    ],
+    [
+     "PRESCRIBED",
+     "VARCHAR"
+    ],
+    [
+     "SEV_UNCHD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_LOW",
+     "DOUBLE"
+    ],
+    [
+     "SEV_MOD",
+     "DOUBLE"
+    ],
+    [
+     "SEV_HIGH",
+     "DOUBLE"
+    ],
+    [
+     "SEV_NODATA",
+     "DOUBLE"
+    ],
+    [
+     "VERSION",
+     "VARCHAR"
+    ],
+    [
+     "GID",
+     "VARCHAR"
+    ],
+    [
+     "geometry",
+     "GEOMETRY('EPSG:3978')"
+    ],
+    [
+     "bbox",
+     "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+    ]
+   ],
+   "dropped_columns": [
+    "Shape_Area"
+   ],
+   "fires": 1548,
+   "geometry_types": [
+    "MultiPolygon",
+    "Polygon"
+   ],
+   "proj_bbox": [
+    -2167249.631,
+    -213819.366,
+    2961912.983,
+    2619652.466
+   ],
+   "release": "R1",
+   "repaired": 0,
+   "row_hash": "14318591742705896429349:1563",
+   "rows": 1563,
+   "sev_null_rows": 1563,
+   "source": {
+    "name": "NBAC_2026_R1_20261027.zip",
+    "sha256": "bee792b7d1f6b4250c41430a34c1c5d96226d52dfc70c313985dd1992479a548",
+    "size": 51930955
+   },
+   "sum_size_ha": 4179940.365,
+   "values": {
+    "ADJ_FLAG": {
+     "None": 1563
+    },
+    "ADMIN_NAME": {
+     "AB": 75,
+     "BC": 198,
+     "DND": 11,
+     "MB": 227,
+     "NB": 14,
+     "NL": 60,
+     "NS": 5,
+     "NT": 230,
+     "NU": 13,
+     "ON": 250,
+     "PC": 28,
+     "PE": 4,
+     "QC": 278,
+     "SK": 133,
+     "YT": 37
+    },
+    "BASRC": {
+     "MAFiMS": 1563
+    },
+    "FIRECAUS": {
+     "Undetermined": 1563
+    },
+    "FIREMAPM": {
+     "Processed imagery": 1563
+    },
+    "FIREMAPS": {
+     "Harmonized LS": 523,
+     "Landsat": 903,
+     "Sentinel-2": 137
+    },
+    "PRESCRIBED": {
+     "None": 1563
+    }
+   },
+   "version_date": "20261027",
+   "year": 2026
+  }
+ }
+}

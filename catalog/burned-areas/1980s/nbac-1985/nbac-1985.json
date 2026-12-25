@@ -1,0 +1,126 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "nbac-1985",
+  "collection": "burned-areas",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -140.713242,
+          45.879557
+        ],
+        [
+          -53.981233,
+          45.879557
+        ],
+        [
+          -53.981233,
+          68.337169
+        ],
+        [
+          -140.713242,
+          68.337169
+        ],
+        [
+          -140.713242,
+          45.879557
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -140.713242,
+    45.879557,
+    -53.981233,
+    68.337169
+  ],
+  "properties": {
+    "title": "NBAC fire year 1985 (R2)",
+    "description": "Burned area polygons NBAC maps for fire year 1985, release R2 of 2026-10-27: adds agency fire data to map all remaining fires, with ignition cause and fire dates; released in the spring after the fire season, and the official NBAC estimate of burned area for the year.",
+    "datetime": null,
+    "start_datetime": "1985-01-01T00:00:00Z",
+    "end_datetime": "1985-12-31T23:59:59Z",
+    "license": "OGL-Canada-2.0",
+    "nbac:release": "R2",
+    "nbac:version": "R2_20261027",
+    "proj:code": "EPSG:3978",
+    "proj:bbox": [
+      -2307184.844,
+      -144387.116,
+      2772467.642,
+      2566540.116
+    ],
+    "table:row_count": 411
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json",
+      "title": "National Burned Area Composite (NBAC), Canada"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "NBAC fire years 1980 to 1989"
+    },
+    {
+      "rel": "collection",
+      "href": "../../collection.json",
+      "type": "application/json",
+      "title": "NBAC burned area polygons, one partition per fire year"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/1980s/nbac-1985/nbac-1985.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "license",
+      "href": "https://open.canada.ca/en/open-government-licence-canada",
+      "type": "text/html",
+      "title": "Open Government Licence - Canada"
+    },
+    {
+      "rel": "via",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/",
+      "type": "text/html",
+      "title": "CWFIS download folder for NBAC (original source)"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "../../YEAR=1985/nbac_1985.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Fire year 1985, GeoParquet (EPSG:3978)",
+      "description": "NRCan's NBAC_1985_R2_20261027.zip converted to GeoParquet: one row per burned area polygon, attributes unchanged.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 5941738,
+      "file:checksum": "1220bfe9b37ac9d917708b6ede2f9e26f205563f4c4cbc2777447abc16619d0b0786",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 411
+    },
+    "source": {
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/NBAC_1985_R2_20261027.zip",
+      "type": "application/zip",
+      "title": "NBAC_1985_R2_20261027.zip at CWFIS (shapefile zip)",
+      "description": "The zip this item was converted from, as CWFIS serves it.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 6061572,
+      "file:checksum": "1220c83470f4125c10b3c76520a498fca8bef5ca59239d21039853bd0f1ca5df29ae"
+    }
+  }
+}

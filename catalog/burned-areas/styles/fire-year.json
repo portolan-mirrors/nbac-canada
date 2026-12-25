@@ -1,0 +1,55 @@
+{
+  "version": 8,
+  "name": "NBAC: fire year by decade",
+  "metadata": {
+    "portolan:collection": "burned-areas",
+    "description": "Fire year (`YEAR`) by decade, from pale yellow (1970s) to dark red (2020s). Newer fires are drawn on top of older ones where perimeters overlap."
+  },
+  "sources": {
+    "burned-areas": {
+      "type": "vector",
+      "url": "pmtiles://../burned-areas.pmtiles",
+      "attribution": "NBAC, Natural Resources Canada (OGL-Canada)"
+    }
+  },
+  "layers": [
+    {
+      "source": "burned-areas",
+      "source-layer": "burned_areas",
+      "id": "fire-year",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "step",
+          [
+            "get",
+            "YEAR"
+          ],
+          "#ffffb2",
+          1980,
+          "#fed976",
+          1990,
+          "#feb24c",
+          2000,
+          "#fd8d3c",
+          2010,
+          "#f03b20",
+          2020,
+          "#bd0026"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "source": "burned-areas",
+      "source-layer": "burned_areas",
+      "id": "fire-year-outline",
+      "type": "line",
+      "minzoom": 7,
+      "paint": {
+        "line-color": "#7f0000",
+        "line-width": 0.5
+      }
+    }
+  ]
+}

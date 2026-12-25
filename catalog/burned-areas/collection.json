@@ -1,0 +1,486 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://schemas.portolan-sdi.org/incubating/partition/v1.0.0/schema.json"
+  ],
+  "id": "burned-areas",
+  "title": "NBAC burned area polygons, one partition per fire year",
+  "description": "Every burned area polygon in Natural Resources Canada's [National Burned Area Composite](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2) (NBAC), the national record of wildfire perimeters in Canada for each fire year since 1972. NBAC combines provincial, territorial and Parks Canada agency perimeters with NRCan's own satellite mapping, picking the best available perimeter for each fire. One GeoParquet partition and one STAC item per fire year, converted from the CWFIS shapefile zips with the attributes unchanged, plus PMTiles for the map. Read the [agent guide](AGENTS.md) before querying: a fire that crosses a boundary has one row per jurisdiction, and the severity columns use -9999 for not mapped.",
+  "license": "OGL-Canada-2.0",
+  "keywords": [
+    "wildfire",
+    "forest fire",
+    "burned area",
+    "fire perimeters",
+    "fire history",
+    "Canada",
+    "NBAC",
+    "CWFIS",
+    "Natural Resources Canada",
+    "Canadian Forest Service",
+    "FireMARS",
+    "polygons",
+    "GeoParquet"
+  ],
+  "providers": [
+    {
+      "name": "Natural Resources Canada, Canadian Forest Service (Northern Forestry Centre)",
+      "description": "Compiles NBAC each year from provincial, territorial and Parks Canada agency perimeters and its own satellite mapping, and publishes it through the Canadian Wildland Fire Information System (CWFIS) under the Open Government Licence - Canada.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://cwfis.cfs.nrcan.gc.ca"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts the CWFIS zips to GeoParquet, PMTiles and cloud-optimized GeoTIFF with the attributes unchanged, writes the documentation, styles and thumbnails, and hosts the mirror on Source Cooperative.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/nbac-canada",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Contains information licensed under the Open Government Licence - Canada. Source: Natural Resources Canada, Canadian Forest Service, National Burned Area Composite (NBAC)",
+  "sci:citation": "Canadian Forest Service. National Burned Area Composite (NBAC). Natural Resources Canada, Canadian Forest Service, Northern Forestry Centre, Edmonton, Alberta. https://cwfis.cfs.nrcan.gc.ca",
+  "sci:publications": [
+    {
+      "doi": "10.1071/WF19201",
+      "citation": "Hall, R.J.; Skakun, R.S.; Metsaranta, J.M.; Landry, R.; Fraser, R.H.; Raymond, D.A.; Gartrell, J.M.; Decker, V. and Little, J.M. (2020). Generating annual estimates of forest fire disturbance in Canada: the National Burned Area Composite. International Journal of Wildland Fire."
+    },
+    {
+      "doi": "10.1071/WF24138",
+      "citation": "Skakun, R.; Castilla, G.; Jain P. (2024). Mapping wildfires in Canada with Landsat MSS to extend the National Burned Area Composite (NBAC) time series back to 1972. International Journal of Wildland Fire, 33, WF24138."
+    },
+    {
+      "doi": "10.3390/rs14133050",
+      "citation": "Skakun, R.; Castilla, G.; Metsaranta, J.; Whitman, E.; Rodrigue, S.; Little, J.; Groenewegen, K.; Coyle, M. (2022). Extending the National Burned Area Composite Time Series of Wildfires in Canada. Remote Sensing, 14, 3050."
+    },
+    {
+      "doi": "10.1088/1748-9326/abfb2c",
+      "citation": "Skakun, R.S.; Whitman, E.; Little, J.M.; and Parisien, M.-A. (2021). Area burned adjustments to historical wildland fires in Canada. Environmental Research Letters 16 064014."
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -141.00145,
+          41.917393,
+          -52.676513,
+          69.73071
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "1972-01-01T00:00:00Z",
+          "2026-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T04:54:04Z",
+  "nbac:source_updated": "2026-11-24T21:22:10Z",
+  "partition:scheme": "hive",
+  "partition:keys": [
+    {
+      "name": "YEAR",
+      "type": "int32",
+      "description": "Fire year. DuckDB reads the hive value as BIGINT; the column in each file is INTEGER."
+    }
+  ],
+  "partition:glob": "s3://us-west-2.opendata.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=*/*.parquet",
+  "proj:code": "EPSG:3978",
+  "summaries": {
+    "nbac:release": [
+      "R1",
+      "R2",
+      "R3"
+    ]
+  },
+  "item_assets": {
+    "data": {
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "One fire year, GeoParquet (EPSG:3978)"
+    },
+    "source": {
+      "type": "application/zip",
+      "roles": [
+        "source"
+      ],
+      "title": "The CWFIS shapefile zip of the year"
+    }
+  },
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "The fire-year items as stac-geoparquet",
+      "description": "Every item of this collection as one stac-geoparquet table, with absolute asset hrefs.",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 46176,
+      "file:checksum": "1220af01b8090b3f5ddafde88c3d5c8e04771d8219dda304e2561ae5ed34a2baa4bf"
+    },
+    "pmtiles": {
+      "href": "./burned-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Every fire year as vector tiles (PMTiles, layer burned_areas)",
+      "description": "Zoom 0 to 11, WGS 84, older fires first so newer ones draw on top. Carries `YEAR`, `GID`, `NFIREID`, `FIRECAUS`, `BASRC`, `SIZE_HA`, `ADMIN_NAME`, `AG_SDATE`, `HS_SDATE`, `PRESCRIBED`; dates as YYYY-MM-DD strings. Small fires are dropped at low zooms and appear as you zoom in.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 315940863,
+      "file:checksum": "12209c12d861030cf4c21710d5d57974421044888679965c4c5c9e243a1e8fdeb959",
+      "pmtiles:layers": [
+        "burned_areas"
+      ]
+    },
+    "style-fire-year": {
+      "href": "./styles/fire-year.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fire year by decade",
+      "description": "Fire year (`YEAR`) by decade, from pale yellow (1970s) to dark red (2020s). Newer fires are drawn on top of older ones where perimeters overlap.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1241,
+      "file:checksum": "1220947fe6e2793288c482e7af675075cfa4c470a5c204f74c3c981e612c338a0461"
+    },
+    "style-fire-cause": {
+      "href": "./styles/fire-cause.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Fire cause",
+      "description": "Ignition source recorded by the agency (`FIRECAUS`): natural (most often lightning), human, undetermined, and the 'Undefined' value some years hold.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1231,
+      "file:checksum": "122069b0066c43c8e7d3e2cb777f979e550b43b88e730bed1abef6eb69893a1a9a7e"
+    },
+    "style-mapping-source": {
+      "href": "./styles/mapping-source.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Mapping source",
+      "description": "Burned area product the perimeter comes from (`BASRC`): NRCan's MAFiMS, C2C and TFMS satellite mapping, or a provincial, territorial or Parks Canada agency.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1246,
+      "file:checksum": "12202c83c1babb26a4e7483ed9961d7130f5f899683d95fee264d8b4b01878282836"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "NBAC burned area polygons, one partition per fire year: default view over a light basemap",
+      "description": "Rendered by tools/thumbnail.py from the published data.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 407770,
+      "file:checksum": "12209f98d7dcf04dd210d01ccbdc77af51cf0a3008fb7b913f16b342b8dfab298e40"
+    },
+    "metadata": {
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/METADATA_EN_NBAC_Dataset_537a1fd0-698e-4a7b-85a1-e02581ae78b2.pdf",
+      "type": "application/pdf",
+      "title": "NBAC metadata record (ISO 19115 NAP, PDF export) at CWFIS",
+      "description": "NRCan's metadata for the NBAC polygons: description, licence, citation, the R1/R2/R3 release notes and references.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 554984,
+      "file:checksum": "1220da165054eeafc5a49b4b99e6a9eb3828671290b3a1e942c17438496914942519"
+    },
+    "readme": {
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/README_NBAC_Dataset.txt",
+      "type": "text/plain",
+      "title": "README_NBAC_Dataset.txt at CWFIS",
+      "description": "NRCan's note on the folder: where the catalogue page and the metadata are.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 2938,
+      "file:checksum": "1220d7c0c06c2e2ec4f81ea32595ace9020e3108886e51bc87cb0081ab7dffc1a20b"
+    },
+    "summary-stats": {
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/NBAC_summarystats_1972_to_2026_20261027.xlsx",
+      "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "title": "NBAC summary statistics workbook (XLSX) at CWFIS",
+      "description": "NRCan's own tables of area burned by year and region.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 5816100,
+      "file:checksum": "1220b3042bacdaf8f4591469bb5d8c5303a750b99d5fcfd4d399011b21c51769034e"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National Burned Area Composite (NBAC), Canada"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "National Burned Area Composite (NBAC), Canada"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/collection.json",
+      "type": "application/json",
+      "title": "NBAC burned area polygons, one partition per fire year"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/",
+      "type": "text/html",
+      "title": "CWFIS download folder for NBAC (original source)"
+    },
+    {
+      "rel": "related",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2",
+      "type": "text/html",
+      "title": "NBAC catalogue page at CWFIS"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/NBAC_1972to2026_20261027.zip",
+      "type": "application/zip",
+      "title": "NRCan's single-file composite of every fire year (shapefile zip) at CWFIS"
+    },
+    {
+      "rel": "license",
+      "href": "https://open.canada.ca/en/open-government-licence-canada",
+      "type": "text/html",
+      "title": "Open Government Licence - Canada"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./burned-areas.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Every fire year as vector tiles (PMTiles, layer burned_areas)",
+      "pmtiles:layers": [
+        "burned_areas"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/burned-areas/collection.json",
+      "type": "text/html",
+      "title": "NBAC burned area polygons, one partition per fire year in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/nbac-canada",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/nbac-canada/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/nbac-canada",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "child",
+      "href": "./1970s/catalog.json",
+      "type": "application/json",
+      "title": "NBAC fire years 1972 to 1979"
+    },
+    {
+      "rel": "child",
+      "href": "./1980s/catalog.json",
+      "type": "application/json",
+      "title": "NBAC fire years 1980 to 1989"
+    },
+    {
+      "rel": "child",
+      "href": "./1990s/catalog.json",
+      "type": "application/json",
+      "title": "NBAC fire years 1990 to 1999"
+    },
+    {
+      "rel": "child",
+      "href": "./2000s/catalog.json",
+      "type": "application/json",
+      "title": "NBAC fire years 2000 to 2009"
+    },
+    {
+      "rel": "child",
+      "href": "./2010s/catalog.json",
+      "type": "application/json",
+      "title": "NBAC fire years 2010 to 2019"
+    },
+    {
+      "rel": "child",
+      "href": "./2020s/catalog.json",
+      "type": "application/json",
+      "title": "NBAC fire years 2020 to 2026"
+    }
+  ],
+  "table:row_count": 53560,
+  "table:columns": [
+    {
+      "name": "YEAR",
+      "type": "int32",
+      "description": "YEAR is the fire year. Stored as a whole number (int32); the shapefile holds it as a double. Also the hive partition key (`YEAR=<year>/`)."
+    },
+    {
+      "name": "NFIREID",
+      "type": "int32",
+      "description": "NFIREID is a uniquely assigned ID to each fire event over a spatial region and for a specific year. It is the common ID used to link a fire event crossing a provincial, territorial, or national park boundary for a specific year. Stored as int32; the shapefile holds it as a double. Not unique on its own: a fire that crosses a boundary has one row per jurisdiction with the same NFIREID."
+    },
+    {
+      "name": "BASRC",
+      "type": "string",
+      "description": "BASRC identifies the burned area product from a data provider. Values: 'MAFiMS' = MAFiMS (Multi-Acquisition Fire Mapping System) is a burned area product created by the Canadian Forest Service of Natural Resources Canada. https://doi.org/10.1071/WF19201; 'C2C' = C2C (Composite to Change) is a burned area product created by the Canadian Forest Service of Natural Resources Canada. https://doi.org/10.1016/j.rse.2017.03.035; 'TFMS' = TFMS (Tundra Fire Mapping System) is a burned area product created by the Canadian Forest Service of Natural Resources Canada. https://doi.org/10.3390/rs16020230; 'Agency' = Agency are burned area products created by the Provincial, Territorial, and Parks Canada fire management agencies.."
+    },
+    {
+      "name": "FIREMAPS",
+      "type": "string",
+      "description": "FIREMAPS describes the data source or platform used to identify the burn. Values: 'Undefined' = Source of detection not defined; 'Ground survey' = Ground or field survey; 'Aerial survey' = Helicopter or fixed-wing aircraft; 'Aerial photography' = Digital or analogue aerial photographs; 'Satellite hotspots' = Point hotspot derived from satellite (MODIS, AVHRR, VIIRS-AF, VIIRS-I); 'Satellite undefined' = Source of satellite undefined; 'MODIS' = Moderate Resolution Imaging Spectroradiometer (MODIS) satellite imagery; 'Landsat' = Landsat 5, 7, 8, or 9 satellite imagery (30m resolution); 'Landsat MSS' = Landsat Multi-Spectral Scanner (60m resolution); 'Sentinel-2' = Sentinel-2 satellite imagery; 'Other sources' = A defined source that is not part of the categories (ex. FireMapper); 'Drone (UAV)' = Unmanned Aerial Vehicle, often referred to as a drone; 'Harmonized LS' = Harmonized Landsat and Sentinel-2 satellite imagery."
+    },
+    {
+      "name": "FIREMAPM",
+      "type": "string",
+      "description": "FIREMAPM describes the method used to delineate the burn polygon. Values: 'Undefined' = Method of burned area mapping not defined; 'Manually delineated' = Sketch mapping or manual (human) interpretation. May be manually delineated onto a map and subsequently digitized or digitized directly using a digital tablet or computer monitor; 'Direct from GPS' = Digitized from a Global Positioning System (GPS) unit; 'Processed imagery' = Digitized using automated remote sensing methods; 'Buffered points' = Digitized by buffering a fire location."
+    },
+    {
+      "name": "FIRECAUS",
+      "type": "string",
+      "description": "FIRECAUS describes the ignition source of the fire recorded by the agency. Values: 'Undetermined' = Ignition source undetermined; 'Natural' = Ignition source by natural cause. Most often lightning; 'Human' = Ignition source by human cause. Examples include non-industrial activity, industrial activity, prescribed burn, arson, and miscellaneous activity. The files also hold 'Undefined', a value the metadata does not list."
+    },
+    {
+      "name": "HS_SDATE",
+      "type": "date",
+      "description": "HS_SDATE is the date of the first detected hotspot within the spatial extent of the fire event. Null if no hotspots were detected. Hotspots are obtained from the Canadian Wildland Fire Information System (CWFIS) Fire M3 Hotspots product."
+    },
+    {
+      "name": "HS_EDATE",
+      "type": "date",
+      "description": "HS_EDATE is the date of the last detected hotspot within the spatial extent of the fire event. Null if no hotspots were detected. Hotspots are obtained from the Canadian Wildland Fire Information System (CWFIS) Fire M3 Hotspots product."
+    },
+    {
+      "name": "AG_SDATE",
+      "type": "date",
+      "description": "AG_SDATE is the fire start date reported by the agency. The date could also represent the recorded date or detection date of the fire by the agency. Where different dates are recorded by agencies for cross-border fires, NBAC uses the earliest date. Null if agency date was not provided."
+    },
+    {
+      "name": "AG_EDATE",
+      "type": "date",
+      "description": "AG_EDATE is the fire end date reported by the agency. Where different dates are recorded by agencies for cross-border fires, NBAC uses the last date. Null if agency date was not provided."
+    },
+    {
+      "name": "CAPDATE",
+      "type": "date",
+      "description": "CAPDATE is the acquisition date of the source data. Examples include date of GPS acquisition, air photo acquisition, and satellite image. Null if not provided."
+    },
+    {
+      "name": "SIZE_HA",
+      "type": "float64",
+      "description": "SIZE_HA is the mapped area calculated in hectares using the Canada Albers Equal Area Conic projection. Where ADJ_FLAG = true, an adjusted area burned estimate is used."
+    },
+    {
+      "name": "ADJ_FLAG",
+      "type": "string",
+      "description": "ADJ_FLAG identifies adjusted area calculations. Area burned adjustment models are described in https://doi.org/10.1088/1748-9326/abfb2c. Values: 'true' = True is when an adjustment area model is applied. The string 'true', or null."
+    },
+    {
+      "name": "ADMIN_NAME",
+      "type": "string",
+      "description": "ADMIN_NAME is the location (Province, Territory, Parks Canada, or Department of National Defense) where the fire perimeter is mapped. Values: 'AB' = Alberta; 'BC' = British Columbia; 'MB' = Manitoba; 'NB' = New Brunswick; 'NL' = Newfoundland and Labrador; 'NS' = Nova Scotia; 'NT' = Northwest Territories; 'NU' = Nunavut; 'ON' = Ontario; 'PC' = Parks Canada; 'PE' = Prince Edward Island; 'QC' = Quebec; 'SK' = Saskatchewan; 'YT' = Yukon Territory; 'DND' = Department of National Defense."
+    },
+    {
+      "name": "ADMIN_DIV",
+      "type": "string",
+      "description": "ADMIN_DIV is the name of the Parks Canada national park, national historic site, or Department of National Defense military base within which the fire perimeter has been mapped. Two-letter codes for 61 parks and bases, decoded in the collection README."
+    },
+    {
+      "name": "PRESCRIBED",
+      "type": "string",
+      "description": "PRESCRIBED identifies a prescribed fire as reported by the agency. Values: 'true' = True is when a prescribed fire is reported by the agency. The string 'true', or null."
+    },
+    {
+      "name": "SEV_UNCHD",
+      "type": "float64",
+      "description": "The proportion of area mapped in the unchanged to very low severity class from the Canadian Categorical Burn Severity product. The class represents vegetation that is mostly recovered to pre-fire conditions or reflectance one year after fire. For cross-border fires, severity proportions are calculated within the respective jurisdiction. To determine the severity proportions across a cross-border fire, as well as for regional and national averages, the severity proportions must be weighted by the total mapped area. If burn severity has not been mapped, a null value of -9999 is used. Percent of the polygon, 0 to 100. -9999 where severity was not mapped (every R1 and R2 year, and some R3 fires)."
+    },
+    {
+      "name": "SEV_LOW",
+      "type": "float64",
+      "description": "The proportion of area mapped in the low severity class from the Canadian Categorical Burn Severity product. The class represents lightly charred ground surfaces with low overstory tree mortality one year after fire. For cross-border fires, severity proportions are calculated within the respective jurisdiction. To determine the severity proportions across a cross-border fire, as well as for regional and national averages, the severity proportions must be weighted by the total mapped area. If burn severity has not been mapped, a null value of -9999 is used. Percent, 0 to 100; -9999 where severity was not mapped."
+    },
+    {
+      "name": "SEV_MOD",
+      "type": "float64",
+      "description": "The proportion of area mapped in the moderate severity class from the Canadian Categorical Burn Severity product. The class represents moderately charred ground surfaces with significant overstory tree mortality one year after fire. For cross-border fires, severity proportions are calculated within the respective jurisdiction. To determine the severity proportions across a cross-border fire, as well as for regional and national averages, the severity proportions must be weighted by the total mapped area. If burn severity has not been mapped, a null value of -9999 is used. Percent, 0 to 100; -9999 where severity was not mapped."
+    },
+    {
+      "name": "SEV_HIGH",
+      "type": "float64",
+      "description": "The proportion of area mapped in the high severity class from the Canadian Categorical Burn Severity product. The class represents exposed mineral soil or ash with complete tree mortality one year after fire. For cross-border fires, severity proportions are calculated within the respective jurisdiction. To determine the severity proportions across a cross-border fire, as well as for regional and national averages, the severity proportions must be weighted by the total mapped area. If burn severity has not been mapped, a null value of -9999 is used. Percent, 0 to 100; -9999 where severity was not mapped."
+    },
+    {
+      "name": "SEV_NODATA",
+      "type": "float64",
+      "description": "The proportion of area mapped in the nodata class from the Canadian Categorical Burn Severity product. No data is due to clouds or other conditions prohibiting clear-sky image pixels for burn severity classification. If burn severity has not been mapped, a null value of -9999 is used. Percent, 0 to 100."
+    },
+    {
+      "name": "VERSION",
+      "type": "string",
+      "description": "VERSION identifies the annual dataset version. The release (R1, R2 or R3) and the version date, as in the zip's name."
+    },
+    {
+      "name": "GID",
+      "type": "string",
+      "description": "GID is a Global Identifier that concatenates the fire year and NFIREID. This identifier is useful for selecting unique fire records merged by year."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Burned area polygon or multipolygon in EPSG:3978 (NAD83 / Canada Atlas Lambert, metres), the projection of NRCan's shapefiles. Invalid polygons repaired with ST_MakeValid."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived: bounding box of `geometry` in EPSG:3978 (GeoParquet 1.1 covering column)."
+    }
+  ]
+}

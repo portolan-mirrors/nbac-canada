@@ -1,0 +1,127 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "burned-areas-1970s",
+  "title": "NBAC fire years 1972 to 1979",
+  "description": "The fire-year items of the NBAC burned area polygons for 1972 to 1979, one item per year. Grouped by decade so the collection stays browsable; the data and documentation are in the [collection](../README.md) and this subcatalog's [AGENTS.md](AGENTS.md).",
+  "updated": "2026-12-25T04:54:04Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "National Burned Area Composite (NBAC), Canada"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "NBAC burned area polygons, one partition per fire year"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/1970s/catalog.json",
+      "type": "application/json",
+      "title": "NBAC fire years 1972 to 1979"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Subcatalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Subcatalog agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://open.canada.ca/en/open-government-licence-canada",
+      "type": "text/html",
+      "title": "Open Government Licence - Canada"
+    },
+    {
+      "rel": "via",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/",
+      "type": "text/html",
+      "title": "CWFIS download folder for NBAC (original source)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/burned-areas/1970s/catalog.json",
+      "type": "text/html",
+      "title": "NBAC fire years 1972 to 1979 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/nbac-canada",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/nbac-canada/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/nbac-canada",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1972/nbac-1972.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1972 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1973/nbac-1973.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1973 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1974/nbac-1974.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1974 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1975/nbac-1975.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1975 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1976/nbac-1976.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1976 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1977/nbac-1977.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1977 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1978/nbac-1978.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1978 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1979/nbac-1979.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1979 (R2)"
+    }
+  ]
+}

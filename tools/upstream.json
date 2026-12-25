@@ -1,0 +1,461 @@
+{
+ "years": {
+  "1972": "NBAC_1972_R2_20261027.zip",
+  "1973": "NBAC_1973_R2_20261027.zip",
+  "1974": "NBAC_1974_R2_20261027.zip",
+  "1975": "NBAC_1975_R2_20261027.zip",
+  "1976": "NBAC_1976_R2_20261027.zip",
+  "1977": "NBAC_1977_R2_20261027.zip",
+  "1978": "NBAC_1978_R2_20261027.zip",
+  "1979": "NBAC_1979_R2_20261027.zip",
+  "1980": "NBAC_1980_R2_20261027.zip",
+  "1981": "NBAC_1981_R2_20261027.zip",
+  "1982": "NBAC_1982_R2_20261027.zip",
+  "1983": "NBAC_1983_R2_20261027.zip",
+  "1984": "NBAC_1984_R2_20261027.zip",
+  "1985": "NBAC_1985_R2_20261027.zip",
+  "1986": "NBAC_1986_R3_20261027.zip",
+  "1987": "NBAC_1987_R3_20261027.zip",
+  "1988": "NBAC_1988_R3_20261027.zip",
+  "1989": "NBAC_1989_R3_20261027.zip",
+  "1990": "NBAC_1990_R3_20261027.zip",
+  "1991": "NBAC_1991_R3_20261027.zip",
+  "1992": "NBAC_1992_R3_20261027.zip",
+  "1993": "NBAC_1993_R3_20261027.zip",
+  "1994": "NBAC_1994_R3_20261027.zip",
+  "1995": "NBAC_1995_R3_20261027.zip",
+  "1996": "NBAC_1996_R3_20261027.zip",
+  "1997": "NBAC_1997_R3_20261027.zip",
+  "1998": "NBAC_1998_R3_20261027.zip",
+  "1999": "NBAC_1999_R3_20261027.zip",
+  "2000": "NBAC_2000_R3_20261027.zip",
+  "2001": "NBAC_2001_R3_20261027.zip",
+  "2002": "NBAC_2002_R3_20261027.zip",
+  "2003": "NBAC_2003_R3_20261027.zip",
+  "2004": "NBAC_2004_R3_20261027.zip",
+  "2005": "NBAC_2005_R3_20261027.zip",
+  "2006": "NBAC_2006_R3_20261027.zip",
+  "2007": "NBAC_2007_R3_20261027.zip",
+  "2008": "NBAC_2008_R3_20261027.zip",
+  "2009": "NBAC_2009_R3_20261027.zip",
+  "2010": "NBAC_2010_R3_20261027.zip",
+  "2011": "NBAC_2011_R3_20261027.zip",
+  "2012": "NBAC_2012_R3_20261027.zip",
+  "2013": "NBAC_2013_R3_20261027.zip",
+  "2014": "NBAC_2014_R3_20261027.zip",
+  "2015": "NBAC_2015_R3_20261027.zip",
+  "2016": "NBAC_2016_R3_20261027.zip",
+  "2017": "NBAC_2017_R3_20261027.zip",
+  "2018": "NBAC_2018_R3_20261027.zip",
+  "2019": "NBAC_2019_R3_20261027.zip",
+  "2020": "NBAC_2020_R3_20261027.zip",
+  "2021": "NBAC_2021_R3_20261027.zip",
+  "2022": "NBAC_2022_R3_20261027.zip",
+  "2023": "NBAC_2023_R3_20261027.zip",
+  "2024": "NBAC_2024_R3_20261027.zip",
+  "2025": "NBAC_2025_R3_20261027.zip",
+  "2026": "NBAC_2026_R1_20261027.zip"
+ },
+ "mrb": {
+  "250m": "NBAC_MRB_20261027_250m.zip",
+  "30m": "NBAC_MRB_20261027_30m.zip"
+ },
+ "docs": {
+  "composite": "NBAC_1972to2026_20261027.zip",
+  "metadata": "METADATA_EN_NBAC_Dataset_537a1fd0-698e-4a7b-85a1-e02581ae78b2.pdf",
+  "mrb-metadata": "METADATA_EN_NBAC_MRB_Dataset_71e65a89-8f05-416d-bb46-c619f1654fc1.pdf",
+  "mrb-readme": "README_NBAC_MRB_Dataset.txt",
+  "readme": "README_NBAC_Dataset.txt",
+  "summary-stats": "NBAC_summarystats_1972_to_2026_20261027.xlsx"
+ },
+ "other": [
+  "METADATA_FR_NBAC_Dataset_537a1fd0-698e-4a7b-85a1-e02581ae78b2.pdf",
+  "METADATA_FR_NBAC_MRB_Dataset_71e65a89-8f05-416d-bb46-c619f1654fc1.pdf",
+  "NBAC_1972to2026.png",
+  "NBAC_summary_stats.xlsx",
+  "NBAC_thumbnail.png",
+  "Thumbs.db"
+ ],
+ "files": {
+  "NBAC_1972_R2_20261027.zip": {
+   "etag": "6b05fdb8-2e498b",
+   "last_modified": "2026-11-24T21:12:24Z",
+   "content_length": 3033483,
+   "sha256": "8f375a3ee33ee8a95d61efc4ed634446efc65770ef450d94789d4ea90e2c44c6"
+  },
+  "NBAC_1973_R2_20261027.zip": {
+   "etag": "6b05fdb6-729724",
+   "last_modified": "2026-11-24T21:12:22Z",
+   "content_length": 7509796,
+   "sha256": "4fbd91655a3de9fac6976ed70c54ef8c2334cf8e9457b818f84f655799ff3bc4"
+  },
+  "NBAC_1974_R2_20261027.zip": {
+   "etag": "6b05fdcf-5528f4",
+   "last_modified": "2026-11-24T21:12:47Z",
+   "content_length": 5581044,
+   "sha256": "b1b833ffc4c0ddc405bae817a7fbb63bd229728f39467aa90f7f07a0e46b6e59"
+  },
+  "NBAC_1975_R2_20261027.zip": {
+   "etag": "6b05fdaf-332a43",
+   "last_modified": "2026-11-24T21:12:15Z",
+   "content_length": 3353155,
+   "sha256": "bdea5a5549e3c0d4705fef06f96fe4685147b6d86dfcea2c430114cd6a167da3"
+  },
+  "NBAC_1976_R2_20261027.zip": {
+   "etag": "6b05fdad-bab81c",
+   "last_modified": "2026-11-24T21:12:13Z",
+   "content_length": 12236828,
+   "sha256": "f16c87f27f6427693b4d39f847943ef33de046d1390275554948011db0af1ce4"
+  },
+  "NBAC_1977_R2_20261027.zip": {
+   "etag": "6b05fda8-645dac",
+   "last_modified": "2026-11-24T21:12:08Z",
+   "content_length": 6577580,
+   "sha256": "b95258fe86b956f03824f1c31085241f10aa5e203151a4c07d4a65d3811dc490"
+  },
+  "NBAC_1978_R2_20261027.zip": {
+   "etag": "6b05fda4-1d77dd",
+   "last_modified": "2026-11-24T21:12:04Z",
+   "content_length": 1931229,
+   "sha256": "713135b4b43c483fc1c93c902e24d09a967223f272694d82c9b21ddb7a0b487e"
+  },
+  "NBAC_1979_R2_20261027.zip": {
+   "etag": "6b05fda1-c1b230",
+   "last_modified": "2026-11-24T21:12:01Z",
+   "content_length": 12694064,
+   "sha256": "16716a390f169f8246af0c8b712b83ef9d544fcfed0a016e256c448a34fa4831"
+  },
+  "NBAC_1980_R2_20261027.zip": {
+   "etag": "6b05fd9c-b38d97",
+   "last_modified": "2026-11-24T21:11:56Z",
+   "content_length": 11767191,
+   "sha256": "e62140ecf8c58885765a38397126533c28a7c653dcd8f6a807d9c2465173f8b9"
+  },
+  "NBAC_1981_R2_20261027.zip": {
+   "etag": "6b05fd97-103d687",
+   "last_modified": "2026-11-24T21:11:51Z",
+   "content_length": 17028743,
+   "sha256": "1d1fd8f936aa773195fd7ad41ecb4c4a841b8b586596f61a876c7f516d0d7318"
+  },
+  "NBAC_1982_R2_20261027.zip": {
+   "etag": "6b05fd8f-645259",
+   "last_modified": "2026-11-24T21:11:43Z",
+   "content_length": 6574681,
+   "sha256": "1b189a9eac05510ed5182571b0e6ff97ea6bf9691d828da8f625e4809f990940"
+  },
+  "NBAC_1983_R2_20261027.zip": {
+   "etag": "6b05fd8b-a4464b",
+   "last_modified": "2026-11-24T21:11:39Z",
+   "content_length": 10765899,
+   "sha256": "af8eb5f97a3607e66e3b91d3b92a79dec823fc5f1394d680ae49569619fb485e"
+  },
+  "NBAC_1984_R2_20261027.zip": {
+   "etag": "6b05fd86-559fb0",
+   "last_modified": "2026-11-24T21:11:34Z",
+   "content_length": 5611440,
+   "sha256": "5aaa0f4005c6f11f8be9b094a27f0202938e7b2888ac8278b054fabb8b833ff5"
+  },
+  "NBAC_1985_R2_20261027.zip": {
+   "etag": "6b05fdb2-5c7e04",
+   "last_modified": "2026-11-24T21:12:18Z",
+   "content_length": 6061572,
+   "sha256": "c83470f4125c10b3c76520a498fca8bef5ca59239d21039853bd0f1ca5df29ae"
+  },
+  "NBAC_1986_R3_20261027.zip": {
+   "etag": "6b05ffe1-89af18",
+   "last_modified": "2026-11-24T21:21:37Z",
+   "content_length": 9023256,
+   "sha256": "92de7fe2b073b7227663b10260ae9ec1c741456e86b8c246cf692c012378c2d5"
+  },
+  "NBAC_1987_R3_20261027.zip": {
+   "etag": "6b05ffdc-b817b0",
+   "last_modified": "2026-11-24T21:21:32Z",
+   "content_length": 12064688,
+   "sha256": "0a1db55a37882903fb775c69fcb96aeb8cb92ad10e240bb74a40b3871f7080cb"
+  },
+  "NBAC_1988_R3_20261027.zip": {
+   "etag": "6b05fdd4-d5acce",
+   "last_modified": "2026-11-24T21:12:52Z",
+   "content_length": 14003406,
+   "sha256": "cecfe52708183186b0bc810ea634c2c6493003c06863f142228a76662b416d05"
+  },
+  "NBAC_1989_R3_20261027.zip": {
+   "etag": "6b05fde8-35ea799",
+   "last_modified": "2026-11-24T21:13:12Z",
+   "content_length": 56534937,
+   "sha256": "620202149ec68ae9097e74f6c1ccd725a6cfa5efe8f00d99a6eca5e0059c1c67"
+  },
+  "NBAC_1990_R3_20261027.zip": {
+   "etag": "6b05fded-a42e3d",
+   "last_modified": "2026-11-24T21:13:17Z",
+   "content_length": 10759741,
+   "sha256": "87175462cef2c491b3b6f8c217bb021e3a24d849ac37a39a33fc8da4725f9aae"
+  },
+  "NBAC_1991_R3_20261027.zip": {
+   "etag": "6b05fdf4-1091772",
+   "last_modified": "2026-11-24T21:13:24Z",
+   "content_length": 17373042,
+   "sha256": "4ad607ec1c8385e87a53f37b99a8b8cc5ec6dbc7873315eff1061248616cf0a6"
+  },
+  "NBAC_1992_R3_20261027.zip": {
+   "etag": "6b05fdf7-894ccc",
+   "last_modified": "2026-11-24T21:13:27Z",
+   "content_length": 8998092,
+   "sha256": "4882a9a29559486c5283a302d5e6d993e83270b4982919f9cebecd53999f6558"
+  },
+  "NBAC_1993_R3_20261027.zip": {
+   "etag": "6b05fdfd-c3ee71",
+   "last_modified": "2026-11-24T21:13:33Z",
+   "content_length": 12840561,
+   "sha256": "032a68fa6fbbffb9f22b6b87bbf93a936e887256066e05b16344d7c626595b54"
+  },
+  "NBAC_1994_R3_20261027.zip": {
+   "etag": "6b05fe12-2a2accb",
+   "last_modified": "2026-11-24T21:13:54Z",
+   "content_length": 44215499,
+   "sha256": "51048c479a49dfb5bc331102ba0758e2da45ec0f4ad2d3a7d81d931a2997f02b"
+  },
+  "NBAC_1995_R3_20261027.zip": {
+   "etag": "6b05fe32-3656914",
+   "last_modified": "2026-11-24T21:14:26Z",
+   "content_length": 56977684,
+   "sha256": "44655632392e50881050bebf9b5abed2fc7bd2a4888119968e87fbceff2a4b8c"
+  },
+  "NBAC_1996_R3_20261027.zip": {
+   "etag": "6b05fe40-18f3721",
+   "last_modified": "2026-11-24T21:14:40Z",
+   "content_length": 26162977,
+   "sha256": "7a3813b77965542f5a54722e8e47aabe51b2fbbfea75208f59937400963c9bc4"
+  },
+  "NBAC_1997_R3_20261027.zip": {
+   "etag": "6b05fe47-9a6ea6",
+   "last_modified": "2026-11-24T21:14:47Z",
+   "content_length": 10120870,
+   "sha256": "ff8ac9a38247b72a4f77c2588449202f942b6d7291796013d57acbe4530b283a"
+  },
+  "NBAC_1998_R3_20261027.zip": {
+   "etag": "6b05fff4-2622892",
+   "last_modified": "2026-11-24T21:21:56Z",
+   "content_length": 39987346,
+   "sha256": "adbb715ba192c5e2928183572514c25a000de38cf926f213c39036e2820107d1"
+  },
+  "NBAC_1999_R3_20261027.zip": {
+   "etag": "6b05fe50-13a169e",
+   "last_modified": "2026-11-24T21:14:56Z",
+   "content_length": 20584094,
+   "sha256": "c8ab02e8eb9b690dc4d72830b2d7f6d73a541baa3537ab5923a2aa1e3ab4957a"
+  },
+  "NBAC_2000_R3_20261027.zip": {
+   "etag": "6b05fe56-890f02",
+   "last_modified": "2026-11-24T21:15:02Z",
+   "content_length": 8982274,
+   "sha256": "9f2c69375fc9160d8d598ff137195a48c8a74e4ef2164094f8c77251735ee1d0"
+  },
+  "NBAC_2001_R3_20261027.zip": {
+   "etag": "6b05fe5a-836788",
+   "last_modified": "2026-11-24T21:15:06Z",
+   "content_length": 8611720,
+   "sha256": "1d4ff9bf7e0d9b7fff4a374eaf66bcae3397d3490677a1f5d29b901679f02de4"
+  },
+  "NBAC_2002_R3_20261027.zip": {
+   "etag": "6b05fe6b-1e0c695",
+   "last_modified": "2026-11-24T21:15:23Z",
+   "content_length": 31508117,
+   "sha256": "255788d1647c1df6be1710a964926ab235ba077b14d12f6b2382293a7f2adbef"
+  },
+  "NBAC_2003_R3_20261027.zip": {
+   "etag": "6b05fe77-177f8ae",
+   "last_modified": "2026-11-24T21:15:35Z",
+   "content_length": 24639662,
+   "sha256": "3f7ad59841ec200c8023b47b8142811426775b4e3c3460685de794648994d2a2"
+  },
+  "NBAC_2004_R3_20261027.zip": {
+   "etag": "6b05fe81-11ffa98",
+   "last_modified": "2026-11-24T21:15:45Z",
+   "content_length": 18872984,
+   "sha256": "dc5ef0553f812bf58c319c502a6b1052387ac1e815ce70c0a5636a4e3d5ceae7"
+  },
+  "NBAC_2005_R3_20261027.zip": {
+   "etag": "6b05fe89-d8f344",
+   "last_modified": "2026-11-24T21:15:53Z",
+   "content_length": 14218052,
+   "sha256": "8d7e5b7f98bf6ec4a7d2e31da94c94c4565e019b79db749915837559c493c124"
+  },
+  "NBAC_2006_R3_20261027.zip": {
+   "etag": "6b05fe91-10a6a5c",
+   "last_modified": "2026-11-24T21:16:01Z",
+   "content_length": 17459804,
+   "sha256": "b54885e6834b1246b486b38a54d27a79479ce2b3276ea0b422c3cb1f94549f83"
+  },
+  "NBAC_2007_R3_20261027.zip": {
+   "etag": "6b05fffc-dd6ae7",
+   "last_modified": "2026-11-24T21:22:04Z",
+   "content_length": 14510823,
+   "sha256": "07be24d74fd793e0018e17eb2cb491ebf07e283121a469732816b145d4fb714c"
+  },
+  "NBAC_2008_R3_20261027.zip": {
+   "etag": "6b05fe98-b8b9c0",
+   "last_modified": "2026-11-24T21:16:08Z",
+   "content_length": 12106176,
+   "sha256": "8eb1d34a47de13c74c5a46c045ecc58b986495191cc06f721a1a3539a1f7b903"
+  },
+  "NBAC_2009_R3_20261027.zip": {
+   "etag": "6b05fe9d-8e6583",
+   "last_modified": "2026-11-24T21:16:13Z",
+   "content_length": 9332099,
+   "sha256": "46ca6f4d86af7a6c3028f69071cba3b4871f465b351b971d9a3f201f81264013"
+  },
+  "NBAC_2010_R3_20261027.zip": {
+   "etag": "6b05fead-1f84a1d",
+   "last_modified": "2026-11-24T21:16:29Z",
+   "content_length": 33049117,
+   "sha256": "160dea1fbca052b0862006e5500748cc5ebb1563477b7c02dcf38407aa40e5a5"
+  },
+  "NBAC_2011_R3_20261027.zip": {
+   "etag": "6b05feb6-118bea0",
+   "last_modified": "2026-11-24T21:16:38Z",
+   "content_length": 18398880,
+   "sha256": "e55983e18e29857c6039a8f56c9fb8c60d32b7d445e31e358cd4853e723d7c67"
+  },
+  "NBAC_2012_R3_20261027.zip": {
+   "etag": "6b05fec0-10f6932",
+   "last_modified": "2026-11-24T21:16:48Z",
+   "content_length": 17787186,
+   "sha256": "3022c65212ace3833cfca520bff16b49474f44741e75c30d1d416cae829e2e81"
+  },
+  "NBAC_2013_R3_20261027.zip": {
+   "etag": "6b05fed1-23e22c7",
+   "last_modified": "2026-11-24T21:17:05Z",
+   "content_length": 37626567,
+   "sha256": "a97d10c209f3917f0f1794bacfcfa669908b73bb003dc77d459c27230124a3a6"
+  },
+  "NBAC_2014_R3_20261027.zip": {
+   "etag": "6b05fede-164a4ce",
+   "last_modified": "2026-11-24T21:17:18Z",
+   "content_length": 23373006,
+   "sha256": "cb7ad211f4b24340f0dd2cc8b5690cecdfa1f5361184e7e2371ad2a2d9483a65"
+  },
+  "NBAC_2015_R3_20261027.zip": {
+   "etag": "6b05feef-209011a",
+   "last_modified": "2026-11-24T21:17:35Z",
+   "content_length": 34144538,
+   "sha256": "349e071318e95bda3c4bb9f07a9a98e360f2dfb0f09acbe5d1daac801c84646f"
+  },
+  "NBAC_2016_R3_20261027.zip": {
+   "etag": "6b060002-a2e10c",
+   "last_modified": "2026-11-24T21:22:10Z",
+   "content_length": 10674444,
+   "sha256": "227746dec5698f5e72f54e830bba2ba7dc0cb1bd32ad6cfbd4d17db9ec403b6c"
+  },
+  "NBAC_2017_R3_20261027.zip": {
+   "etag": "6b05fefd-1b25b35",
+   "last_modified": "2026-11-24T21:17:49Z",
+   "content_length": 28465973,
+   "sha256": "73fbd1d480df1ba60e727642b5148b0d37e6c5a592009efa061131358e567eae"
+  },
+  "NBAC_2018_R3_20261027.zip": {
+   "etag": "6b05ff0a-190fa11",
+   "last_modified": "2026-11-24T21:18:02Z",
+   "content_length": 26278417,
+   "sha256": "dcad13eca4809a0417fd9657b06580e16b662549c73582384e624962d66b2650"
+  },
+  "NBAC_2019_R3_20261027.zip": {
+   "etag": "6b05ff16-17c8419",
+   "last_modified": "2026-11-24T21:18:14Z",
+   "content_length": 24937497,
+   "sha256": "ce95dbd0366910819913bb8a03324f07bcc532bbc946412c53c9f979df99470b"
+  },
+  "NBAC_2020_R3_20261027.zip": {
+   "etag": "6b05ff18-419ac6",
+   "last_modified": "2026-11-24T21:18:16Z",
+   "content_length": 4299462,
+   "sha256": "93c2c3df07ffde5a814eb5bf332e9809dba93b527fd1e9f4b583c04645966338"
+  },
+  "NBAC_2021_R3_20261027.zip": {
+   "etag": "6b05ff27-1eb0aaa",
+   "last_modified": "2026-11-24T21:18:31Z",
+   "content_length": 32180906,
+   "sha256": "a588e9121eda831f35e2783f6af5a8fb2e17d2501e101e118b69f0976a49cd53"
+  },
+  "NBAC_2022_R3_20261027.zip": {
+   "etag": "6b05ff32-12e3afb",
+   "last_modified": "2026-11-24T21:18:42Z",
+   "content_length": 19806971,
+   "sha256": "a5316c1573189e5d4dd32a702d272dce835282ed91f2da3f600fa44d1e504edd"
+  },
+  "NBAC_2023_R3_20261027.zip": {
+   "etag": "6b05ff8a-b25bc2e",
+   "last_modified": "2026-11-24T21:20:10Z",
+   "content_length": 187022382,
+   "sha256": "57c1020891cb8559f82dfb7e989c01b34435935bb1df683f1352c7167ce4781b"
+  },
+  "NBAC_2024_R3_20261027.zip": {
+   "etag": "6b05ffac-43e6575",
+   "last_modified": "2026-11-24T21:20:44Z",
+   "content_length": 71198069,
+   "sha256": "2d4231e307dbe671583b78f1c7d50bac6ccc9843bb1d6976de1bc3a4e8ff06b2"
+  },
+  "NBAC_2025_R3_20261027.zip": {
+   "etag": "6b05ffd6-5c00f37",
+   "last_modified": "2026-11-24T21:21:26Z",
+   "content_length": 96472887,
+   "sha256": "7d488eaf38780ad18fb1803df57aa1b65bdad1ba5a44be575e0e41afa1e7ca57"
+  },
+  "NBAC_2026_R1_20261027.zip": {
+   "etag": "6b05fdcc-318674b",
+   "last_modified": "2026-11-24T21:12:44Z",
+   "content_length": 51930955,
+   "sha256": "bee792b7d1f6b4250c41430a34c1c5d96226d52dfc70c313985dd1992479a548"
+  },
+  "NBAC_MRB_20261027_250m.zip": {
+   "etag": "6b06f470-9b73e9",
+   "last_modified": "2026-11-25T14:45:04Z",
+   "content_length": 10187753,
+   "sha256": "ccad67d162b660a43302082c7e3d2ad58aef894c6c6a83f43aaf7af0ebff0618"
+  },
+  "NBAC_MRB_20261027_30m.zip": {
+   "etag": "6b06f45a-c9ff226",
+   "last_modified": "2026-11-25T14:44:42Z",
+   "content_length": 211808806,
+   "sha256": "26168480fd3fb9b949aae83363f949012e20e480a08ee8a56086574237be4163"
+  },
+  "NBAC_1972to2026_20261027.zip": {
+   "etag": "6b240b9f-4e5290d3",
+   "last_modified": "2026-12-17T16:19:43Z",
+   "content_length": 1314033875
+  },
+  "METADATA_EN_NBAC_Dataset_537a1fd0-698e-4a7b-85a1-e02581ae78b2.pdf": {
+   "etag": "6b13fe17-877e8",
+   "last_modified": "2026-12-05T12:05:43Z",
+   "content_length": 554984,
+   "sha256": "da165054eeafc5a49b4b99e6a9eb3828671290b3a1e942c17438496914942519"
+  },
+  "METADATA_EN_NBAC_MRB_Dataset_71e65a89-8f05-416d-bb46-c619f1654fc1.pdf": {
+   "etag": "6b13fe4c-4a735",
+   "last_modified": "2026-12-05T12:06:36Z",
+   "content_length": 304949,
+   "sha256": "a7d76c822855d8692098d8672bfb3dc128f52fcaa9c9d9167acffd4e2c12fa98"
+  },
+  "README_NBAC_MRB_Dataset.txt": {
+   "etag": "6b13fe74-b8a",
+   "last_modified": "2026-12-05T12:07:16Z",
+   "content_length": 2954,
+   "sha256": "d3e6bd05b65f03793947df9c6da0ea8433ac804143be545a5f6e71da0efb374e"
+  },
+  "README_NBAC_Dataset.txt": {
+   "etag": "6b13fe3a-b7a",
+   "last_modified": "2026-12-05T12:06:18Z",
+   "content_length": 2938,
+   "sha256": "d7c0c06c2e2ec4f81ea32595ace9020e3108886e51bc87cb0081ab7dffc1a20b"
+  },
+  "NBAC_summarystats_1972_to_2026_20261027.xlsx": {
+   "etag": "6b06ed2a-58bf24",
+   "last_modified": "2026-11-25T14:14:02Z",
+   "content_length": 5816100,
+   "sha256": "b3042bacdaf8f4591469bb5d8c5303a750b99d5fcfd4d399011b21c51769034e"
+  }
+ },
+ "checked": "2026-12-25T04:54:04Z",
+ "synced": "2026-12-25T04:54:04Z",
+ "data_synced": "2026-12-25T04:54:04Z"
+}

@@ -1,0 +1,126 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "nbac-2000",
+  "collection": "burned-areas",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -139.965481,
+          43.236263
+        ],
+        [
+          -56.561751,
+          43.236263
+        ],
+        [
+          -56.561751,
+          67.442605
+        ],
+        [
+          -139.965481,
+          67.442605
+        ],
+        [
+          -139.965481,
+          43.236263
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -139.965481,
+    43.236263,
+    -56.561751,
+    67.442605
+  ],
+  "properties": {
+    "title": "NBAC fire year 2000 (R3)",
+    "description": "Burned area polygons NBAC maps for fire year 2000, release R3 of 2026-10-27: adds the post-fire burn severity proportions from the Canadian Categorical Burn Severity (CanCBS) product; released in the fall of the year after the fire season.",
+    "datetime": null,
+    "start_datetime": "2000-01-01T00:00:00Z",
+    "end_datetime": "2000-12-31T23:59:59Z",
+    "license": "OGL-Canada-2.0",
+    "nbac:release": "R3",
+    "nbac:version": "R3_20261027",
+    "proj:code": "EPSG:3978",
+    "proj:bbox": [
+      -2180014.494,
+      -536031.458,
+      2614781.402,
+      2590486.567
+    ],
+    "table:row_count": 807
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json",
+      "title": "National Burned Area Composite (NBAC), Canada"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "NBAC fire years 2000 to 2009"
+    },
+    {
+      "rel": "collection",
+      "href": "../../collection.json",
+      "type": "application/json",
+      "title": "NBAC burned area polygons, one partition per fire year"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/2000s/nbac-2000/nbac-2000.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "license",
+      "href": "https://open.canada.ca/en/open-government-licence-canada",
+      "type": "text/html",
+      "title": "Open Government Licence - Canada"
+    },
+    {
+      "rel": "via",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/",
+      "type": "text/html",
+      "title": "CWFIS download folder for NBAC (original source)"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "../../YEAR=2000/nbac_2000.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Fire year 2000, GeoParquet (EPSG:3978)",
+      "description": "NRCan's NBAC_2000_R3_20261027.zip converted to GeoParquet: one row per burned area polygon, attributes unchanged.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 8960050,
+      "file:checksum": "122063b58c6a796db332c53294f2329ca6a5c6bc6651b50f39d04d5ac0873e13b60a",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 807
+    },
+    "source": {
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/NBAC_2000_R3_20261027.zip",
+      "type": "application/zip",
+      "title": "NBAC_2000_R3_20261027.zip at CWFIS (shapefile zip)",
+      "description": "The zip this item was converted from, as CWFIS serves it.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 8982274,
+      "file:checksum": "12209f2c69375fc9160d8d598ff137195a48c8a74e4ef2164094f8c77251735ee1d0"
+    }
+  }
+}

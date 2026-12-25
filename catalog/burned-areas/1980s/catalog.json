@@ -1,0 +1,139 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+  ],
+  "id": "burned-areas-1980s",
+  "title": "NBAC fire years 1980 to 1989",
+  "description": "The fire-year items of the NBAC burned area polygons for 1980 to 1989, one item per year. Grouped by decade so the collection stays browsable; the data and documentation are in the [collection](../README.md) and this subcatalog's [AGENTS.md](AGENTS.md).",
+  "updated": "2026-12-25T04:54:04Z",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "National Burned Area Composite (NBAC), Canada"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json",
+      "title": "NBAC burned area polygons, one partition per fire year"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/1980s/catalog.json",
+      "type": "application/json",
+      "title": "NBAC fire years 1980 to 1989"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Subcatalog README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Subcatalog agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://open.canada.ca/en/open-government-licence-canada",
+      "type": "text/html",
+      "title": "Open Government Licence - Canada"
+    },
+    {
+      "rel": "via",
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/",
+      "type": "text/html",
+      "title": "CWFIS download folder for NBAC (original source)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/burned-areas/1980s/catalog.json",
+      "type": "text/html",
+      "title": "NBAC fire years 1980 to 1989 in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/nbac-canada",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/nbac-canada/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/nbac-canada",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1980/nbac-1980.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1980 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1981/nbac-1981.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1981 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1982/nbac-1982.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1982 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1983/nbac-1983.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1983 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1984/nbac-1984.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1984 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1985/nbac-1985.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1985 (R2)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1986/nbac-1986.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1986 (R3)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1987/nbac-1987.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1987 (R3)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1988/nbac-1988.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1988 (R3)"
+    },
+    {
+      "rel": "item",
+      "href": "./nbac-1989/nbac-1989.json",
+      "type": "application/geo+json",
+      "title": "NBAC fire year 1989 (R3)"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "name": "NBAC: burned area mapping source",
+  "metadata": {
+    "portolan:collection": "burned-areas",
+    "description": "Burned area product the perimeter comes from (`BASRC`): NRCan's MAFiMS, C2C and TFMS satellite mapping, or a provincial, territorial or Parks Canada agency."
+  },
+  "sources": {
+    "burned-areas": {
+      "type": "vector",
+      "url": "pmtiles://../burned-areas.pmtiles",
+      "attribution": "NBAC, Natural Resources Canada (OGL-Canada)"
+    }
+  },
+  "layers": [
+    {
+      "source": "burned-areas",
+      "source-layer": "burned_areas",
+      "id": "mapping-source",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "BASRC"
+          ],
+          "MAFiMS",
+          "#e7298a",
+          "Agency",
+          "#66a61e",
+          "C2C",
+          "#e6ab02",
+          "TFMS",
+          "#1f78b4",
+          "#cccccc"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "source": "burned-areas",
+      "source-layer": "burned_areas",
+      "id": "mapping-source-outline",
+      "type": "line",
+      "minzoom": 7,
+      "paint": {
+        "line-color": "#333333",
+        "line-width": 0.5
+      }
+    }
+  ]
+}
