@@ -19,8 +19,9 @@ polygons before NRCan republishes the rasters.
 
 ## How to read it
 
-The GeoParquet is in EPSG:3978 (NAD83 / Canada Atlas Lambert, metres), not WGS 84. In DuckDB
-1.5 or later, set `geometry_always_xy` before you transform, or the axes come out swapped:
+The GeoParquet is in EPSG:3978 (NAD83 / Canada Atlas Lambert, metres), not WGS 84. DuckDB 2.0
+requires `geometry_always_xy` to be set before `ST_Transform` (it raises an error otherwise);
+set it to true so the axes are longitude, latitude:
 
 ```sql
 INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;

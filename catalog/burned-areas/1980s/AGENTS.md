@@ -15,5 +15,13 @@ GROUP BY YEAR ORDER BY YEAR;
 ```
 
 Item properties: `nbac:release` is R1, R2 or R3 and `nbac:version` the
-`VERSION` value of every row in that year. The partition pattern for these
-years is `https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR={1980,1981,1982,1983,1984,1985,1986,1987,1988,1989}/*.parquet`.
+`VERSION` value of every row in that year. From S3 the hive glob reads these
+years with the partition key as a filter (DuckDB prunes the other folders):
+
+```sql
+INSTALL httpfs; LOAD httpfs; SET s3_region = 'us-west-2';
+SELECT YEAR, count(*) AS polygons
+FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR=*/*.parquet', hive_partitioning = true)
+WHERE YEAR BETWEEN 1980 AND 1989
+GROUP BY YEAR ORDER BY YEAR;
+```

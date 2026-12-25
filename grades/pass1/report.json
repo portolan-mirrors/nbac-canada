@@ -1,0 +1,278 @@
+{
+  "schema": "catalog-grader-report/1",
+  "catalog": "/home/ubuntu/nbac-canada-work/grade-tree",
+  "repo": "/home/ubuntu/nbac-canada",
+  "grade": "B",
+  "complete": true,
+  "incomplete_reasons": [],
+  "ceiling": {
+    "grade": "none",
+    "reason": "rashid passed with 0 errors and 0 warnings."
+  },
+  "invented_claims": 0,
+  "areas": {
+    "machine-contract": {
+      "grade": "A",
+      "summary": "rashid 0 errors, 0 warnings (2 info PTL-PRO-002; NRCan publishes no STAC). All 25 table:columns described with NRCan definitions; coded values decoded."
+    },
+    "honesty": {
+      "grade": "A",
+      "summary": "Every claim checked holds: counts generated from table:row_count/build report, releases, severity sentinel, flags, causes, raster shape and nodata. Five claim checks pass. Gaps stated (Undefined cause, rasterization method)."
+    },
+    "documentation": {
+      "grade": "B",
+      "summary": "Thorough READMEs and AGENTS at every level, but an unusable HTTPS partition pattern in six subcatalogs, a DuckDB version conflict, an unflagged duplicate GB code, and a wrong metadata link in the MRB citation."
+    },
+    "access": {
+      "grade": "A",
+      "summary": "All 20 SQL/Python blocks run against published URLs; advanced patterns include the S3 hive glob, a bbox-pruned spatial filter, and items.parquet discovery."
+    },
+    "visuals": {
+      "grade": "B",
+      "summary": "Both thumbnails pass; burned-areas has 3 data-driven styles with valid legends and distinct palettes. most-recent-burn has no style asset, only a static overview."
+    },
+    "organization": {
+      "grade": "A",
+      "summary": "Two collections, one dataset each; decade subcatalogs keep 55 items browsable; short lowercase IDs and descriptive titles."
+    },
+    "maintenance": {
+      "grade": "B",
+      "summary": "updated current, specific via/related links, contact email, navigation links, generated docs, weekly sync. Two cited GitHub tool links 404 (repo not pushed) and CI never runs the Python examples."
+    },
+    "concision": {
+      "grade": "B",
+      "summary": "No filler or boilerplate across siblings, but the agent-guide pointer repeats within READMEs and the citation block is copied into three READMEs."
+    }
+  },
+  "a_requirements": {
+    "met": false,
+    "requirements": {
+      "git": {
+        "met": true,
+        "evidence": "Local repo builds the catalog (tools/make_catalog.py, build_data.py) and its origin matches the root vcs/issues links (/repo/vcs_link_matches_remote). Caveat: origin/main still holds only the initial commit; push before publishing."
+      },
+      "ci": {
+        "met": false,
+        "evidence": "ci.yml runs rashid on pull_request; docs-check.yml runs SQL blocks and claim checks weekly against the bucket. But tests/test_queries.py only handles ```sql, so most-recent-burn's Python examples are never checked on a schedule."
+      },
+      "logo": {
+        "met": true,
+        "evidence": "Root icon link loads (64x64 PNG, /icon); a flame-coloured chevron mark that stays clear at small size, drawn for the mirror."
+      },
+      "registry": {
+        "met": true,
+        "evidence": "Waived: registry submission (/registry/submission)."
+      }
+    }
+  },
+  "a_plus": {
+    "awarded": false,
+    "requirements": {
+      "rashid-clean": {
+        "met": true,
+        "evidence": "0 errors, 0 warnings."
+      },
+      "candid": {
+        "met": false,
+        "evidence": "Inappropriate uses are named (rasters not for counts or areas; area burned vs land burned), but there is no quantified accuracy or stated absence of one, and no named biases with mitigations (for example under-mapping in early MSS years)."
+      },
+      "narrative": {
+        "met": true,
+        "evidence": "READMEs describe what NBAC is, who maps perimeters, the release cycle, and what a raster cell means."
+      },
+      "experience": {
+        "met": false,
+        "evidence": "Thumbnails pass and advanced patterns run, but most-recent-burn has no style."
+      }
+    }
+  },
+  "computation": [
+    "Step 1 ceiling: none (rashid 0 errors, 0 warnings)",
+    "Step 2 areas: machine A, honesty A, documentation B, access A, visuals B, organization A, maintenance B, concision B",
+    "Step 3 combine: lowest B; only 4 of the other 7 areas are A (needs 5), so B",
+    "Step 4 honesty cap: 0 invented claims, B",
+    "Step 5 ceiling: none, B",
+    "Step 6 A requirements: not applicable (grade B); ci not met",
+    "Step 7 A+: not applicable, B"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "area": "maintenance",
+      "severity": "minor",
+      "kind": "broken",
+      "where": {
+        "node": "burned-areas",
+        "file": "docs/burned-areas/README.md",
+        "line": 197
+      },
+      "quote": "[tools/build_data.py](https://github.com/portolan-mirrors/nbac-canada/blob/main/tools/build_data.py)",
+      "fact": "/links/broken/0",
+      "evidence": "build_data.py (cited in burned-areas README, AGENTS.md and most-recent-burn README) and tools/fields.py (/links/broken/1) return 404. The local checkout is 8 commits ahead of origin/main; the remote holds only 'Initial commit' 5751dd7, so the vcs target does not yet contain the tooling the docs cite.",
+      "fix": "Push main to github.com/portolan-mirrors/nbac-canada before publishing the metadata so the provenance links resolve."
+    },
+    {
+      "id": "F2",
+      "area": "maintenance",
+      "severity": "minor",
+      "kind": "missing",
+      "where": {
+        "node": ".",
+        "file": "/home/ubuntu/nbac-canada/tests/test_queries.py",
+        "line": 2
+      },
+      "quote": "Run every ```sql block and claim check in catalog/**/*.md.",
+      "fact": "/repo/workflows/1",
+      "evidence": "docs-check.yml runs tests/test_queries.py weekly, but that test only extracts ```sql fences and claim-check comments. The three Python blocks in most-recent-burn README.md and AGENTS.md (the only examples for that collection, /queries/17-19) are never run by CI.",
+      "fix": "Extend the scheduled docs check to run the ```python blocks against the published COGs."
+    },
+    {
+      "id": "F3",
+      "area": "documentation",
+      "severity": "minor",
+      "kind": "broken",
+      "where": {
+        "node": "burned-areas/1970s",
+        "file": "docs/burned-areas__1970s/AGENTS.md",
+        "line": 19
+      },
+      "quote": "years is `https://data.source.coop/portolan-mirrors/nbac-canada/burned-areas/YEAR={1972,1973,1974,1975,1976,1977,1978,1979}/*.parquet`.",
+      "fact": null,
+      "evidence": "All six decade AGENTS.md files give an HTTPS brace/asterisk pattern, which the same file says cannot be globbed. DuckDB 2.0 rejects it: 'Globs (`*`) for generic HTTP file is are not supported.'",
+      "fix": "Give the pattern in its s3://us-west-2.opendata.source.coop form, or drop it in favour of the explicit file list."
+    },
+    {
+      "id": "F4",
+      "area": "documentation",
+      "severity": "minor",
+      "kind": "other",
+      "where": {
+        "node": ".",
+        "file": "docs/root/AGENTS.md",
+        "line": 23
+      },
+      "quote": "1.5 or later, set `geometry_always_xy` before you transform, or the axes come out swapped:",
+      "fact": null,
+      "evidence": "The root guide says DuckDB 1.5 or later needs geometry_always_xy, but burned-areas/AGENTS.md line 56-57 says 'DuckDB 2.0 needs `geometry_always_xy` set before any transform'. The two guides disagree on the version.",
+      "fix": "State one verified DuckDB version for the geometry_always_xy requirement in both guides."
+    },
+    {
+      "id": "F5",
+      "area": "documentation",
+      "severity": "minor",
+      "kind": "missing",
+      "where": {
+        "node": "burned-areas",
+        "file": "docs/burned-areas/README.md",
+        "line": 153
+      },
+      "quote": "| `GB` | CFB Goose Bay |",
+      "fact": null,
+      "evidence": "The ADMIN_DIV table lists `GB` twice (line 107 Georgian Bay Islands National Park, line 153 CFB Goose Bay), as NRCan's code list does (tools/fields.json). The data has one GB row (2012, ADMIN_NAME 'DND'). The docs do not warn that the code is ambiguous or that ADMIN_NAME ('PC' vs 'DND') tells them apart.",
+      "fix": "Add a known-limitations line that GB is reused by NRCan and must be read together with ADMIN_NAME."
+    },
+    {
+      "id": "F6",
+      "area": "documentation",
+      "severity": "minor",
+      "kind": "mislabeled",
+      "where": {
+        "node": "most-recent-burn",
+        "file": "docs/most-recent-burn/README.md",
+        "line": 54
+      },
+      "quote": "NRCan asks that you acknowledge the source with this citation ([metadata record](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2)):",
+      "fact": null,
+      "evidence": "The Most Recent Burn README links the polygon dataset's metadata record (537a1fd0...) for its citation. The rasters have their own record (71e65a89...), which the same README links on line 5. The citation text itself matches the MRB metadata PDF.",
+      "fix": "Link the MRB record 71e65a89-8f05-416d-bb46-c619f1654fc1 in the most-recent-burn citation."
+    },
+    {
+      "id": "F7",
+      "area": "documentation",
+      "severity": "minor",
+      "kind": "weak",
+      "where": {
+        "node": "burned-areas",
+        "file": "docs/burned-areas/README.md",
+        "line": 18
+      },
+      "quote": "- **R1** (1 years: 2026): the first annual assessment of total area burned, released at the end of the fire season; some smaller fires may not yet be mapped.",
+      "fact": null,
+      "evidence": "Generated release list says '1 years'. The count matches items.parquet (R1 1, R2 14, R3 40), but the template does not singularize.",
+      "fix": "Singularize 'year' in make_catalog.py when the count is 1."
+    },
+    {
+      "id": "F8",
+      "area": "visuals",
+      "severity": "minor",
+      "kind": "missing",
+      "where": {
+        "node": "most-recent-burn",
+        "file": "most-recent-burn/collection.json",
+        "line": null
+      },
+      "quote": null,
+      "fact": "/nodes/8/styles",
+      "evidence": "most-recent-burn has a good thumbnail and a static RGBA overview.tif, but no style asset, so the year-of-last-burn raster has no default style that a browser can apply to the COGs. burned-areas has three data-driven styles with valid legends.",
+      "fix": "Add a default raster style for the COGs (for example a decade colour ramp matching overview.tif) marked `default`."
+    },
+    {
+      "id": "F9",
+      "area": "concision",
+      "severity": "minor",
+      "kind": "duplicated",
+      "where": {
+        "node": "most-recent-burn",
+        "file": "docs/most-recent-burn/README.md",
+        "line": 9
+      },
+      "quote": "Read the [agent guide](AGENTS.md) before you use it.",
+      "fact": null,
+      "evidence": "Both collection READMEs tell the reader to read the agent guide twice (most-recent-burn lines 5 and 9; burned-areas lines 5 and 10-11). The licence, citation and four-reference block is copied verbatim into the root and both collection READMEs.",
+      "fix": "Drop the second agent-guide sentence and keep the full reference list at the root, with a one-line citation and link in each collection."
+    }
+  ],
+  "checked": {
+    "collections_read": [
+      ".",
+      "burned-areas",
+      "burned-areas/1970s",
+      "burned-areas/1980s",
+      "burned-areas/1990s",
+      "burned-areas/2000s",
+      "burned-areas/2010s",
+      "burned-areas/2020s",
+      "most-recent-burn"
+    ],
+    "claims_checked": 34,
+    "unverified": [
+      {
+        "quote": "rows in Hilbert order",
+        "where": {
+          "node": "burned-areas",
+          "file": "docs/burned-areas/README.md",
+          "line": 53
+        },
+        "reason": "Row order not measured."
+      },
+      {
+        "quote": "In DuckDB",
+        "where": {
+          "node": ".",
+          "file": "docs/root/AGENTS.md",
+          "line": 22
+        },
+        "reason": "Only DuckDB 2.0 available here; the 1.5 vs 2.0 statements conflict (F4)."
+      },
+      {
+        "quote": "[doi:10.1071/WF19201](https://doi.org/10.1071/WF19201)",
+        "where": {
+          "node": ".",
+          "file": "docs/root/README.md",
+          "line": 25
+        },
+        "reason": "doi.org and the CWFIS catalogue pages returned 403 to the link checker (/links/refused); the reference text matches the NRCan metadata PDF."
+      }
+    ]
+  }
+}

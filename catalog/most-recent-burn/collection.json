@@ -212,6 +212,18 @@
         }
       ]
     },
+    "style-decade": {
+      "href": "./styles/decade.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Most recent burn by decade",
+      "description": "Decade of the most recent burn from the 1 km RGBA overview (1970s #440154, 1980s #414487, 1990s #2a788e, 2000s #22a884, 2010s #7ad151, 2020s #fde725); transparent where NBAC maps no fire. Needs maplibre-cog-protocol for cog:// sources.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1001,
+      "file:checksum": "12206fd1d6b4926fc69491398311f2fbc9462418e5f265945591418875ec6b12a8f0"
+    },
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",

@@ -53,8 +53,8 @@ ORDER BY id;
 EPSG:3978 is NAD83 / Canada Atlas Lambert, a conformal projection in metres: shapes are true
 but areas are not. Use `SIZE_HA` for area (NRCan computes it in Canada Albers Equal Area).
 To filter by a longitude/latitude, transform the point into EPSG:3978 rather than every
-polygon out of it, and let the `bbox` column skip row groups. DuckDB 2.0 needs
-`geometry_always_xy` set before any transform:
+polygon out of it, and let the `bbox` column skip row groups. DuckDB 2.0 requires
+`geometry_always_xy` to be set before any transform:
 
 ```sql
 -- Fires that burned within 20 km of Kelowna, BC (-119.50, 49.89), 2003 to 2023.
@@ -129,6 +129,20 @@ GROUP BY FIRECAUS ORDER BY polygons DESC;
 - **Overlap across years.** Land that burned twice is in two years. A sum of `SIZE_HA` over
   years is area burned, not land burned; for "land that ever burned", dissolve the geometry
   or use the [Most Recent Burn rasters](../most-recent-burn/AGENTS.md).
+
+## Accuracy and biases
+
+- NRCan's metadata gives no accuracy figure for the perimeters or the areas; it cites the method
+  papers listed in the [catalog README](../README.md#license-and-citation) (Hall et al. 2020 for
+  the composite, Skakun et al. 2021 for the area adjustments). Do not quote an error margin from
+  this catalog.
+- The mapping method changes over the record. NRCan extended the series back to 1972 with
+  Landsat MSS imagery (Skakun et al. 2024, "Mapping wildfires in Canada with Landsat MSS to
+  extend the National Burned Area Composite (NBAC) time series back to 1972"), and `BASRC`
+  records which product drew each polygon. The decade query under
+  Recipes shows the mix, so a trend across decades also compares methods.
+- A year still in R1 (`nbac:release` on its item) leaves some smaller fires unmapped by NRCan's
+  description, so its totals are low against R2 and R3 years until its next release.
 
 ## Recipes
 

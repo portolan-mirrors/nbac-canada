@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Run every ```sql block and claim check in catalog/**/*.md.
+"""Run every ```sql and ```python block and claim check in catalog/**/*.md.
 
-A ```sql block fails on an error or no rows. A claim check is an HTML
+A ```sql block fails on an error or no rows. A ```python block runs in a
+fresh interpreter (this one's, with requirements.txt installed) and fails on
+a non-zero exit or no output. A claim check is an HTML
 comment `<!-- claim-check: SELECT ... -->` beside a claim; it fails when it
 errors or returns any row, because its rows are the ones that disprove the
 claim (git-backed-catalog skill, "Test the documented queries and claims").
@@ -29,6 +31,8 @@ from __future__ import annotations
 
 import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,6 +40,7 @@ PUBLIC = "https://data.source.coop/portolan-mirrors/nbac-canada/"
 # The same objects by their bucket URL: a hive glob needs it (HTTPS cannot list).
 S3_PUBLIC = "s3://us-west-2.opendata.source.coop/portolan-mirrors/nbac-canada/"
 FENCE = re.compile(r"```sql\n(.*?)```", re.S)
+PY_FENCE = re.compile(r"```python\n(.*?)```", re.S)
 CLAIM = re.compile(r"<!--\s*claim-check:\s*(.*?)-->", re.S)
 
 try:
@@ -51,6 +56,12 @@ def blocks():
         for m in FENCE.finditer(text):
             before = text[:m.start()].rstrip().splitlines()[-1:] or [""]
             yield md.relative_to(ROOT), m.group(1), before[0]
+
+
+def python_blocks():
+    for md in sorted((ROOT / "catalog").rglob("*.md")):
+        for m in PY_FENCE.finditer(md.read_text()):
+            yield md.relative_to(ROOT), m.group(1)
 
 
 def claims():
@@ -121,6 +132,22 @@ def main() -> int:
             failures += 1
             continue
         print(f"ok    {path}: {len(rows)} row(s), first {rows[0] if rows else None}")
+    for path, code in python_blocks():
+        n += 1
+        code = localise(code, local, only)
+        try:
+            r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                               timeout=600)
+        except subprocess.TimeoutExpired:
+            print(f"FAIL  {path}: python block timed out")
+            failures += 1
+            continue
+        if r.returncode != 0 or not r.stdout.strip():
+            err = (r.stderr.strip().splitlines() or ["no output"])[-1]
+            print(f"FAIL  {path}: python block: {err}")
+            failures += 1
+            continue
+        print(f"ok    {path}: python: {r.stdout.strip().splitlines()[0]}")
     for path, sql in claims():
         n += 1
         sql = localise(sql, local, only)

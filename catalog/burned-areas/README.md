@@ -7,15 +7,14 @@ Every burned area polygon in Natural Resources Canada's [National Burned Area Co
 The mirror holds 53,560 polygons in 55 fire years, 1972 to 2026 (counts
 generated from `table:row_count`). The producer is the Natural Resources Canada, Canadian Forest Service (Northern Forestry Centre), through the [Canadian
 Wildland Fire Information System](https://cwfis.cfs.nrcan.gc.ca) (CWFIS); NBAC is part of NRCan's
-[FireMARS](https://natural-resources.canada.ca/forest-forestry/wildland-fires/fire-monitoring-accounting-reporting-system) system for forest carbon accounting. Read the [agent guide](AGENTS.md)
-before you query it.
+[FireMARS](https://natural-resources.canada.ca/forest-forestry/wildland-fires/fire-monitoring-accounting-reporting-system) system for forest carbon accounting.
 
 ## Releases
 
 Each fire year is published in up to three releases, and the newest replaces the older one in
 the CWFIS folder. From NRCan's metadata:
 
-- **R1** (1 years: 2026): the first annual assessment of total area burned, released at the end of the fire season; some smaller fires may not yet be mapped.
+- **R1** (1 year: 2026): the first annual assessment of total area burned, released at the end of the fire season; some smaller fires may not yet be mapped.
 - **R2** (14 years: 1972 to 1985): adds agency fire data to map all remaining fires, with ignition cause and fire dates; released in the spring after the fire season, and the official NBAC estimate of burned area for the year.
 - **R3** (40 years: 1986 to 2025): adds the post-fire burn severity proportions from the Canadian Categorical Burn Severity (CanCBS) product; released in the fall of the year after the fire season.
 
@@ -185,12 +184,7 @@ NRCan asks that you acknowledge the source with this citation ([metadata record]
 
 > Canadian Forest Service. National Burned Area Composite (NBAC). Natural Resources Canada, Canadian Forest Service, Northern Forestry Centre, Edmonton, Alberta. https://cwfis.cfs.nrcan.gc.ca
 
-The methods are described in:
-
-- Hall, R.J.; Skakun, R.S.; Metsaranta, J.M.; Landry, R.; Fraser, R.H.; Raymond, D.A.; Gartrell, J.M.; Decker, V. and Little, J.M. (2020). Generating annual estimates of forest fire disturbance in Canada: the National Burned Area Composite. International Journal of Wildland Fire. [doi:10.1071/WF19201](https://doi.org/10.1071/WF19201)
-- Skakun, R.; Castilla, G.; Jain P. (2024). Mapping wildfires in Canada with Landsat MSS to extend the National Burned Area Composite (NBAC) time series back to 1972. International Journal of Wildland Fire, 33, WF24138. [doi:10.1071/WF24138](https://doi.org/10.1071/WF24138)
-- Skakun, R.; Castilla, G.; Metsaranta, J.; Whitman, E.; Rodrigue, S.; Little, J.; Groenewegen, K.; Coyle, M. (2022). Extending the National Burned Area Composite Time Series of Wildfires in Canada. Remote Sensing, 14, 3050. [doi:10.3390/rs14133050](https://doi.org/10.3390/rs14133050)
-- Skakun, R.S.; Whitman, E.; Little, J.M.; and Parisien, M.-A. (2021). Area burned adjustments to historical wildland fires in Canada. Environmental Research Letters 16 064014. [doi:10.1088/1748-9326/abfb2c](https://doi.org/10.1088/1748-9326/abfb2c)
+The papers that describe the methods are listed in the [catalog README](../README.md#license-and-citation).
 
 ## Provenance
 

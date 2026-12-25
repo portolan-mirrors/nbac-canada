@@ -6,7 +6,7 @@ The Most Recent Burn rasters NRCan derives from the [NBAC](https://cwfis.cfs.nrc
 
 NRCan's metadata describes the product as "a raster dataset derived from the NBAC fire polygon
 (vector) dataset, whereby the pixel value is the year of the most recent burn." The producer is
-the Natural Resources Canada, Canadian Forest Service (Northern Forestry Centre). Read the [agent guide](AGENTS.md) before you use it.
+the Natural Resources Canada, Canadian Forest Service (Northern Forestry Centre).
 
 | Item | Width × height (pixels) | Years | Source |
 |---|---|---|---|
@@ -43,24 +43,19 @@ with rasterio.open("https://data.source.coop/portolan-mirrors/nbac-canada/most-r
 
 - A cell shows only the latest fire. Where fires overlap, the earlier ones are not in these
   rasters; use the [polygons](../burned-areas/README.md) for fire frequency.
-- The rasters are a rasterization of the polygons at one version date; they do not change when
-  a later release of a year replaces its polygons until NRCan publishes new rasters.
+- Each raster is NRCan's product of one version date (`nbac:version` on the item, from its
+  file name); the polygons carry their own `VERSION`, so compare the two before combining them.
 - The pixel counts were checked against NRCan's raster attribute table at every conversion.
 
 ## License and citation
 
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada) (`OGL-Canada-2.0`), as NRCan's metadata states under Legal constraints. Attribution: Contains information licensed under the Open Government Licence - Canada. Source: Natural Resources Canada, Canadian Forest Service, National Burned Area Composite (NBAC).
 
-NRCan asks that you acknowledge the source with this citation ([metadata record](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2)):
+NRCan asks that you acknowledge the source with this citation ([metadata record](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/71e65a89-8f05-416d-bb46-c619f1654fc1)):
 
 > Canadian Forest Service. National Burned Area Composite (NBAC). Natural Resources Canada, Canadian Forest Service, Northern Forestry Centre, Edmonton, Alberta. https://cwfis.cfs.nrcan.gc.ca
 
-The methods are described in:
-
-- Hall, R.J.; Skakun, R.S.; Metsaranta, J.M.; Landry, R.; Fraser, R.H.; Raymond, D.A.; Gartrell, J.M.; Decker, V. and Little, J.M. (2020). Generating annual estimates of forest fire disturbance in Canada: the National Burned Area Composite. International Journal of Wildland Fire. [doi:10.1071/WF19201](https://doi.org/10.1071/WF19201)
-- Skakun, R.; Castilla, G.; Jain P. (2024). Mapping wildfires in Canada with Landsat MSS to extend the National Burned Area Composite (NBAC) time series back to 1972. International Journal of Wildland Fire, 33, WF24138. [doi:10.1071/WF24138](https://doi.org/10.1071/WF24138)
-- Skakun, R.; Castilla, G.; Metsaranta, J.; Whitman, E.; Rodrigue, S.; Little, J.; Groenewegen, K.; Coyle, M. (2022). Extending the National Burned Area Composite Time Series of Wildfires in Canada. Remote Sensing, 14, 3050. [doi:10.3390/rs14133050](https://doi.org/10.3390/rs14133050)
-- Skakun, R.S.; Whitman, E.; Little, J.M.; and Parisien, M.-A. (2021). Area burned adjustments to historical wildland fires in Canada. Environmental Research Letters 16 064014. [doi:10.1088/1748-9326/abfb2c](https://doi.org/10.1088/1748-9326/abfb2c)
+The papers that describe the methods are listed in the [catalog README](../README.md#license-and-citation).
 
 ## Provenance
 
