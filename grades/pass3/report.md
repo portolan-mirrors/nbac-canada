@@ -26,4 +26,4 @@ None. `registry` is waived (`facts.registry.submission`).
 - **CWFIS catalogue pages and DOIs:** they returned 403 (`facts.links.refused`). The claims were checked against NRCan's PDF exports instead.
 - **Root AGENTS.md line 27 (DuckDB, 2023 polygons):** `facts.queries[0]` says "query runner returned no result". The block is unchanged since pass 2, where it passed, and passed in an earlier collection run today. Run by hand, it returns `2023_346 QC 969354`, so this is a runner flake and does not count against the catalog.
 
-Evidence: [facts.json](facts.json), [report.json](report.json).
+Evidence: [report.json](report.json); `facts.json` is the grader's local fact file and is not committed.
