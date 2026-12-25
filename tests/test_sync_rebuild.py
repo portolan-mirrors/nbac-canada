@@ -5,8 +5,11 @@ The build, the downloads and the make_catalog/thumbnail subprocesses are
 stubbed; the code under test is tools/sync.py itself:
 
 - a year-only change stages that year's GeoParquet, the PMTiles and the
-  item indexes, archives the outgoing year, and tells make_catalog.py to
+  burned-areas item index, archives the outgoing year, and tells make_catalog.py to
   measure stage-data only (so the rasters keep their recorded checksums);
+- a raster-only change stages the 30 m COG (the single-file collection's
+  data asset) and the overview, and archives the outgoing COG under
+  most-recent-burn/versions/<old date>/;
 - archive_one accepts a live file unlike the record only when its archive
   already holds the recorded bytes (an interrupted run), and stops otherwise;
 - a rebuild whose live file differs from what this run built stops;
@@ -187,6 +190,53 @@ with tempfile.TemporaryDirectory() as tmp:
         up = json.loads(sync.UPSTREAM.read_text())
         check(up["files"]["NBAC_1991_R3_20261027.zip"].get("sha256") == "s1991-new",
               "the new zip's sha256 is recorded")
+
+# --- a raster-only change -------------------------------------------------
+def fake_raster_build(report: dict):
+    """build_data.build replacing the 30 m raster with a new NRCan version."""
+    def build(work, years, mrb, tiles, memory="8GB", fresh=False):
+        r = copy.deepcopy(report)
+        r["mrb"][nbac.MRB_RES] = {"pixel_hash": "p-new", "version_date": "20261027",
+                                  "source": {"name": "NBAC_MRB_20261027_30m.zip", "sha256": "m-new"}}
+        r["overview"] = {"new": True}
+        sync.REPORT.write_text(json.dumps(r))
+        pub = work / "publish" / nbac.MRB
+        pub.mkdir(parents=True, exist_ok=True)
+        (pub / nbac.mrb_cog_rel(nbac.MRB_RES)).write_bytes(b"new raster")
+        (pub / "overview.tif").write_bytes(b"new overview")
+        return r
+    return build
+
+
+MRB_REL = f"{nbac.MRB}/{nbac.mrb_cog_rel(nbac.MRB_RES)}"
+MRB_AREL = f"{nbac.MRB}/versions/20250501/{nbac.mrb_cog_rel(nbac.MRB_RES)}"
+with tempfile.TemporaryDirectory() as tmp:
+    t = Path(tmp)
+    cat, report, old, work = setup(t)
+    new = copy.deepcopy(old)
+    old_name = old["mrb"][nbac.MRB_RES]
+    del new["files"][old_name]
+    new["files"]["NBAC_MRB_20261027_30m.zip"] = {"etag": "e2", "last_modified": "t2", "content_length": 2}
+    new["mrb"][nbac.MRB_RES] = "NBAC_MRB_20261027_30m.zip"
+    diff = {**DIFF, "years": [], "mrb": [nbac.MRB_RES]}
+    with Patched(t, cat, {MRB_REL: f"1220old{nbac.MRB_RES}"}) as p:
+        sync.REPORT.write_text(json.dumps(report))
+        sync.UPSTREAM.write_text(json.dumps(old))
+        sync.build_data.build = fake_raster_build(report)
+        args = argparse.Namespace(**ARGS, work=work)
+        code = sync.rebuild(args, work, old, new, diff, STAMP, report)
+        stage = work / "stage-data"
+        staged = sorted(f.relative_to(stage).as_posix() for f in stage.rglob("*") if f.is_file())
+        check(code == 0, "the raster rebuild succeeds")
+        check(staged == sorted([MRB_REL, f"{nbac.MRB}/overview.tif", f"{nbac.POLY}/items.parquet"]),
+              f"stage-data holds the COG beside collection.json, the overview and no MRB item index: {staged}")
+        arch = work / "stage-archive" / MRB_AREL
+        check(arch.is_file(), "the outgoing COG is archived at most-recent-burn/versions/<old date>/")
+        mc = [c for c in p.calls if c[1].endswith("make_catalog.py")]
+        check(f"mrb:{nbac.MRB_RES}:20250501:{arch}" in mc[0],
+              "the raster archive reaches make_catalog.py under its old date")
+        check(not (work / "publish" / nbac.MRB / "items.parquet").exists(),
+              "no item index is linked into most-recent-burn")
 
 # --- archive_one ----------------------------------------------------------
 with tempfile.TemporaryDirectory() as tmp:
