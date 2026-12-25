@@ -5,12 +5,13 @@
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/file/v2.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
     "https://stac-extensions.github.io/render/v2.0.0/schema.json",
     "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
   ],
   "id": "most-recent-burn",
-  "title": "NBAC Most Recent Burn rasters (30 m and 250 m)",
-  "description": "The Most Recent Burn rasters NRCan derives from the [NBAC](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/71e65a89-8f05-416d-bb46-c619f1654fc1) polygons: each cell holds the year of the most recent fire mapped there, at 30 m and at 250 m over Canada. One item per resolution, each a cloud-optimized GeoTIFF converted from the CWFIS GeoTIFF with every pixel value unchanged. Read the [agent guide](AGENTS.md): the rasters say when a place last burned, not how often, and 65535 marks no mapped fire.",
+  "title": "NBAC Most Recent Burn raster (30 m)",
+  "description": "The Most Recent Burn raster NRCan derives from the [NBAC](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/71e65a89-8f05-416d-bb46-c619f1654fc1) polygons: each cell holds the year of the most recent fire mapped there, at 30 m over Canada. One cloud-optimized GeoTIFF, the collection's `data` asset, converted from the CWFIS GeoTIFF with every pixel value unchanged. NRCan also serves a 250 m version in the [CWFIS folder](https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/); this mirror does not carry it. Read the [agent guide](AGENTS.md): the raster says when a place last burned, not how often, and 65535 marks no mapped fire.",
   "license": "OGL-Canada-2.0",
   "keywords": [
     "wildfire",
@@ -73,10 +74,10 @@
     "spatial": {
       "bbox": [
         [
-          -151.264482,
-          36.103406,
-          -30.851299,
-          74.36827
+          -151.262337,
+          36.104566,
+          -30.853751,
+          74.367088
         ]
       ]
     },
@@ -90,34 +91,11 @@
     }
   },
   "updated": "2026-12-25T04:54:04Z",
-  "nbac:source_updated": "2026-11-25T14:45:04Z",
-  "item_assets": {
-    "data": {
-      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
-      "roles": [
-        "data"
-      ],
-      "title": "Year of the most recent burn, cloud-optimized GeoTIFF",
-      "bands": [
-        {
-          "name": "most_recent_burn_year",
-          "data_type": "uint16",
-          "nodata": 65535,
-          "unit": "year"
-        }
-      ]
-    },
-    "source": {
-      "type": "application/zip",
-      "roles": [
-        "source"
-      ],
-      "title": "The CWFIS GeoTIFF zip"
-    }
-  },
+  "nbac:version": "20261027",
+  "nbac:source_updated": "2026-11-25T14:44:42Z",
   "renders": {
     "default": {
-      "title": "Year of the most recent burn (250 m)",
+      "title": "Year of the most recent burn (30 m)",
       "assets": [
         "data"
       ],
@@ -132,30 +110,77 @@
     }
   },
   "assets": {
-    "items": {
-      "href": "./items.parquet",
-      "type": "application/vnd.apache.parquet",
-      "title": "The two raster items as stac-geoparquet",
-      "description": "Every item of this collection as one stac-geoparquet table, with absolute asset hrefs.",
+    "data": {
+      "href": "./nbac_mrb_30m.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Most Recent Burn year, 30m, cloud-optimized GeoTIFF",
+      "description": "NRCan's GeoTIFF rewritten as a COG (DEFLATE, 512 px tiles, nearest-neighbour overviews); every pixel value unchanged. NRCan's version of 2026-10-27.",
       "roles": [
-        "collection-mirror"
+        "data"
       ],
-      "file:size": 29959,
-      "file:checksum": "122066990ec22ee54a0ea9e5d648825b5299c9764421e18e3ab3d218716f4401c722"
+      "file:size": 349754908,
+      "file:checksum": "1220d3a0ee325352379b494cfc1fb54b3f8fc55df129a026c57992d58c8f2333deec",
+      "proj:code": "EPSG:3978",
+      "proj:shape": [
+        115308,
+        176865
+      ],
+      "proj:transform": [
+        30.0,
+        0.0,
+        -2307184.843699999,
+        0.0,
+        -30.0,
+        2764458.4475999996
+      ],
+      "proj:bbox": [
+        -2307184.844,
+        -694781.552,
+        2998765.156,
+        2764458.448
+      ],
+      "raster:spatial_resolution": 30.0,
+      "start_datetime": "1972-01-01T00:00:00Z",
+      "end_datetime": "2026-12-31T23:59:59Z",
+      "bands": [
+        {
+          "name": "most_recent_burn_year",
+          "description": "Year of the most recent burn",
+          "data_type": "uint16",
+          "nodata": 65535,
+          "unit": "year",
+          "statistics": {
+            "minimum": 1972,
+            "maximum": 2026,
+            "valid_percent": 6.321
+          }
+        }
+      ]
+    },
+    "source": {
+      "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/NBAC_MRB_20261027_30m.zip",
+      "type": "application/zip",
+      "title": "NBAC_MRB_20261027_30m.zip at CWFIS (GeoTIFF zip)",
+      "description": "The zip the data asset was converted from, as CWFIS serves it.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 211808806,
+      "file:checksum": "122026168480fd3fb9b949aae83363f949012e20e480a08ee8a56086574237be4163"
     },
     "overview": {
       "href": "./overview.tif",
       "type": "image/tiff; application=geotiff; profile=cloud-optimized",
       "title": "Overview: most recent burn by decade, RGBA COG (Web Mercator, about 1.2 km)",
-      "description": "Derived by this mirror from the 250 m raster (nearest neighbour to 1 km, then to Web Mercator at zoom 7, about 1.2 km, on the GoogleMapsCompatible grid), one colour per decade of the most recent burn; transparent where NBAC maps no fire. For display only.",
+      "description": "Derived by this mirror from the 30 m raster (each 960 m cell the latest year among the COG's 120 m overview pixels in it, then nearest neighbour to Web Mercator at zoom 7, about 1.2 km, on the GoogleMapsCompatible grid), one colour per decade of the most recent burn; transparent where NBAC maps no fire. For display only.",
       "roles": [
         "visual",
         "overview"
       ],
       "start_datetime": "1972-01-01T00:00:00Z",
       "end_datetime": "2026-12-31T23:59:59Z",
-      "file:size": 2478017,
-      "file:checksum": "1220344a6ec6164fc92fcac87c55a12fe6997a5bc994035d2ae478d1fa82193c346b",
+      "file:size": 2192775,
+      "file:checksum": "1220f11d67b4dce3169630aae08f3477a927a39918a6678c187a83b3bfec15e30c34",
       "proj:code": "EPSG:3857",
       "proj:shape": [
         7168,
@@ -175,9 +200,9 @@
           "data_type": "uint8",
           "statistics": {
             "maximum": 253.0,
-            "mean": 123.2922,
+            "mean": 126.1142,
             "minimum": 34.0,
-            "stddev": 88.3488
+            "stddev": 89.6512
           }
         },
         {
@@ -185,9 +210,9 @@
           "data_type": "uint8",
           "statistics": {
             "maximum": 231.0,
-            "mean": 159.5866,
+            "mean": 163.5179,
             "minimum": 1.0,
-            "stddev": 71.8096
+            "stddev": 69.912
           }
         },
         {
@@ -195,9 +220,9 @@
           "data_type": "uint8",
           "statistics": {
             "maximum": 142.0,
-            "mean": 93.5422,
+            "mean": 92.3369,
             "minimum": 37.0,
-            "stddev": 42.8837
+            "stddev": 43.2677
           }
         },
         {
@@ -205,9 +230,9 @@
           "data_type": "uint8",
           "statistics": {
             "maximum": 255.0,
-            "mean": 9.308,
+            "mean": 13.5882,
             "minimum": 0.0,
-            "stddev": 47.8215
+            "stddev": 57.2744
           }
         }
       ]
@@ -227,13 +252,13 @@
     "thumbnail": {
       "href": "./thumbnail.png",
       "type": "image/png",
-      "title": "NBAC Most Recent Burn rasters (30 m and 250 m): default view over a light basemap",
+      "title": "NBAC Most Recent Burn raster (30 m): default view over a light basemap",
       "description": "Rendered by tools/thumbnail.py from the published data.",
       "roles": [
         "thumbnail"
       ],
-      "file:size": 165117,
-      "file:checksum": "122064d30443c92edaf1163922cba8a9ad2e046cbb581ecc6aaa239e5917c7caf092"
+      "file:size": 171522,
+      "file:checksum": "1220fec43009c9aa8175339e6995764f5926526c652a277b4c5459102bf23b9a14a9"
     },
     "mrb-metadata": {
       "href": "https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/METADATA_EN_NBAC_MRB_Dataset_71e65a89-8f05-416d-bb46-c619f1654fc1.pdf",
@@ -275,7 +300,7 @@
       "rel": "self",
       "href": "https://data.source.coop/portolan-mirrors/nbac-canada/most-recent-burn/collection.json",
       "type": "application/json",
-      "title": "NBAC Most Recent Burn rasters (30 m and 250 m)"
+      "title": "NBAC Most Recent Burn raster (30 m)"
     },
     {
       "rel": "describedby",
@@ -311,7 +336,7 @@
       "rel": "alternate",
       "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/most-recent-burn/collection.json",
       "type": "text/html",
-      "title": "NBAC Most Recent Burn rasters (30 m and 250 m) in the Portolan data browser"
+      "title": "NBAC Most Recent Burn raster (30 m) in the Portolan data browser"
     },
     {
       "rel": "vcs",
@@ -330,18 +355,6 @@
       "href": "https://source.coop/portolan-mirrors/nbac-canada",
       "type": "text/html",
       "title": "Hosting page on Source Cooperative"
-    },
-    {
-      "rel": "item",
-      "href": "./nbac-mrb-30m/nbac-mrb-30m.json",
-      "type": "application/geo+json",
-      "title": "NBAC Most Recent Burn, 30m"
-    },
-    {
-      "rel": "item",
-      "href": "./nbac-mrb-250m/nbac-mrb-250m.json",
-      "type": "application/geo+json",
-      "title": "NBAC Most Recent Burn, 250m"
     }
   ]
 }

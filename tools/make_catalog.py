@@ -10,7 +10,7 @@ Inputs:
   tools/upstream.json       what the last sync saw in the CWFIS listing
   tools/build_report.json   what the last build measured
   <data-dir>/...            the built files, for file:size and file:checksum,
-                            and where both items.parquet files are written.
+                            and where burned-areas/items.parquet is written.
                             A file missing there keeps the size and checksum
                             already in the JSON. Without --data-dir nothing is
                             measured and items.parquet is not rewritten.
@@ -28,6 +28,7 @@ import argparse
 import copy
 import hashlib
 import json
+import shutil
 import sys
 import urllib.parse
 from pathlib import Path
@@ -53,7 +54,7 @@ COG_TYPE = "image/tiff; application=geotiff; profile=cloud-optimized"
 PARQUET = "application/vnd.apache.parquet"
 ROOT_TITLE = "National Burned Area Composite (NBAC), Canada"
 POLY_TITLE = "NBAC burned area polygons, one partition per fire year"
-MRB_TITLE = "NBAC Most Recent Burn rasters (30 m and 250 m)"
+MRB_TITLE = "NBAC Most Recent Burn raster (30 m)"
 VIA_TITLE = "CWFIS download folder for NBAC (original source)"
 
 PROVIDERS = [
@@ -619,11 +620,22 @@ def poly_collection(rep: dict, up: dict, data_dir: Path | None, archives: dict) 
 
 
 # --- most-recent-burn --------------------------------------------------------------------
-def mrb_item(res: str, r: dict, up: dict, data_dir: Path | None, archives: dict) -> dict:
-    iid = nbac.mrb_item_id(res)
-    path = CAT / nbac.MRB / iid / f"{iid}.json"
-    old = load(path)
+def mrb_collection(rep: dict, up: dict, data_dir: Path | None, archives: dict) -> dict:
+    """A single-file collection (PORTO-CORE-017, PORTO-CORE-072): the 30 m COG is
+    the collection's own `data` asset, with no item and no items.parquet. NRCan's
+    250 m raster of the same area is not mirrored (portolan-mirrors/nbac-canada#1)."""
+    cdir = CAT / nbac.MRB
+    old = load(cdir / "collection.json")
     oa = old.get("assets", {})
+    res = nbac.MRB_RES
+    r = rep["mrb"][res]
+    # Item directories and the item index of earlier layouts (one item per
+    # resolution) leave the tree, so nothing stale is published.
+    for d in sorted(cdir.glob("nbac-mrb-*")):
+        if d.is_dir():
+            shutil.rmtree(d)
+    if data_dir is not None:
+        (data_dir / nbac.MRB / "items.parquet").unlink(missing_ok=True)
     rel = nbac.mrb_cog_rel(res)
     info = measured(data_dir, f"{nbac.MRB}/{rel}", oa.get("data", {}), f"MRB {res}")
     total = sum(r["value_counts"].values())
@@ -632,76 +644,32 @@ def mrb_item(res: str, r: dict, up: dict, data_dir: Path | None, archives: dict)
             "statistics": {"minimum": r["min"], "maximum": r["max"],
                            "valid_percent": round(100 * total / (r["shape"][0] * r["shape"][1]), 4)}}
     vdate = r["version_date"]
-    obj = {
-        "type": "Feature", "stac_version": "1.1.0",
-        "stac_extensions": [SCHEMA, FILE_EXT, PROJ_EXT, RASTER_EXT, RENDER_EXT],
-        "id": iid, "collection": nbac.MRB,
-        "geometry": bbox_polygon(r["bbox"]), "bbox": r["bbox"],
-        "properties": {
-            "title": f"NBAC Most Recent Burn, {res}",
-            "description": f"Each {res} cell holds the year of the most recent fire NBAC maps "
-                           f"there ({r['min']} to {r['max']}); 65535 where NBAC maps no fire. "
-                           f"NRCan's version of {vdate[:4]}-{vdate[4:6]}-{vdate[6:]}.",
-            "datetime": None, "updated": item_updated(old, info, up),
-            "start_datetime": year_interval(r["min"], r["max"])[0],
-            "end_datetime": year_interval(r["min"], r["max"])[1],
-            "license": nbac.LICENSE_ID, "nbac:version": vdate,
-            "proj:code": f"EPSG:{nbac.CRS_EPSG}", "proj:shape": r["shape"],
-            "proj:transform": r["transform"], "proj:bbox": r["proj_bbox"],
-            "raster:spatial_resolution": nbac.MRB_ITEMS[res],
-            "renders": {"default": {"title": "Year of the most recent burn", "assets": ["data"],
-                                    "colormap_name": "viridis", "rescale": [[nbac.FIRST_YEAR, r["max"]]],
-                                    "nodata": r["nodata"]}},
-        },
-        "links": [
-            {"rel": "root", "href": "../../catalog.json", "type": "application/json", "title": ROOT_TITLE},
-            {"rel": "parent", "href": "../collection.json", "type": "application/json", "title": MRB_TITLE},
-            {"rel": "collection", "href": "../collection.json", "type": "application/json", "title": MRB_TITLE},
-            {"rel": "self", "href": f"{PUBLIC}/{nbac.MRB}/{iid}/{iid}.json", "type": "application/geo+json"},
-            {"rel": "license", "href": nbac.LICENSE_URL, "type": "text/html", "title": nbac.LICENSE_NAME},
-            {"rel": "via", "href": nbac.LISTING, "type": "text/html", "title": VIA_TITLE},
-        ],
-        "assets": {
-            "data": {"href": f"./nbac_mrb_{res}.tif", "type": COG_TYPE,
-                     "title": f"Most Recent Burn year, {res}, cloud-optimized GeoTIFF",
-                     "description": "NRCan's GeoTIFF rewritten as a COG (DEFLATE, 512 px tiles, "
-                                    "nearest-neighbour overviews); every pixel value unchanged.",
-                     "roles": ["data"], **info, "bands": [band]},
-            **archive_assets(oa, archives, COG_TYPE,
-                             lambda label: f"./versions/{label}/nbac_mrb_{res}.tif"),
-            "source": upstream_asset(r["source"]["name"], up,
-                                     f"{r['source']['name']} at CWFIS (GeoTIFF zip)",
-                                     "application/zip", ["source"],
-                                     "The zip this item was converted from, as CWFIS serves it.",
-                                     sha256=r["source"]["sha256"]),
-        },
-    }
-    dump(path, obj)
-    return obj
-
-
-def mrb_collection(rep: dict, up: dict, data_dir: Path | None, archives: dict) -> dict:
-    cdir = CAT / nbac.MRB
-    old = load(cdir / "collection.json")
-    oa = old.get("assets", {})
-    items = [mrb_item(res, rep["mrb"][res], up, data_dir, archives.get(("mrb", res), {}))
-             for res in nbac.MRB_ITEMS]
-    if data_dir is not None:
-        write_items_parquet(items, data_dir / nbac.MRB / "items.parquet")
-    r = rep["mrb"]["250m"]
     ov = rep["overview"]
     interval = year_interval(r["min"], r["max"])
     assets = {
-        "items": {"href": "./items.parquet", "type": PARQUET,
-                  "title": "The two raster items as stac-geoparquet",
-                  "description": "Every item of this collection as one stac-geoparquet table, with "
-                                 "absolute asset hrefs.",
-                  "roles": ["collection-mirror"],
-                  **measured(data_dir, f"{nbac.MRB}/items.parquet", oa.get("items", {}), "items")},
+        "data": {"href": f"./{rel}", "type": COG_TYPE,
+                 "title": f"Most Recent Burn year, {res}, cloud-optimized GeoTIFF",
+                 "description": "NRCan's GeoTIFF rewritten as a COG (DEFLATE, 512 px tiles, "
+                                "nearest-neighbour overviews); every pixel value unchanged. "
+                                f"NRCan's version of {vdate[:4]}-{vdate[4:6]}-{vdate[6:]}.",
+                 "roles": ["data"], **info,
+                 "proj:code": f"EPSG:{nbac.CRS_EPSG}", "proj:shape": r["shape"],
+                 "proj:transform": r["transform"], "proj:bbox": r["proj_bbox"],
+                 "raster:spatial_resolution": nbac.MRB_ITEMS[res],
+                 "start_datetime": interval[0], "end_datetime": interval[1],
+                 "bands": [band]},
+        **archive_assets(oa, archives.get(("mrb", res), {}), COG_TYPE,
+                         lambda label: f"./versions/{label}/{nbac.mrb_cog_rel(res)}"),
+        "source": upstream_asset(r["source"]["name"], up,
+                                 f"{r['source']['name']} at CWFIS (GeoTIFF zip)",
+                                 "application/zip", ["source"],
+                                 "The zip the data asset was converted from, as CWFIS serves it.",
+                                 sha256=r["source"]["sha256"]),
         "overview": {"href": "./overview.tif", "type": COG_TYPE,
                      "title": "Overview: most recent burn by decade, RGBA COG (Web Mercator, about 1.2 km)",
-                     "description": "Derived by this mirror from the 250 m raster (nearest "
-                                    "neighbour to 1 km, then to Web Mercator at zoom 7, about 1.2 km, on the "
+                     "description": "Derived by this mirror from the 30 m raster (each 960 m cell "
+                                    "the latest year among the COG's 120 m overview pixels in it, "
+                                    "then nearest neighbour to Web Mercator at zoom 7, about 1.2 km, on the "
                                     "GoogleMapsCompatible grid), one colour per decade of the "
                                     "most recent burn; transparent where NBAC maps no fire. For "
                                     "display only.",
@@ -717,29 +685,24 @@ def mrb_collection(rep: dict, up: dict, data_dir: Path | None, archives: dict) -
         **doc_assets(up, ["mrb-metadata", "mrb-readme"]),
     }
     url = f"{PUBLIC}/{nbac.MRB}/collection.json"
-    desc = ("The Most Recent Burn rasters NRCan derives from the [NBAC]"
+    desc = ("The Most Recent Burn raster NRCan derives from the [NBAC]"
             f"({nbac.MRB_CATALOGUE_PAGE}) polygons: each cell holds the year of the most recent "
-            "fire mapped there, at 30 m and at 250 m over Canada. One item per resolution, each a "
-            "cloud-optimized GeoTIFF converted from the CWFIS GeoTIFF with every pixel value "
-            "unchanged. Read the [agent guide](AGENTS.md): the rasters say when a place last "
-            "burned, not how often, and 65535 marks no mapped fire.")
+            "fire mapped there, at 30 m over Canada. One cloud-optimized GeoTIFF, the collection's "
+            "`data` asset, converted from the CWFIS GeoTIFF with every pixel value unchanged. "
+            f"NRCan also serves a 250 m version in the [CWFIS folder]({nbac.LISTING}); this mirror "
+            "does not carry it. Read the [agent guide](AGENTS.md): the raster says when a place "
+            "last burned, not how often, and 65535 marks no mapped fire.")
     coll = {
         "type": "Collection", "stac_version": "1.1.0",
-        "stac_extensions": [SCHEMA, FILE_EXT, PROJ_EXT, RENDER_EXT, SCI_EXT],
+        "stac_extensions": [SCHEMA, FILE_EXT, PROJ_EXT, RASTER_EXT, RENDER_EXT, SCI_EXT],
         "id": nbac.MRB, "title": MRB_TITLE, "description": desc, "license": nbac.LICENSE_ID,
         "keywords": KEYWORDS + ["raster", "COG", "time since fire"],
         "providers": PROVIDERS, "attribution": nbac.ATTRIBUTION, **sci_fields(),
-        "extent": {"spatial": {"bbox": [union([rep["mrb"][x]["bbox"] for x in nbac.MRB_ITEMS])]},
-                   "temporal": {"interval": [interval]}},
+        "extent": {"spatial": {"bbox": [r["bbox"]]}, "temporal": {"interval": [interval]}},
         "updated": up["synced"],
-        "nbac:source_updated": max(up["files"][up["mrb"][x]]["last_modified"] for x in nbac.MRB_ITEMS),
-        "item_assets": {"data": {"type": COG_TYPE, "roles": ["data"],
-                                 "title": "Year of the most recent burn, cloud-optimized GeoTIFF",
-                                 "bands": [{"name": "most_recent_burn_year", "data_type": "uint16",
-                                            "nodata": 65535, "unit": "year"}]},
-                        "source": {"type": "application/zip", "roles": ["source"],
-                                   "title": "The CWFIS GeoTIFF zip"}},
-        "renders": {"default": {"title": "Year of the most recent burn (250 m)", "assets": ["data"],
+        "nbac:version": vdate,
+        "nbac:source_updated": up["files"][up["mrb"][res]]["last_modified"],
+        "renders": {"default": {"title": "Year of the most recent burn (30 m)", "assets": ["data"],
                                 "colormap_name": "viridis", "rescale": [[nbac.FIRST_YEAR, r["max"]]],
                                 "nodata": r["nodata"]}},
         "assets": assets,
@@ -754,8 +717,6 @@ def mrb_collection(rep: dict, up: dict, data_dir: Path | None, archives: dict) -
              "title": "NBAC Most Recent Burn catalogue page at CWFIS"},
             {"rel": "license", "href": nbac.LICENSE_URL, "type": "text/html", "title": nbac.LICENSE_NAME},
             *nav_links(url, MRB_TITLE),
-            *[{"rel": "item", "href": f"./{it['id']}/{it['id']}.json", "type": "application/geo+json",
-               "title": it["properties"]["title"]} for it in items],
         ],
     }
     dump(cdir / "collection.json", coll)
@@ -938,15 +899,12 @@ def spans(years: list[int]) -> str:
 
 def mrb_readme(coll: dict, rep: dict, up: dict) -> str:
     url = f"{PUBLIC}/{nbac.MRB}/collection.json"
-    rows = []
-    for res in nbac.MRB_ITEMS:
-        r = rep["mrb"][res]
-        iid = nbac.mrb_item_id(res)
-        rows.append(f"| [{res}]({browser(f'{PUBLIC}/{nbac.MRB}/{iid}/{iid}.json')}) | "
-                    f"{r['shape'][1]:,} × {r['shape'][0]:,} | {r['min']} to {r['max']} | "
-                    f"[{r['source']['name']}]({nbac.LISTING}{r['source']['name']}) |")
+    r = rep["mrb"][nbac.MRB_RES]
+    rows = [f"| `{nbac.mrb_cog_rel(nbac.MRB_RES)}` | "
+            f"{r['shape'][1]:,} × {r['shape'][0]:,} | {r['min']} to {r['max']} | "
+            f"[{r['source']['name']}]({nbac.LISTING}{r['source']['name']}) |"]
     legend = " · ".join(f"{lo}s {c}" for lo, c in nbac.MRB_DECADES)
-    cog = f"{PUBLIC}/{nbac.MRB}/{nbac.mrb_cog_rel('250m')}"
+    cog = f"{PUBLIC}/{nbac.MRB}/{nbac.mrb_cog_rel(nbac.MRB_RES)}"
     return f"""# {coll['title']}
 
 {nav_line(url)}
@@ -957,16 +915,20 @@ NRCan's metadata describes the product as "a raster dataset derived from the NBA
 (vector) dataset, whereby the pixel value is the year of the most recent burn." The producer is
 the {nbac.PRODUCER}.
 
-| Item | Width × height (pixels) | Years | Source |
+| Data asset | Width × height (pixels) | Years | Source |
 |---|---|---|---|
 {chr(10).join(rows)}
 
-Both are UInt16 in EPSG:3978 (NAD83 / Canada Atlas Lambert, metres), nodata 65535.
+It is UInt16 in EPSG:3978 (NAD83 / Canada Atlas Lambert, metres), nodata 65535. NRCan's
+250 m version of the same raster (`NBAC_MRB_<date>_250m.zip` in the
+[CWFIS folder]({nbac.LISTING})) is not mirrored: it covers the same area at a coarser cell, and
+map clients drew it in place of the 30 m raster. The COG is the collection's own `data`
+asset (a single-file collection), so there is no item and no `items.parquet`.
 
 ## Quickstart
 
 ```python
-# Most recent burn year around Fort McMurray, Alberta, from the published 250 m COG.
+# Most recent burn year around Fort McMurray, Alberta, from the published 30 m COG.
 import rasterio
 from rasterio.windows import from_bounds
 from pyproj import Transformer
@@ -981,18 +943,17 @@ with rasterio.open("{cog}") as ds:
 
 ## Files
 
-- `nbac-mrb-30m/nbac_mrb_30m.tif` and `nbac-mrb-250m/nbac_mrb_250m.tif`: cloud-optimized
-  GeoTIFFs, DEFLATE with a horizontal predictor, 512 px tiles, nearest-neighbour overviews.
-- [`overview.tif`]({PUBLIC}/{nbac.MRB}/overview.tif): an RGBA rendering (Web Mercator, about 1.2 km) of the 250 m
+- [`{nbac.mrb_cog_rel(nbac.MRB_RES)}`]({cog}): the `data` asset, a cloud-optimized
+  GeoTIFF, DEFLATE with a horizontal predictor, 512 px tiles, nearest-neighbour overviews.
+- [`overview.tif`]({PUBLIC}/{nbac.MRB}/overview.tif): an RGBA rendering (Web Mercator, about 1.2 km) of the 30 m
   raster by decade of the most recent burn ({legend}). For display, not for analysis.
-- [`items.parquet`]({PUBLIC}/{nbac.MRB}/items.parquet): both items as stac-geoparquet.
 
 ## Known limitations
 
 - A cell shows only the latest fire. Where fires overlap, the earlier ones are not in these
   rasters; use the [polygons](../{nbac.POLY}/README.md) for fire frequency.
-- Each raster is NRCan's product of one version date (`nbac:version` on the item, from its
-  file name); the polygons carry their own `VERSION`, so compare the two before combining them.
+- The raster is NRCan's product of one version date (`nbac:version` on the collection, from
+  its file name); the polygons carry their own `VERSION`, so compare the two before combining them.
 - The pixel counts were checked against NRCan's raster attribute table at every conversion.
 
 ## License and citation
@@ -1002,9 +963,9 @@ with rasterio.open("{cog}") as ds:
 {citation_short(nbac.MRB_CATALOGUE_PAGE)}
 ## Provenance
 
-- Source: {', '.join(f'[{rep["mrb"][x]["source"]["name"]}]({nbac.LISTING}{rep["mrb"][x]["source"]["name"]})' for x in nbac.MRB_ITEMS)}
-  in the [CWFIS NBAC folder]({nbac.LISTING}); each item's `source` asset carries the sha256 this
-  mirror read.
+- Source: [{r["source"]["name"]}]({nbac.LISTING}{r["source"]["name"]})
+  in the [CWFIS NBAC folder]({nbac.LISTING}); the collection's `source` asset carries the sha256
+  this mirror read.
 - Processing: [tools/build_data.py]({REPO}/blob/main/tools/build_data.py) (`build_mrb`,
   `build_overview`).
 - Updates: see [How this mirror stays current]({REPO}#how-this-mirror-stays-current).
@@ -1017,7 +978,7 @@ def root(colls: list[dict], rep: dict, up: dict) -> None:
     desc = ("A mirror of Natural Resources Canada's [National Burned Area Composite]"
             f"({nbac.CATALOGUE_PAGE}) (NBAC): the wildfire perimeters mapped in Canada for every "
             "fire year since 1972, as GeoParquet partitioned by year with vector tiles, and the "
-            "Most Recent Burn rasters as cloud-optimized GeoTIFFs. Converted from the CWFIS "
+            "30 m Most Recent Burn raster as a cloud-optimized GeoTIFF. Converted from the CWFIS "
             "downloads with the attributes and pixel values unchanged, under the Open Government "
             "Licence - Canada. Read the [agent guide](AGENTS.md) first.")
     obj = {
@@ -1054,7 +1015,7 @@ def root(colls: list[dict], rep: dict, up: dict) -> None:
 {rows}
 
 The polygons cover fire years {years[0]} to {years[-1]}, one GeoParquet partition and one STAC
-item per year, grouped in decade subcatalogs. The rasters give the year each place last burned.
+item per year, grouped in decade subcatalogs. The raster gives the year each place last burned.
 
 ## License and citation
 

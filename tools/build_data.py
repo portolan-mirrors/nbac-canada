@@ -2,9 +2,9 @@
 """Build the mirror's data files from the zips NRCan serves.
 
     python3 tools/build_data.py --work ../nbac-canada-work [--years 1972,2026] [--mrb]
-                                [--fresh] [--memory 8GB]
+                                [--overview] [--fresh] [--memory 8GB]
 
-With no --years and no --mrb, everything is built. Downloads go to
+With no --years, --mrb or --overview, everything is built. Downloads go to
 <work>/src/ (reused unless --fresh, or unless a cached file fails its
 check against tools/upstream.json). Units:
 
@@ -22,14 +22,18 @@ year <Y>   NBAC_<Y>_<release>_<date>.zip. Read the shapefile with DuckDB
 pmtiles    burned-areas/burned-areas.pmtiles from every year's GeoParquet
            (all years must be in <work>/publish; tools/sync.py downloads the
            unchanged ones). Rebuilt whenever a year is.
-mrb <res>  NBAC_MRB_<date>_<res>.zip. The GeoTIFF rewritten as a COG
-           (DEFLATE, predictor 2, 512 px tiles, nearest-neighbour overviews),
-           with its projection recorded as EPSG:3978. Guard: the count of each
-           pixel value equals the raster attribute table NRCan ships with it.
-overview   most-recent-burn/overview.tif: the 250 m raster at 1 km, coloured
-           by decade (tools/nbac.py MRB_DECADES) as an 8-bit RGBA COG, warped
-           to Web Mercator (GoogleMapsCompatible grid, zoom 7).
-           Rebuilt with the 250 m raster.
+mrb 30m    NBAC_MRB_<date>_30m.zip (the only Most Recent Burn raster mirrored;
+           NRCan's 250 m raster is not carried, see tools/nbac.py MRB_ZIP).
+           The GeoTIFF rewritten as a COG (DEFLATE, predictor 2, 512 px
+           tiles, nearest-neighbour overviews), with its projection recorded
+           as EPSG:3978. Guard: the count of each pixel value equals the
+           raster attribute table NRCan ships with it.
+overview   most-recent-burn/overview.tif: the 30 m raster at 960 m (each cell
+           the latest year among the 30 m COG's 120 m overview pixels in it),
+           coloured by decade (tools/nbac.py MRB_DECADES) as an 8-bit RGBA
+           COG, warped to Web Mercator (GoogleMapsCompatible grid, zoom 7).
+           Rebuilt with the 30 m raster, or alone with --overview from the
+           30 m COG in <work>/publish.
 
 Outputs are built in a private staging directory and promoted into
 <work>/publish/ only after every requested unit passed, together with
@@ -434,24 +438,50 @@ def build_mrb(zpath: Path, res: str, vdate: str, out: Path) -> dict:
             "value_counts": {str(k): v for k, v in got.items()}, "pixel_hash": pixel_hash}
 
 
-def build_overview(out: Path) -> dict:
-    """An 8-bit RGBA COG of the 250 m raster at 1 km, one colour per decade, in
-    Web Mercator on the GoogleMapsCompatible grid: maplibre-cog-protocol (the
+OVERVIEW_FACTOR = 32  # 30 m -> 960 m, then warped to zoom 7 (about 1.2 km)
+OVERVIEW_READ_LEVEL = 4  # read the COG's 4x (120 m) internal overview
+
+
+def overview_years(src: Path):
+    """The 30 m raster at 960 m: each cell the latest year (the maximum) among
+    the 8 x 8 pixels of the COG's 120 m nearest-neighbour overview inside it.
+    That is a real year, the one "most recent burn" means, and a small fire is
+    not lost to one sample per cell. Read in strips, so memory stays near
+    200 MB. Returns (years, transform, crs, nodata)."""
+    import numpy as np
+    import rasterio
+    from rasterio.enums import Resampling
+    from rasterio.windows import Window
+    f, k = OVERVIEW_FACTOR, OVERVIEW_FACTOR // OVERVIEW_READ_LEVEL
+    with rasterio.open(src) as ds:
+        check(ds.res == (nbac.MRB_ITEMS[nbac.MRB_OVERVIEW_RES],) * 2, f"{src.name}: pixel size {ds.res}")
+        check(OVERVIEW_READ_LEVEL in ds.overviews(1), f"{src.name}: no {OVERVIEW_READ_LEVEL}x overview")
+        nodata = int(ds.nodata)
+        h, w = ds.height // f, ds.width // f
+        a = np.zeros((h, w), dtype=np.uint16)
+        for r0 in range(0, h, 256):
+            rows = min(256, h - r0)
+            strip = ds.read(1, window=Window(0, r0 * f, w * f, rows * f),
+                            out_shape=(rows * k, w * k), resampling=Resampling.nearest)
+            strip[strip == nodata] = 0
+            a[r0:r0 + rows] = strip.reshape(rows, k, w, k).max(axis=(1, 3))
+        a[a == 0] = nodata
+        return a, ds.transform * ds.transform.scale(f, f), ds.crs, nodata
+
+
+def build_overview(src: Path, out: Path) -> dict:
+    """An 8-bit RGBA COG of overview_years(src), one colour per decade, in Web
+    Mercator on the GoogleMapsCompatible grid: maplibre-cog-protocol (the
     default style's cog:// source) reads only EPSG:3857 COGs."""
     import numpy as np
     import rasterio
     import rasterio.shutil
-    from rasterio.enums import Resampling
-    src = out / nbac.MRB / nbac.mrb_cog_rel("250m")
     dest = out / nbac.MRB / "overview.tif"
-    with rasterio.open(src) as ds:
-        h, w = ds.height // 4, ds.width // 4
-        # Nearest keeps real years (an average would invent them).
-        a = ds.read(1, out_shape=(h, w), resampling=Resampling.nearest)
-        transform = ds.transform * ds.transform.scale(ds.width / w, ds.height / h)
-        crs = ds.crs
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    a, transform, crs, nodata = overview_years(src)
+    h, w = a.shape
     rgba = np.zeros((4, h, w), dtype=np.uint8)
-    valid = a != 65535
+    valid = a != nodata
     for lo, colour in nbac.MRB_DECADES:
         m = valid & (a >= lo) & (a < lo + 10)
         for b in range(3):
@@ -523,9 +553,10 @@ def upstream_names() -> tuple[dict[int, tuple[str, str, str]], dict[str, tuple[s
 
 
 def build(work: Path, years: list[int], mrb: list[str], tiles: bool, report_path: Path = REPORT,
-          memory: str = "8GB", fresh: bool = False) -> dict:
+          memory: str = "8GB", fresh: bool = False, overview: bool = False) -> dict:
     """Build the requested units into a staging dir, then merge their results
-    into the report and promote all of them. Nothing in publish/ or the report
+    into the report and promote all of them. The overview is rebuilt with the
+    30 m raster, or with overview=True from the 30 m COG already in publish/. Nothing in publish/ or the report
     changes unless every unit built. The caller holds locked(work, report_path)."""
     publish = work / "publish"
     if (publish / INCOMPLETE).exists():
@@ -568,11 +599,16 @@ def build(work: Path, years: list[int], mrb: list[str], tiles: bool, report_path
             rep = build_mrb(z, res, vdate, staging)
             rep["source"] = source_info(z)
             new_mrb[res] = rep
-        if "250m" in mrb:
+        if nbac.MRB_OVERVIEW_RES in mrb or overview:
             print("== overview", flush=True)
-            extra["overview"] = build_overview(staging)
+            base = staging if nbac.MRB_OVERVIEW_RES in mrb else publish
+            src = base / nbac.MRB / nbac.mrb_cog_rel(nbac.MRB_OVERVIEW_RES)
+            check(src.exists(), f"{src} missing: build it with --mrb")
+            extra["overview"] = build_overview(src, staging)
         report.setdefault("years", {}).update(new_years)
         report.setdefault("mrb", {}).update(new_mrb)
+        # A resolution the mirror no longer carries (the 250 m raster) leaves the report.
+        report["mrb"] = {r: v for r, v in report["mrb"].items() if r in nbac.MRB_ITEMS}
         report.update(extra)
         fd, tmp_name = tempfile.mkstemp(prefix=".build_report-", suffix=".json",
                                         dir=report_path.parent)
@@ -618,6 +654,8 @@ def main() -> None:
     ap.add_argument("--work", type=Path, required=True, help="work dir (holds src/ and publish/)")
     ap.add_argument("--years", default="", help="comma-separated fire years")
     ap.add_argument("--mrb", action="store_true", help="build the most-recent-burn rasters")
+    ap.add_argument("--overview", action="store_true",
+                    help="rebuild the most-recent-burn overview from the 30 m COG in <work>/publish")
     ap.add_argument("--no-tiles", action="store_true", help="skip the PMTiles rebuild")
     ap.add_argument("--memory", default="8GB", help="DuckDB memory limit")
     ap.add_argument("--fresh", action="store_true", help="download again even if cached")
@@ -627,13 +665,14 @@ def main() -> None:
     unknown = sorted(set(years) - set(up_years))
     if unknown:
         raise SystemExit(f"no zip for {unknown} in tools/upstream.json")
-    if not years and not args.mrb:
+    if not years and not args.mrb and not args.overview:
         years, mrb = sorted(up_years), sorted(up_mrb)
     else:
         mrb = sorted(up_mrb) if args.mrb else []
     tiles = bool(years) and not args.no_tiles
     with locked(args.work.resolve(), REPORT):
-        build(args.work.resolve(), years, mrb, tiles, REPORT, args.memory, args.fresh)
+        build(args.work.resolve(), years, mrb, tiles, REPORT, args.memory, args.fresh,
+              overview=args.overview)
     print(f"wrote {REPORT}")
 
 

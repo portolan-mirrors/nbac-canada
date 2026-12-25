@@ -36,6 +36,7 @@ LISTING = """<html><head><title>Index of /downloads/nbac/</title></head><body>
 <a href="METADATA_EN_NBAC_Dataset_537a1fd0-698e-4a7b-85a1-e02581ae78b2.pdf">METADATA_EN_NBAC_Dataset_537a1fd0-698e-4a7b-85a..&gt;</a>  05-Dec-2026 12:05    542K
 <a href="NBAC_1972_R2_20261027.zip">NBAC_1972_R2_20261027.zip</a>                           24-Nov-2026 21:12      3M
 <a href="NBAC_2026_R1_20261027.zip">NBAC_2026_R1_20261027.zip</a>                           24-Nov-2026 21:12     50M
+<a href="NBAC_MRB_20261027_30m.zip">NBAC_MRB_20261027_30m.zip</a>                           25-Nov-2026 14:44    202M
 <a href="NBAC_MRB_20261027_250m.zip">NBAC_MRB_20261027_250m.zip</a>                          25-Nov-2026 14:45     10M
 <a href="NBAC_1972to2026_20261027.zip">NBAC_1972to2026_20261027.zip</a>                        17-Dec-2026 16:19      1G
 <a href="Thumbs.db">Thumbs.db</a>                                           23-Dec-2025 14:54    141K
@@ -48,9 +49,10 @@ check("METADATA_EN_NBAC_Dataset_537a1fd0-698e-4a7b-85a1-e02581ae78b2.pdf" in nam
 c = sync.classify(names)
 check(c["years"] == {"1972": "NBAC_1972_R2_20261027.zip", "2026": "NBAC_2026_R1_20261027.zip"},
       "fire-year zips are recognised")
-check(c["mrb"] == {"250m": "NBAC_MRB_20261027_250m.zip"}, "MRB zips are recognised")
+check(c["mrb"] == {"30m": "NBAC_MRB_20261027_30m.zip"}, "the 30 m MRB zip is recognised")
 check(c["docs"].get("composite") == "NBAC_1972to2026_20261027.zip", "the composite is a document")
-check(c["other"] == ["Thumbs.db"] and not c["problems"], "the rest is 'other'")
+check(c["other"] == ["NBAC_MRB_20261027_250m.zip", "Thumbs.db"] and not c["problems"],
+      "the rest is 'other', the 250 m raster (not mirrored) included")
 two = sync.classify(names + ["NBAC_2026_R2_20270501.zip"])
 check(two["problems"] and "2026" in two["problems"][0], "two zips for one year is a problem")
 
@@ -65,7 +67,7 @@ check(all(len(state["files"][state["docs"][k]].get("sha256") or "") == 64 for k 
 check("composite" not in sync.HASHED_DOCS, "the 1 GB composite is never downloaded")
 check(sorted(state["years"]) == sorted(report["years"]), "the build report covers every listed year")
 check(sorted(state["mrb"]) == sorted(nbac.MRB_ITEMS) == sorted(report["mrb"]),
-      "the state and report hold both MRB resolutions")
+      "the state and report hold the 30 m raster only")
 for y, r in report["years"].items():
     if state["files"][state["years"][y]].get("sha256") != r["source"]["sha256"]:
         check(False, f"year {y}: build report and upstream.json disagree on the source")
@@ -98,6 +100,12 @@ check(sync.compare(state, new)["years"] == [2099], "a new fire year is a change"
 new = copy.deepcopy(state)
 del new["years"][y0]
 check(sync.compare(state, new)["removed_years"] == [int(y0)], "a vanished year is reported")
+
+new = copy.deepcopy(state)
+new["other"] = [*new["other"], "NBAC_MRB_20271015_250m.zip", "NBAC_new_product.zip"]
+d = sync.compare(state, new)
+check(d["new_other"] == ["NBAC_new_product.zip"] and not d["mrb"],
+      "a new 250 m raster is no change and no notice; another new file is a notice")
 
 new = copy.deepcopy(state)
 del new["mrb"]["30m"]

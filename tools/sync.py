@@ -4,7 +4,8 @@
 NRCan publishes NBAC as one zip per fire year in
 https://cwfis.cfs.nrcan.gc.ca/downloads/nbac/, named
 NBAC_<year>_<release>_<version date>.zip, beside the Most Recent Burn
-rasters (NBAC_MRB_<date>_<30m|250m>.zip) and the ISO metadata PDFs. A fire
+rasters (NBAC_MRB_<date>_<30m|250m>.zip) and the ISO metadata PDFs. Only the
+30 m raster is mirrored; the 250 m zip is sorted with the untracked files. A fire
 year moves from release R1 (end of the season) to R2 (the next spring) to R3
 (the next fall), and each release replaces the year's zip under a new name.
 The metadata states an annual cadence; the releases arrive in between.
@@ -28,7 +29,7 @@ rebuild (only when a year or a raster changed, or with --force)
        (each checked against its item's file:checksum), because the PMTiles
        hold every year.
     2. tools/build_data.py (in process) for the changed years (and the tiles)
-       and the changed rasters (and the overview). Its guards stop the run on
+       and the changed raster (and the overview, drawn from the 30 m raster). Its guards stop the run on
        a schema change, a wrong projection or a pixel count mismatch.
     3. A year or raster whose content hash and source sha256 both equal
        tools/build_report.json is unchanged: its files are not republished.
@@ -36,14 +37,14 @@ rebuild (only when a year or a raster changed, or with --force)
     4. For each changed year and raster, download the published file, check
        it against its file:checksum, and stage it under versions/: a year's
        GeoParquet at burned-areas/versions/<year>/<old VERSION>.parquet, a
-       raster at most-recent-burn/nbac-mrb-<res>/versions/<old date>/. Archives are
+       raster at most-recent-burn/versions/<old date>/. Archives are
        uploaded create-only. A live file that differs is accepted only as an
        interrupted run of this same rebuild: its archive must hold the
        recorded file and the live file must equal what this run built.
     5. Stage, hard-linked, exactly the files this run publishes: archives
        under <work>/stage-archive, the changed years, rasters, tiles and
        overview under <work>/stage-data. tools/make_catalog.py measures
-       only stage-data (and writes items.parquet there), so every other
+       only stage-data (and writes burned-areas/items.parquet there), so every other
        asset keeps its recorded size and checksum. Then tools/thumbnail.py
        if a chiitiler server is up, and make_catalog.py again for the
        thumbnail checksums. The workflow uploads the archives first, the
@@ -168,7 +169,10 @@ def compare(old: dict, new: dict) -> dict:
     docs = sorted(k for k, n in new["docs"].items() if k not in old["docs"] or moved(old["docs"][k], n))
     return {"years": years, "removed_years": removed, "mrb": mrb, "docs": docs,
             "missing": missing, "problems": new.get("problems", []),
-            "new_other": sorted(set(new["other"]) - set(old.get("other", [])))}
+            # The 250 m raster is known and deliberately not mirrored: no notice
+            # each time NRCan renames it for a new version.
+            "new_other": sorted(n for n in set(new["other"]) - set(old.get("other", []))
+                                if not nbac.MRB_250M_ZIP.match(n))}
 
 
 def output(**kv) -> None:
@@ -230,9 +234,9 @@ def year_item(year: int) -> dict:
     return json.loads((CATALOG / nbac.POLY / nbac.item_rel(year)).read_text())
 
 
-def mrb_item(res: str) -> dict:
-    iid = nbac.mrb_item_id(res)
-    return json.loads((CATALOG / nbac.MRB / iid / f"{iid}.json").read_text())
+def mrb_data_asset() -> dict:
+    """The most-recent-burn collection's `data` asset: a single-file collection."""
+    return json.loads((CATALOG / nbac.MRB / "collection.json").read_text())["assets"]["data"]
 
 
 def download(url: str, dest: Path) -> str | None:
@@ -429,7 +433,7 @@ def rebuild(args, work: Path, old: dict, new: dict, diff: dict, stamp: str,
             report["mrb"][r] = old_report["mrb"][r]
     if not changed_years:
         report["pmtiles"] = old_report["pmtiles"]
-    if "250m" not in changed_mrb and "overview" in old_report:
+    if nbac.MRB_OVERVIEW_RES not in changed_mrb and "overview" in old_report:
         report["overview"] = old_report["overview"]
     REPORT.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
     if not changed_years and not changed_mrb:
@@ -462,8 +466,8 @@ def rebuild(args, work: Path, old: dict, new: dict, diff: dict, stamp: str,
         label = archive_label(old_report["mrb"][r]["version_date"], report["mrb"][r]["version_date"],
                               old["data_synced"])
         rel = f"{nbac.MRB}/{nbac.mrb_cog_rel(r)}"
-        arel = f"{nbac.MRB}/{nbac.mrb_item_id(r)}/versions/{label}/nbac_mrb_{r}.tif"
-        live, path = archive_one(stage, rel, arel, mrb_item(r)["assets"]["data"]["file:checksum"])
+        arel = f"{nbac.MRB}/versions/{label}/{nbac.mrb_cog_rel(r)}"
+        live, path = archive_one(stage, rel, arel, mrb_data_asset()["file:checksum"])
         if live:
             resumes.append((rel, live))
         archive_args += ["--archive", f"mrb:{r}:{label}:{path}"]
@@ -475,7 +479,7 @@ def rebuild(args, work: Path, old: dict, new: dict, diff: dict, stamp: str,
     files += [f"{nbac.MRB}/{nbac.mrb_cog_rel(r)}" for r in changed_mrb]
     if changed_years:
         files.append(f"{nbac.POLY}/{nbac.POLY}.pmtiles")
-    if "250m" in changed_mrb:
+    if nbac.MRB_OVERVIEW_RES in changed_mrb:
         files.append(f"{nbac.MRB}/overview.tif")
     for rel in files:
         dest = data_stage / rel
@@ -489,7 +493,7 @@ def rebuild(args, work: Path, old: dict, new: dict, diff: dict, stamp: str,
             raise SystemExit(f"{rel}: the bucket serves {live} but this run built {mine}: "
                              "something else wrote to the bucket. Stop and recover by hand.")
         print(f"{rel}: resuming an interrupted publication of this rebuild")
-    thumbs = ([nbac.POLY] if changed_years else []) + ([nbac.MRB] if "250m" in changed_mrb else [])
+    thumbs = ([nbac.POLY] if changed_years else []) + ([nbac.MRB] if nbac.MRB_OVERVIEW_RES in changed_mrb else [])
     if thumbs:
         t = subprocess.run([sys.executable, str(ROOT / "tools" / "thumbnail.py"),
                             "--data-dir", str(data_stage), "--only", ",".join(thumbs)])
@@ -498,7 +502,7 @@ def rebuild(args, work: Path, old: dict, new: dict, diff: dict, stamp: str,
     subprocess.run(catalog, check=True)
     # The new item indexes go to publish/ too, so the documented queries can
     # read them there beside the borrowed years.
-    for c in nbac.COLLECTION_IDS:
+    for c in [nbac.POLY]:  # most-recent-burn is a single-file collection: no items
         rel = f"{c}/items.parquet"
         (publish / rel).parent.mkdir(parents=True, exist_ok=True)
         (publish / rel).unlink(missing_ok=True)

@@ -55,15 +55,14 @@ def write_json(p: Path, obj) -> None:
 
 
 def setup(t: Path):
-    """A two-year, two-raster mirror in t: catalog/, report, state, work/."""
+    """A two-year, one-raster mirror in t: catalog/, report, state, work/."""
     cat = t / "catalog"
     for y in (1990, 1991):
         write_json(cat / nbac.POLY / nbac.item_rel(y),
                    {"id": nbac.year_item_id(y), "assets": {"data": {"file:checksum": f"1220old{y}"}}})
-    for r in nbac.MRB_ITEMS:
-        iid = nbac.mrb_item_id(r)
-        write_json(cat / nbac.MRB / iid / f"{iid}.json",
-                   {"id": iid, "assets": {"data": {"file:checksum": f"1220old{r}"}}})
+    # most-recent-burn is a single-file collection: the COG is its data asset.
+    write_json(cat / nbac.MRB / "collection.json",
+               {"id": nbac.MRB, "assets": {"data": {"file:checksum": f"1220old{nbac.MRB_RES}"}}})
     write_json(cat / nbac.POLY / "1990s" / "catalog.json", {"id": "1990s"})
     (cat / nbac.POLY / "1990s" / "AGENTS.md").write_text("generated decade guide\n")
     (cat / nbac.POLY / "AGENTS.md").write_text("hand-written guide\n")
@@ -111,9 +110,8 @@ class Patched:
             self.calls.append([str(c) for c in cmd])
             if "--data-dir" in cmd:
                 d = Path(cmd[cmd.index("--data-dir") + 1])
-                for c in nbac.COLLECTION_IDS:
-                    (d / c).mkdir(parents=True, exist_ok=True)
-                    (d / c / "items.parquet").write_bytes(b"items " + c.encode())
+                (d / nbac.POLY).mkdir(parents=True, exist_ok=True)
+                (d / nbac.POLY / "items.parquet").write_bytes(b"items " + nbac.POLY.encode())
             return argparse.Namespace(returncode=0)
         sync.subprocess.run = run
         return self
@@ -175,8 +173,8 @@ with tempfile.TemporaryDirectory() as tmp:
         staged = sorted(f.relative_to(stage).as_posix() for f in stage.rglob("*") if f.is_file())
         check(code == 0, "the rebuild succeeds")
         check(staged == sorted([YEAR_REL, f"{nbac.POLY}/{nbac.POLY}.pmtiles",
-                                f"{nbac.POLY}/items.parquet", f"{nbac.MRB}/items.parquet"]),
-              f"stage-data holds the year, the tiles and the item indexes only: {staged}")
+                                f"{nbac.POLY}/items.parquet"]),
+              f"stage-data holds the year, the tiles and the item index only: {staged}")
         arch = work / "stage-archive" / AREL
         check(arch.is_file(), "the outgoing 1991 GeoParquet is archived under its old VERSION")
         mc = [c for c in p.calls if c[1].endswith("make_catalog.py")]

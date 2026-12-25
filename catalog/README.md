@@ -2,15 +2,15 @@
 
 [Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/catalog.json) · [Source repository](https://github.com/portolan-mirrors/nbac-canada) · [Report a problem](https://github.com/portolan-mirrors/nbac-canada/issues) · [Hosting repository](https://source.coop/portolan-mirrors/nbac-canada)
 
-A mirror of Natural Resources Canada's [National Burned Area Composite](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2) (NBAC): the wildfire perimeters mapped in Canada for every fire year since 1972, as GeoParquet partitioned by year with vector tiles, and the Most Recent Burn rasters as cloud-optimized GeoTIFFs. Converted from the CWFIS downloads with the attributes and pixel values unchanged, under the Open Government Licence - Canada. Read the [agent guide](AGENTS.md) first.
+A mirror of Natural Resources Canada's [National Burned Area Composite](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2) (NBAC): the wildfire perimeters mapped in Canada for every fire year since 1972, as GeoParquet partitioned by year with vector tiles, and the 30 m Most Recent Burn raster as a cloud-optimized GeoTIFF. Converted from the CWFIS downloads with the attributes and pixel values unchanged, under the Open Government Licence - Canada. Read the [agent guide](AGENTS.md) first.
 
 | Collection | Documentation |
 |---|---|
 | [NBAC burned area polygons, one partition per fire year](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/burned-areas/collection.json) | [README](burned-areas/README.md) · [AGENTS.md](burned-areas/AGENTS.md) |
-| [NBAC Most Recent Burn rasters (30 m and 250 m)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/most-recent-burn/collection.json) | [README](most-recent-burn/README.md) · [AGENTS.md](most-recent-burn/AGENTS.md) |
+| [NBAC Most Recent Burn raster (30 m)](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/nbac-canada/most-recent-burn/collection.json) | [README](most-recent-burn/README.md) · [AGENTS.md](most-recent-burn/AGENTS.md) |
 
 The polygons cover fire years 1972 to 2026, one GeoParquet partition and one STAC
-item per year, grouped in decade subcatalogs. The rasters give the year each place last burned.
+item per year, grouped in decade subcatalogs. The raster gives the year each place last burned.
 
 ## License and citation
 

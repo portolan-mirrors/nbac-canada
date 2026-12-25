@@ -6,12 +6,15 @@
    subcatalogs of burned-areas) MUST publish `items.parquet` with role
    `collection-mirror` (PORTO-FMT-040, PORTO-FMT-041), and every item link
    must have its JSON on disk. A single-file collection (one collection-level
-   `data` asset and no items, PORTO-CORE-017) is exempt; this catalog has
-   none today, but the rule is encoded so one added later is judged right.
+   `data` asset and no items, PORTO-CORE-017) is exempt: most-recent-burn is
+   one.
 3. burned-areas has one item per fire year in tools/upstream.json, in the
    decade subcatalog the year belongs to, and declares its hive partitions
-   (partition:scheme, keys, glob). most-recent-burn has exactly the 30 m and
-   250 m items and an overview with the visual and overview roles.
+   (partition:scheme, keys, glob). most-recent-burn is a single-file
+   collection: its `data` asset is the 30 m COG (no item, no items.parquet,
+   no 250 m raster: portolan-mirrors/nbac-canada#1), its `source` asset is
+   the zip the build report converted, and it has an overview with the
+   visual and overview roles.
 4. Every catalog, collection and item carries OGL-Canada-2.0, the licence
    link and the via link to the CWFIS folder.
 5. The PMTiles link has layers, exactly one style is default, every style
@@ -184,8 +187,7 @@ for cid in nbac.COLLECTION_IDS:
         # Each item's source is the zip its own report entry converted, not
         # merely one the report knows.
         iid = item["id"]
-        own = (report["mrb"].get(iid.removeprefix("nbac-mrb-")) if iid.startswith("nbac-mrb-")
-               else report["years"].get(iid.removeprefix("nbac-")))
+        own = report["years"].get(iid.removeprefix("nbac-"))
         src_href = item["assets"].get("source", {}).get("href", "")
         if own is None:
             fail(f"{where}: no build report entry for this item")
@@ -197,11 +199,20 @@ for cid in nbac.COLLECTION_IDS:
     ids = sorted(load(p)["id"] for p in items if p.exists())
 
     if cid == nbac.MRB:
-        if ids != sorted(nbac.mrb_item_id(r) for r in nbac.MRB_ITEMS):
-            fail(f"{cid}: items {ids}")
-        for p in items:
-            if load(p)["assets"]["data"]["type"] != COG:
-                fail(f"{cid}/{p.stem}: data asset is not typed as a COG")
+        if ids:
+            fail(f"{cid}: a single-file collection has no items, found {ids}")
+        if any(a["href"].endswith("items.parquet") for a in assets.values()):
+            fail(f"{cid}: a single-file collection has no items.parquet")
+        if list(nbac.MRB_ITEMS) != [nbac.MRB_RES]:
+            fail(f"{cid}: mirrors {list(nbac.MRB_ITEMS)}, not only {nbac.MRB_RES}")
+        d = assets.get("data", {})
+        if d.get("type") != COG or d.get("href") != f"./{nbac.mrb_cog_rel(nbac.MRB_RES)}":
+            fail(f"{cid}: data asset must be the {nbac.MRB_RES} COG beside collection.json")
+        src = Path(assets.get("source", {}).get("href", "")).name
+        if src != report["mrb"][nbac.MRB_RES]["source"]["name"]:
+            fail(f"{cid}: source asset {src} is not the zip the build report converted")
+        if any(p.name.startswith("nbac-mrb-") for p in path.parent.iterdir()):
+            fail(f"{cid}: an item directory of the old layout is left")
         ov = assets.get("overview", {})
         if set(ov.get("roles", [])) != {"visual", "overview"} or ov.get("type") != COG:
             fail(f"{cid}: overview asset must be a COG with the visual and overview roles")

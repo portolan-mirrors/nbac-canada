@@ -6,7 +6,7 @@
   ],
   "id": "nbac-canada",
   "title": "National Burned Area Composite (NBAC), Canada",
-  "description": "A mirror of Natural Resources Canada's [National Burned Area Composite](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2) (NBAC): the wildfire perimeters mapped in Canada for every fire year since 1972, as GeoParquet partitioned by year with vector tiles, and the Most Recent Burn rasters as cloud-optimized GeoTIFFs. Converted from the CWFIS downloads with the attributes and pixel values unchanged, under the Open Government Licence - Canada. Read the [agent guide](AGENTS.md) first.",
+  "description": "A mirror of Natural Resources Canada's [National Burned Area Composite](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2) (NBAC): the wildfire perimeters mapped in Canada for every fire year since 1972, as GeoParquet partitioned by year with vector tiles, and the 30 m Most Recent Burn raster as a cloud-optimized GeoTIFF. Converted from the CWFIS downloads with the attributes and pixel values unchanged, under the Open Government Licence - Canada. Read the [agent guide](AGENTS.md) first.",
   "updated": "2026-12-25T04:54:04Z",
   "links": [
     {
@@ -85,7 +85,7 @@
       "rel": "child",
       "href": "./most-recent-burn/collection.json",
       "type": "application/json",
-      "title": "NBAC Most Recent Burn rasters (30 m and 250 m)"
+      "title": "NBAC Most Recent Burn raster (30 m)"
     }
   ]
 }

@@ -112,14 +112,17 @@ def year_zip(d: Path, year: int, version: str, name: str, fields: dict | None = 
 
 
 def mrb_zip(d: Path, name: str, wrong_vat: bool = False) -> tuple[Path, np.ndarray]:
-    a = np.full((600, 700), 65535, dtype="uint16")
-    a[10:200, 10:300] = 1975
-    a[300:500, 200:650] = 2023
+    # 30 m cells, large enough that the COG gets the 4x overview the
+    # collection overview reads.
+    a = np.full((1800, 2100), 65535, dtype="uint16")
+    a[30:600, 30:900] = 1975
+    a[900:1500, 600:1950] = 2023
+    a[960:1280, 600:620] = 2001  # an older fire beside the 2023 one
     a[0, 0] = 2026
     tif = d / f"{name}.tif"
-    prof = {"driver": "GTiff", "width": 700, "height": 600, "count": 1, "dtype": "uint16",
+    prof = {"driver": "GTiff", "width": 2100, "height": 1800, "count": 1, "dtype": "uint16",
             "crs": rasterio.crs.CRS.from_wkt(ESRI_PRJ), "nodata": 65535,
-            "transform": from_origin(-2_000_000, 2_000_000, 250, 250)}
+            "transform": from_origin(-2_000_000, 2_000_000, 30, 30)}
     # NRCan ships COGs, which GDAL refuses to update in place without an
     # explicit option; write one so the test covers that.
     plain = d / f"{name}.plain.tif"
@@ -218,14 +221,18 @@ with tempfile.TemporaryDirectory(prefix="nbac 'test ") as tmp:
 
     m = t / "m"
     m.mkdir()
-    zm, a = mrb_zip(m, "NBAC_MRB_20301015_250m")
-    rep = bd.build_mrb(zm, "250m", "20301015", out)
-    cog = out / nbac.MRB / nbac.mrb_cog_rel("250m")
+    zm, a = mrb_zip(m, "NBAC_MRB_20301015_30m")
+    rep = bd.build_mrb(zm, "30m", "20301015", out)
+    cog = out / nbac.MRB / nbac.mrb_cog_rel("30m")
     with rasterio.open(cog) as ds:
         check(ds.crs.to_epsg() == 3978 and ds.nodata == 65535, "the COG is EPSG:3978 with nodata 65535")
         check(np.array_equal(ds.read(1), a), "every pixel is unchanged")
     check(rep["min"] == 1975 and rep["max"] == 2026, "the report has the year range")
-    ov = bd.build_overview(out)
+    years, _t, _crs, _nd = bd.overview_years(cog)
+    check(years.shape == (1800 // 32, 2100 // 32), "the overview grid is 960 m")
+    check(years[31, 19] == 2023, "a 960 m cell holding 2001 and 2023 shows the latest year")
+    check(years[5, 5] == 1975 and years[45, 5] == 65535, "a burned cell keeps its year, an unburned one is nodata")
+    ov = bd.build_overview(cog, out)
     check(ov["band_stats"][3]["maximum"] == 255, "the overview has an alpha band")
     with rasterio.open(out / nbac.MRB / "overview.tif") as o:
         check(o.crs.to_epsg() == 3857 and ov["crs"] == "EPSG:3857",
@@ -233,8 +240,8 @@ with tempfile.TemporaryDirectory(prefix="nbac 'test ") as tmp:
     check(not list(out.rglob("*.aux.xml")), "no GDAL .aux.xml sidecar is left beside the outputs")
     m2 = t / "m2"
     m2.mkdir()
-    zbad, _a = mrb_zip(m2, "NBAC_MRB_20301015_250m", wrong_vat=True)
-    raises(lambda: bd.build_mrb(zbad, "250m", "20301015", out),
+    zbad, _a = mrb_zip(m2, "NBAC_MRB_20301015_30m", wrong_vat=True)
+    raises(lambda: bd.build_mrb(zbad, "30m", "20301015", out),
            "pixel counts unlike the attribute table stop the build")
 
     # Orchestration: a failing unit leaves publish/ and the report untouched.
@@ -249,7 +256,7 @@ with tempfile.TemporaryDirectory(prefix="nbac 'test ") as tmp:
     state.write_text(json.dumps({"files": {zbad.name: {}}}))
     bd.UPSTREAM = state
     try:
-        raises(lambda: bd.build(work, [], ["250m"], False, rp, "1GB"), "a failing raster stops the build")
+        raises(lambda: bd.build(work, [], ["30m"], False, rp, "1GB"), "a failing raster stops the build")
     finally:
         bd.UPSTREAM = up_save
     check(rp.read_text() == '{"years": {}, "mrb": {}}\n', "the report is unchanged after a failure")

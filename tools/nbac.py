@@ -32,8 +32,13 @@ FIREMARS = ("https://natural-resources.canada.ca/forest-forestry/wildland-fires/
 
 # One zip per fire year: NBAC_<year>_<release>_<version date>.zip
 YEAR_ZIP = re.compile(r"^NBAC_(\d{4})_(R\d)_(\d{8})\.zip$")
-# The Most Recent Burn rasters: NBAC_MRB_<version date>_<30m|250m>.zip
-MRB_ZIP = re.compile(r"^NBAC_MRB_(\d{8})_(30m|250m)\.zip$")
+# The Most Recent Burn raster this mirror converts: NBAC_MRB_<version date>_30m.zip.
+# NRCan also serves a 250 m raster (NBAC_MRB_<date>_250m.zip, MRB_250M_ZIP); the
+# mirror does not carry it, because a 250 m item over the same area as the 30 m
+# one is what map clients drew (portolan-mirrors/nbac-canada#1). The sync sorts
+# it with the untracked files, and the collection links the listing as provenance.
+MRB_ZIP = re.compile(r"^NBAC_MRB_(\d{8})_(30m)\.zip$")
+MRB_250M_ZIP = re.compile(r"^NBAC_MRB_\d{8}_250m\.zip$")
 # Files carried as provenance assets (metadata, source) but not converted.
 DOC_FILES = {
     "metadata": re.compile(r"^METADATA_EN_NBAC_Dataset_[0-9a-f-]+\.pdf$"),
@@ -94,7 +99,10 @@ RELEASES = {
 POLY = "burned-areas"
 MRB = "most-recent-burn"
 COLLECTION_IDS = [POLY, MRB]
-MRB_ITEMS = {"30m": 30.0, "250m": 250.0}
+MRB_ITEMS = {"30m": 30.0}  # resolution -> pixel size (m); the only raster mirrored
+MRB_RES = "30m"
+# The raster the collection overview is drawn from.
+MRB_OVERVIEW_RES = MRB_RES
 CRS_EPSG = 3978  # NAD83 / Canada Atlas Lambert; every zip's .prj describes it (checked)
 FIRST_YEAR = 1972
 SEV_NULL = -9999.0
@@ -120,13 +128,10 @@ def item_rel(year: int) -> str:
     return f"{decade(year)}/{year_item_id(year)}/{year_item_id(year)}.json"
 
 
-def mrb_item_id(res: str) -> str:
-    return f"nbac-mrb-{res}"
-
-
 def mrb_cog_rel(res: str) -> str:
-    """Path of a Most Recent Burn COG, relative to the most-recent-burn collection."""
-    return f"{mrb_item_id(res)}/nbac_mrb_{res}.tif"
+    """Path of the Most Recent Burn COG, relative to the most-recent-burn collection:
+    a single-file collection, so the COG sits beside collection.json."""
+    return f"nbac_mrb_{res}.tif"
 
 
 # --- styles: one place for every legend --------------------------------------------

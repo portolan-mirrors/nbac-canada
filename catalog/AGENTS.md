@@ -9,12 +9,12 @@ query beside it. The published root is
 - [`burned-areas`](burned-areas/AGENTS.md): NBAC's burned area polygons, one GeoParquet hive
   partition (`YEAR=<year>/nbac_<year>.parquet`) and one STAC item per fire year, the items
   grouped in decade subcatalogs. Start here for any question about a fire, a year or a region.
-- [`most-recent-burn`](most-recent-burn/AGENTS.md): NRCan's rasters of the year each cell last
-  burned, 30 m and 250 m. Use them for "how long since this place burned", not for counts or
+- [`most-recent-burn`](most-recent-burn/AGENTS.md): NRCan's 30 m raster of the year each cell
+  last burned (one COG at collection level; NRCan's 250 m version is not mirrored). Use it for "how long since this place burned", not for counts or
   areas of fires.
 
 The two collections come from the same NBAC version (the `VERSION` date in the polygons, the
-`nbac:version` of the raster items); a fire year that later gets a new release changes the
+`nbac:version` of the raster collection); a fire year that later gets a new release changes the
 polygons before NRCan republishes the rasters.
 
 ## How to read it

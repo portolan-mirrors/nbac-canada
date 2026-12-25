@@ -4,7 +4,7 @@ A [Portolan](https://www.portolan-sdi.org/) catalog of Natural Resources Canada'
 [National Burned Area Composite](https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/537a1fd0-698e-4a7b-85a1-e02581ae78b2)
 (NBAC): the wildfire perimeters mapped in Canada for every fire year since 1972 as GeoParquet
 partitioned by year, with PMTiles and styles by fire year, cause and mapping source, and the
-NBAC Most Recent Burn rasters (30 m and 250 m) as cloud-optimized GeoTIFFs, with STAC
+NBAC Most Recent Burn raster (30 m) as a cloud-optimized GeoTIFF, with STAC
 metadata, stac-geoparquet item indexes, an overview, thumbnails and agent guides.
 
 - Catalog: <https://data.source.coop/portolan-mirrors/nbac-canada/catalog.json>
@@ -17,7 +17,7 @@ metadata, stac-geoparquet item indexes, an overview, thumbnails and agent guides
 | Collection | What it holds |
 |---|---|
 | `burned-areas` | one GeoParquet partition and one STAC item per fire year (decade subcatalogs), plus PMTiles of all years |
-| `most-recent-burn` | the year each 30 m or 250 m cell last burned (one COG item per resolution), plus an RGBA overview in Web Mercator for display |
+| `most-recent-burn` | the year each 30 m cell last burned (one COG, the collection's data asset; NRCan's 250 m version is not mirrored), plus an RGBA overview in Web Mercator for display |
 
 ## License
 
