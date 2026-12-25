@@ -334,7 +334,13 @@ def build_pmtiles(con, out: Path, years: list[int]) -> dict:
                                   always_xy := true) AS geometry
               FROM read_parquet({src}, hive_partitioning = false)
               ORDER BY YEAR, NFIREID, ADMIN_NAME, SIZE_HA)
-        TO {lit(fgb)} (FORMAT gdal, DRIVER 'FlatGeobuf', SRS 'EPSG:4326')""")
+        TO {lit(fgb)} (FORMAT gdal, DRIVER 'FlatGeobuf', SRS 'EPSG:4326',
+                       LAYER_CREATION_OPTIONS 'SPATIAL_INDEX=NO')""")
+    # Tippecanoe keeps the file's order (--preserve-input-order). With a
+    # spatial index GDAL would write the features in R-tree order instead.
+    order = con.execute(f"SELECT bool_and(d >= 0) FROM (SELECT YEAR - lag(YEAR) OVER () AS d "
+                        f"FROM ST_Read({lit(fgb)}))").fetchone()[0]
+    check(order is not False, f"{fgb.name}: features are not in YEAR order")
     dest = out / nbac.POLY / f"{nbac.POLY}.pmtiles"
     try:
         subprocess.run(["tippecanoe", "-o", str(dest), "--force", "-q", *nbac.TIPPECANOE,

@@ -177,6 +177,22 @@ with tempfile.TemporaryDirectory(prefix="nbac 'test ") as tmp:
     zdiff = year_zip(t / "x", 2030, "R1_20301015", "NBAC_2030_R1_20301015", fields=f2)
     raises(lambda: bd.build_year(con, zdiff, 2030, "R1", "20301015", out),
            "changed definitions in the .shp.xml stop the build")
+    # Tiles: features reach tippecanoe oldest first, so newer fires draw on
+    # top. build_pmtiles checks the order it wrote; 2029 lies east of 2030,
+    # so a spatial order would put it after.
+    if shutil.which("tippecanoe"):
+        (t / "y29").mkdir()
+        z29 = year_zip(t / "y29", 2029, "R3_20301015", "NBAC_2029_R3_20301015")
+        bd.build_year(con, z29, 2029, "R3", "20301015", out)
+        con.execute(f"COPY (SELECT * REPLACE (ST_Translate(geometry, 2000000, 0) AS geometry) "
+                    f"FROM read_parquet({bd.lit(out / nbac.POLY / nbac.year_parquet_rel(2029))}, "
+                    f"hive_partitioning = false)) TO {bd.lit(t / 'y29.parquet')} (FORMAT parquet)")
+        (t / "y29.parquet").replace(out / nbac.POLY / nbac.year_parquet_rel(2029))
+        rep_t = bd.build_pmtiles(con, out, [2029, 2030])
+        check(rep_t["years"] == [2029, 2030] and (out / nbac.POLY / f"{nbac.POLY}.pmtiles").exists(),
+              "the PMTiles build in YEAR order")
+    else:
+        print("skip  tippecanoe not installed: the PMTiles order check")
     check(bd.same_as_epsg3978(ESRI_PRJ), "ESRI's Canada_Lambert_Conformal_Conic is EPSG:3978")
     check(not bd.same_as_epsg3978(rasterio.crs.CRS.from_epsg(3347).to_wkt()),
           "another Lambert projection (EPSG:3347) is not")
