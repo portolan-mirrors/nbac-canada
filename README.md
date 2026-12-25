@@ -42,7 +42,8 @@ release replaces the year's zip under a new name. The [Sync workflow](.github/wo
 runs every Monday with no person or agent involved:
 
 1. **Probe** (one GET of the folder listing, one `HEAD` per tracked file): sort the listing
-   into fire years, rasters and documents and read each file's ETag, Last-Modified and size.
+   into fire years, the 30 m raster (the 250 m zip is left untracked) and documents and read
+   each tracked file's ETag, Last-Modified and size.
    nginx's ETag is the file's modification time and size, so a replaced file shows. Compare
    with [`tools/upstream.json`](tools/upstream.json). Most weeks the run stops here.
 2. **Document change** (a metadata PDF, README or workbook moved): regenerate the metadata and

@@ -128,7 +128,7 @@ GROUP BY FIRECAUS ORDER BY polygons DESC;
   date of the source data (GPS, air photo or satellite image). Any can be null.
 - **Overlap across years.** Land that burned twice is in two years. A sum of `SIZE_HA` over
   years is area burned, not land burned; for "land that ever burned", dissolve the geometry
-  or use the [Most Recent Burn rasters](../most-recent-burn/AGENTS.md).
+  or use the [Most Recent Burn raster](../most-recent-burn/AGENTS.md).
 
 ## Accuracy and biases
 

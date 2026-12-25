@@ -30,6 +30,6 @@ The methods are described in:
 ## About this mirror
 
 Built and kept current by [portolan-mirrors/nbac-canada](https://github.com/portolan-mirrors/nbac-canada): a weekly job
-checks the CWFIS listing and rebuilds only the fire years and rasters NRCan replaced (see
+checks the CWFIS listing and rebuilds only the fire years and the raster NRCan replaced (see
 [How this mirror stays current](https://github.com/portolan-mirrors/nbac-canada#how-this-mirror-stays-current)). Contact:
 nissim@radiant.earth. Report a problem in the [issue tracker](https://github.com/portolan-mirrors/nbac-canada/issues).
