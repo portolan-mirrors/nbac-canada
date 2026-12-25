@@ -204,6 +204,79 @@ with tempfile.TemporaryDirectory() as tmp:
         "the guard names the sentinel it found",
     )
 
+# --- create-only archives ------------------------------------------------
+# A fake S3 that honours If-None-Match: * the way S3 does. create_only_all is
+# the only thing between an archive and its replacement.
+from botocore.exceptions import ClientError  # noqa: E402
+
+
+class FakeS3:
+    def __init__(self, objects: dict[str, bytes]):
+        self.objects = objects
+
+    def put_object(self, Bucket, Key, Body, ContentType, IfNoneMatch=None):
+        if IfNoneMatch != "*":
+            raise AssertionError("create-only upload without If-None-Match")
+        if Key in self.objects:
+            raise ClientError({"Error": {"Code": "PreconditionFailed"}}, "PutObject")
+        self.objects[Key] = Body.read()
+
+    def get_object(self, Bucket, Key):
+        data = self.objects[Key]
+
+        class B:
+            def iter_chunks(self, n):
+                for i in range(0, len(data), n):
+                    yield data[i:i + n]
+        return {"Body": B()}
+
+
+class FakeSession:
+    def __init__(self, s3):
+        self.s3 = s3
+
+    def client(self, name):
+        return self.s3
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    new_f = write(root / "a/new.parquet", "new")
+    same_f = write(root / "a/same.parquet", "same")
+    diff_f = write(root / "a/diff.parquet", "mine")
+    s3 = FakeS3({"p/same.parquet": b"same", "p/diff.parquet": b"theirs"})
+    ups = [upload_data.Upload(new_f, "p/new.parquet", "application/vnd.apache.parquet"),
+           upload_data.Upload(same_f, "p/same.parquet", "application/vnd.apache.parquet"),
+           upload_data.Upload(diff_f, "p/diff.parquet", "application/vnd.apache.parquet")]
+    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+        failed = upload_data.create_only_all(FakeSession(s3), "b", ups)
+    check(s3.objects.get("p/new.parquet") == b"new", "create-only writes a new key")
+    check(failed == ["p/diff.parquet"], f"only the key with other bytes fails, got {failed}")
+    check(s3.objects["p/diff.parquet"] == b"theirs", "an existing archive is never replaced")
+
+# --- main() refuses an empty --data-dir, an interrupted promotion, and
+# --create-only with --force, before any network call.
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    staged = root / "publish"
+    write(staged / "x/a.parquet")
+    good = {"write_prefix": "s3://bucket/prefix", "public_base": "https://example.org/prefix",
+            "publish_dir": "catalog", "data_dir": str(staged)}
+    real_load, argv = upload_data.load_config, sys.argv
+    upload_data.load_config = lambda *a, **k: dict(good)
+    try:
+        def run(*args):
+            sys.argv = ["upload_data.py", *args]
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                return upload_data.main()
+        check(run("--confirm", "--data-dir", "") == 1, "an empty --data-dir is refused")
+        check(run("--confirm", "--create-only", "--force") == 1,
+              "--create-only with --force is refused")
+        write(staged / ".promotion-incomplete", "")
+        check(run("--confirm") == 1, "a publish dir left mid-promotion is refused")
+    finally:
+        upload_data.load_config, sys.argv = real_load, argv
+
 if errors:
     print("\n".join(f"error  {e}" for e in errors))
     raise SystemExit(1)
