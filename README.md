@@ -17,7 +17,7 @@ metadata, stac-geoparquet item indexes, an overview, thumbnails and agent guides
 | Collection | What it holds |
 |---|---|
 | `burned-areas` | one GeoParquet partition and one STAC item per fire year (decade subcatalogs), plus PMTiles of all years |
-| `most-recent-burn` | the year each 30 m or 250 m cell last burned (one COG item per resolution), plus a 1 km RGBA overview |
+| `most-recent-burn` | the year each 30 m or 250 m cell last burned (one COG item per resolution), plus an RGBA overview in Web Mercator for display |
 
 ## License
 
