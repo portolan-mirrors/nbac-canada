@@ -1,0 +1,514 @@
+{
+ "YEAR": {
+  "definition": "YEAR is the fire year.",
+  "values": []
+ },
+ "NFIREID": {
+  "definition": "NFIREID is a uniquely assigned ID to each fire event over a spatial region and for a specific year. It is the common ID used to link a fire event crossing a provincial, territorial, or national park boundary for a specific year.",
+  "values": []
+ },
+ "BASRC": {
+  "definition": "BASRC identifies the burned area product from a data provider.",
+  "values": [
+   {
+    "value": "MAFiMS",
+    "meaning": "MAFiMS (Multi-Acquisition Fire Mapping System) is a burned area product created by the Canadian Forest Service of Natural Resources Canada. https://doi.org/10.1071/WF19201"
+   },
+   {
+    "value": "C2C",
+    "meaning": "C2C (Composite to Change) is a burned area product created by the Canadian Forest Service of Natural Resources Canada. https://doi.org/10.1016/j.rse.2017.03.035"
+   },
+   {
+    "value": "TFMS",
+    "meaning": "TFMS (Tundra Fire Mapping System) is a burned area product created by the Canadian Forest Service of Natural Resources Canada. https://doi.org/10.3390/rs16020230"
+   },
+   {
+    "value": "Agency",
+    "meaning": "Agency are burned area products created by the Provincial, Territorial, and Parks Canada fire management agencies."
+   }
+  ]
+ },
+ "FIREMAPS": {
+  "definition": "FIREMAPS describes the data source or platform used to identify the burn.",
+  "values": [
+   {
+    "value": "Undefined",
+    "meaning": "Source of detection not defined"
+   },
+   {
+    "value": "Ground survey",
+    "meaning": "Ground or field survey"
+   },
+   {
+    "value": "Aerial survey",
+    "meaning": "Helicopter or fixed-wing aircraft"
+   },
+   {
+    "value": "Aerial photography",
+    "meaning": "Digital or analogue aerial photographs"
+   },
+   {
+    "value": "Satellite hotspots",
+    "meaning": "Point hotspot derived from satellite (MODIS, AVHRR, VIIRS-AF, VIIRS-I)"
+   },
+   {
+    "value": "Satellite undefined",
+    "meaning": "Source of satellite undefined"
+   },
+   {
+    "value": "MODIS",
+    "meaning": "Moderate Resolution Imaging Spectroradiometer (MODIS) satellite imagery"
+   },
+   {
+    "value": "Landsat",
+    "meaning": "Landsat 5, 7, 8, or 9 satellite imagery (30m resolution)"
+   },
+   {
+    "value": "Landsat MSS",
+    "meaning": "Landsat Multi-Spectral Scanner (60m resolution)"
+   },
+   {
+    "value": "Sentinel-2",
+    "meaning": "Sentinel-2 satellite imagery"
+   },
+   {
+    "value": "Other sources",
+    "meaning": "A defined source that is not part of the categories (ex. FireMapper)"
+   },
+   {
+    "value": "Drone (UAV)",
+    "meaning": "Unmanned Aerial Vehicle, often referred to as a drone"
+   },
+   {
+    "value": "Harmonized LS",
+    "meaning": "Harmonized Landsat and Sentinel-2 satellite imagery"
+   }
+  ]
+ },
+ "FIREMAPM": {
+  "definition": "FIREMAPM describes the method used to delineate the burn polygon.",
+  "values": [
+   {
+    "value": "Undefined",
+    "meaning": "Method of burned area mapping not defined"
+   },
+   {
+    "value": "Manually delineated",
+    "meaning": "Sketch mapping or manual (human) interpretation. May be manually delineated onto a map and subsequently digitized or digitized directly using a digital tablet or computer monitor"
+   },
+   {
+    "value": "Direct from GPS",
+    "meaning": "Digitized from a Global Positioning System (GPS) unit"
+   },
+   {
+    "value": "Processed imagery",
+    "meaning": "Digitized using automated remote sensing methods"
+   },
+   {
+    "value": "Buffered points",
+    "meaning": "Digitized by buffering a fire location"
+   }
+  ]
+ },
+ "FIRECAUS": {
+  "definition": "FIRECAUS describes the ignition source of the fire recorded by the agency.",
+  "values": [
+   {
+    "value": "Undetermined",
+    "meaning": "Ignition source undetermined"
+   },
+   {
+    "value": "Natural",
+    "meaning": "Ignition source by natural cause. Most often lightning"
+   },
+   {
+    "value": "Human",
+    "meaning": "Ignition source by human cause. Examples include non-industrial activity, industrial activity, prescribed burn, arson, and miscellaneous activity"
+   }
+  ]
+ },
+ "HS_SDATE": {
+  "definition": "HS_SDATE is the date of the first detected hotspot within the spatial extent of the fire event. Null if no hotspots were detected. Hotspots are obtained from the Canadian Wildland Fire Information System (CWFIS) Fire M3 Hotspots product.",
+  "values": []
+ },
+ "HS_EDATE": {
+  "definition": "HS_EDATE is the date of the last detected hotspot within the spatial extent of the fire event. Null if no hotspots were detected. Hotspots are obtained from the Canadian Wildland Fire Information System (CWFIS) Fire M3 Hotspots product.",
+  "values": []
+ },
+ "AG_SDATE": {
+  "definition": "AG_SDATE is the fire start date reported by the agency. The date could also represent the recorded date or detection date of the fire by the agency. Where different dates are recorded by agencies for cross-border fires, NBAC uses the earliest date. Null if agency date was not provided.",
+  "values": []
+ },
+ "AG_EDATE": {
+  "definition": "AG_EDATE is the fire end date reported by the agency. Where different dates are recorded by agencies for cross-border fires, NBAC uses the last date. Null if agency date was not provided.",
+  "values": []
+ },
+ "CAPDATE": {
+  "definition": "CAPDATE is the acquisition date of the source data. Examples include date of GPS acquisition, air photo acquisition, and satellite image. Null if not provided.",
+  "values": []
+ },
+ "SIZE_HA": {
+  "definition": "SIZE_HA is the mapped area calculated in hectares using the Canada Albers Equal Area Conic projection. Where ADJ_FLAG = true, an adjusted area burned estimate is used.",
+  "values": []
+ },
+ "ADJ_FLAG": {
+  "definition": "ADJ_FLAG identifies adjusted area calculations. Area burned adjustment models are described in https://doi.org/10.1088/1748-9326/abfb2c.",
+  "values": [
+   {
+    "value": "true",
+    "meaning": "True is when an adjustment area model is applied"
+   }
+  ]
+ },
+ "ADMIN_NAME": {
+  "definition": "ADMIN_NAME is the location (Province, Territory, Parks Canada, or Department of National Defense) where the fire perimeter is mapped.",
+  "values": [
+   {
+    "value": "AB",
+    "meaning": "Alberta"
+   },
+   {
+    "value": "BC",
+    "meaning": "British Columbia"
+   },
+   {
+    "value": "MB",
+    "meaning": "Manitoba"
+   },
+   {
+    "value": "NB",
+    "meaning": "New Brunswick"
+   },
+   {
+    "value": "NL",
+    "meaning": "Newfoundland and Labrador"
+   },
+   {
+    "value": "NS",
+    "meaning": "Nova Scotia"
+   },
+   {
+    "value": "NT",
+    "meaning": "Northwest Territories"
+   },
+   {
+    "value": "NU",
+    "meaning": "Nunavut"
+   },
+   {
+    "value": "ON",
+    "meaning": "Ontario"
+   },
+   {
+    "value": "PC",
+    "meaning": "Parks Canada"
+   },
+   {
+    "value": "PE",
+    "meaning": "Prince Edward Island"
+   },
+   {
+    "value": "QC",
+    "meaning": "Quebec"
+   },
+   {
+    "value": "SK",
+    "meaning": "Saskatchewan"
+   },
+   {
+    "value": "YT",
+    "meaning": "Yukon Territory"
+   },
+   {
+    "value": "DND",
+    "meaning": "Department of National Defense"
+   }
+  ]
+ },
+ "ADMIN_DIV": {
+  "definition": "ADMIN_DIV is the name of the Parks Canada national park, national historic site, or Department of National Defense military base within which the fire perimeter has been mapped.",
+  "values": [
+   {
+    "value": "MM",
+    "meaning": "Mealy Mountains National Park Reserve of Canada"
+   },
+   {
+    "value": "AL",
+    "meaning": "Aulavik National Park of Canada"
+   },
+   {
+    "value": "AY",
+    "meaning": "Auyuittuq National Park of Canada"
+   },
+   {
+    "value": "BA",
+    "meaning": "Banff National Park of Canada"
+   },
+   {
+    "value": "BP",
+    "meaning": "Bruce Peninsula National Park of Canada"
+   },
+   {
+    "value": "CB",
+    "meaning": "Cape Breton Highlands National Park of Canada"
+   },
+   {
+    "value": "EI",
+    "meaning": "Elk Island National Park of Canada"
+   },
+   {
+    "value": "FO",
+    "meaning": "Forillon National Park of Canada"
+   },
+   {
+    "value": "FU",
+    "meaning": "Fundy National Park of Canada"
+   },
+   {
+    "value": "GB",
+    "meaning": "Georgian Bay Islands National Park of Canada"
+   },
+   {
+    "value": "GL",
+    "meaning": "Glacier National Park of Canada"
+   },
+   {
+    "value": "GR",
+    "meaning": "Grasslands National Park of Canada"
+   },
+   {
+    "value": "GM",
+    "meaning": "Gros Morne National Park of Canada"
+   },
+   {
+    "value": "GF",
+    "meaning": "Gulf Islands National Park Reserve of Canada"
+   },
+   {
+    "value": "IV",
+    "meaning": "Ivvavik National Park of Canada"
+   },
+   {
+    "value": "JA",
+    "meaning": "Jasper National Park of Canada"
+   },
+   {
+    "value": "KE",
+    "meaning": "Kejimkujik National Park and National Historic Site of Canada"
+   },
+   {
+    "value": "KL",
+    "meaning": "Kluane National Park Reserve of Canada"
+   },
+   {
+    "value": "KO",
+    "meaning": "Kootenay National Park of Canada"
+   },
+   {
+    "value": "KG",
+    "meaning": "Kouchibouguac National Park of Canada"
+   },
+   {
+    "value": "LM",
+    "meaning": "La Mauricie National Park of Canada"
+   },
+   {
+    "value": "MI",
+    "meaning": "Mingan Archipelago National Park Reserve of Canada"
+   },
+   {
+    "value": "RE",
+    "meaning": "Mount Revelstoke National Park of Canada"
+   },
+   {
+    "value": "NA",
+    "meaning": "Nahanni National Park Reserve of Canada"
+   },
+   {
+    "value": "PR",
+    "meaning": "Pacific Rim National Park Reserve of Canada"
+   },
+   {
+    "value": "PP",
+    "meaning": "Point Pelee National Park of Canada"
+   },
+   {
+    "value": "PA",
+    "meaning": "Prince Albert National Park of Canada"
+   },
+   {
+    "value": "PE",
+    "meaning": "Prince Edward Island National Park of Canada"
+   },
+   {
+    "value": "PU",
+    "meaning": "Pukaskwa National Park of Canada"
+   },
+   {
+    "value": "QU",
+    "meaning": "Quttinirpaaq National Park of Canada"
+   },
+   {
+    "value": "RM",
+    "meaning": "Riding Mountain National Park of Canada"
+   },
+   {
+    "value": "SI",
+    "meaning": "Sirmilik National Park of Canada"
+   },
+   {
+    "value": "TN",
+    "meaning": "Terra Nova National Park of Canada"
+   },
+   {
+    "value": "TI",
+    "meaning": "Thousand Islands National Park of Canada"
+   },
+   {
+    "value": "TM",
+    "meaning": "Torngat Mountains National Park Reserve of Canada"
+   },
+   {
+    "value": "TU",
+    "meaning": "Tuktut Nogait National Park of Canada"
+   },
+   {
+    "value": "UK",
+    "meaning": "Ukkusiksalik National Park of Canada"
+   },
+   {
+    "value": "VU",
+    "meaning": "Vuntut National Park of Canada"
+   },
+   {
+    "value": "WP",
+    "meaning": "Wapusk National Park of Canada"
+   },
+   {
+    "value": "WL",
+    "meaning": "Waterton Lakes National Park of Canada"
+   },
+   {
+    "value": "WB",
+    "meaning": "Wood Buffalo National Park of Canada"
+   },
+   {
+    "value": "YO",
+    "meaning": "Yoho National Park of Canada"
+   },
+   {
+    "value": "TH",
+    "meaning": "Thaidene Nene National Park Reserve of Canada"
+   },
+   {
+    "value": "GH",
+    "meaning": "Gwaii Haanas National Park Reserve and Haida Heritage Site"
+   },
+   {
+    "value": "SE",
+    "meaning": "Saoyú-Ɂehdacho National Historic Site of Canada"
+   },
+   {
+    "value": "NI",
+    "meaning": "Navy Island National Historic Site of Canada"
+   },
+   {
+    "value": "GI",
+    "meaning": "Grosse Île and the Irish Memorial National Historic Site of Canada"
+   },
+   {
+    "value": "LO",
+    "meaning": "Fortress of Louisbourg National Historic Site of Canada"
+   },
+   {
+    "value": "LE",
+    "meaning": "Fort Lennox National Historic Site of Canada"
+   },
+   {
+    "value": "GE",
+    "meaning": "Fort George National Historic Site (Paradise Grove)"
+   },
+   {
+    "value": "BI",
+    "meaning": "Boishébert National Historic Site of Canada"
+   },
+   {
+    "value": "WW",
+    "meaning": "CFB Wainwright"
+   },
+   {
+    "value": "VA",
+    "meaning": "CFB Valcartier"
+   },
+   {
+    "value": "SF",
+    "meaning": "CFB Suffield"
+   },
+   {
+    "value": "PW",
+    "meaning": "CFB Petawawa"
+   },
+   {
+    "value": "GB",
+    "meaning": "CFB Goose Bay"
+   },
+   {
+    "value": "GT",
+    "meaning": "CFB Gagetown"
+   },
+   {
+    "value": "ED",
+    "meaning": "CFB Edmonton"
+   },
+   {
+    "value": "DD",
+    "meaning": "CFB Dundurn"
+   },
+   {
+    "value": "CL",
+    "meaning": "CFB Cold Lake"
+   },
+   {
+    "value": "BO",
+    "meaning": "CFB Borden"
+   }
+  ]
+ },
+ "PRESCRIBED": {
+  "definition": "PRESCRIBED identifies a prescribed fire as reported by the agency.",
+  "values": [
+   {
+    "value": "true",
+    "meaning": "True is when a prescribed fire is reported by the agency"
+   }
+  ]
+ },
+ "SEV_UNCHD": {
+  "definition": "The proportion of area mapped in the unchanged to very low severity class from the Canadian Categorical Burn Severity product. The class represents vegetation that is mostly recovered to pre-fire conditions or reflectance one year after fire. For cross-border fires, severity proportions are calculated within the respective jurisdiction. To determine the severity proportions across a cross-border fire, as well as for regional and national averages, the severity proportions must be weighted by the total mapped area. If burn severity has not been mapped, a null value of -9999 is used.",
+  "values": []
+ },
+ "SEV_LOW": {
+  "definition": "The proportion of area mapped in the low severity class from the Canadian Categorical Burn Severity product. The class represents lightly charred ground surfaces with low overstory tree mortality one year after fire. For cross-border fires, severity proportions are calculated within the respective jurisdiction. To determine the severity proportions across a cross-border fire, as well as for regional and national averages, the severity proportions must be weighted by the total mapped area. If burn severity has not been mapped, a null value of -9999 is used.",
+  "values": []
+ },
+ "SEV_MOD": {
+  "definition": "The proportion of area mapped in the moderate severity class from the Canadian Categorical Burn Severity product. The class represents moderately charred ground surfaces with significant overstory tree mortality one year after fire. For cross-border fires, severity proportions are calculated within the respective jurisdiction. To determine the severity proportions across a cross-border fire, as well as for regional and national averages, the severity proportions must be weighted by the total mapped area. If burn severity has not been mapped, a null value of -9999 is used.",
+  "values": []
+ },
+ "SEV_HIGH": {
+  "definition": "The proportion of area mapped in the high severity class from the Canadian Categorical Burn Severity product. The class represents exposed mineral soil or ash with complete tree mortality one year after fire. For cross-border fires, severity proportions are calculated within the respective jurisdiction. To determine the severity proportions across a cross-border fire, as well as for regional and national averages, the severity proportions must be weighted by the total mapped area. If burn severity has not been mapped, a null value of -9999 is used.",
+  "values": []
+ },
+ "SEV_NODATA": {
+  "definition": "The proportion of area mapped in the nodata class from the Canadian Categorical Burn Severity product. No data is due to clouds or other conditions prohibiting clear-sky image pixels for burn severity classification. If burn severity has not been mapped, a null value of -9999 is used.",
+  "values": []
+ },
+ "VERSION": {
+  "definition": "VERSION identifies the annual dataset version.",
+  "values": []
+ },
+ "GID": {
+  "definition": "GID is a Global Identifier that concatenates the fire year and NFIREID. This identifier is useful for selecting unique fire records merged by year.",
+  "values": []
+ }
+}
