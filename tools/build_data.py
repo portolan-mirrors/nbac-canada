@@ -458,11 +458,11 @@ def build_overview(out: Path) -> dict:
             rgba[b][m] = int(colour[1 + 2 * b:3 + 2 * b], 16)
     rgba[3][valid] = 255
     tmp = dest.with_name("overview.tmp.tif")
-    # ALPHA=YES writes ExtraSamples=associated-alpha, which is what makes band
+    # ALPHA=NON-PREMULTIPLIED writes ExtraSamples=unassociated alpha, which makes band
     # 4 ColorInterp=Alpha in the COG; ALPHA=UNSPECIFIED left it Undefined, so
     # readers drew the transparent area as an opaque fourth channel.
     prof = {"driver": "GTiff", "width": w, "height": h, "count": 4, "dtype": "uint8",
-            "crs": crs, "transform": transform, "photometric": "RGB", "alpha": "YES"}
+            "crs": crs, "transform": transform, "photometric": "RGB", "alpha": "NON-PREMULTIPLIED"}
     with rasterio.open(tmp, "w", **prof) as o:
         o.write(rgba)
         o.colorinterp = [rasterio.enums.ColorInterp.red, rasterio.enums.ColorInterp.green,
