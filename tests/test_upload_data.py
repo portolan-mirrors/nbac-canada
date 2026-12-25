@@ -255,27 +255,53 @@ with tempfile.TemporaryDirectory() as tmp:
     check(s3.objects["p/diff.parquet"] == b"theirs", "an existing archive is never replaced")
 
 # --- main() refuses an empty --data-dir, an interrupted promotion, and
-# --create-only with --force, before any network call.
+# --create-only with --force. The S3 calls are stubbed to succeed and record
+# themselves, so a refusal (exit 1, no call) differs from a failed upload.
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
     staged = root / "publish"
+    other = root / "other"
     write(staged / "x/a.parquet")
+    write(other / "x/b.parquet")
     good = {"write_prefix": "s3://bucket/prefix", "public_base": "https://example.org/prefix",
-            "publish_dir": "catalog", "data_dir": str(staged)}
-    real_load, argv = upload_data.load_config, sys.argv
-    upload_data.load_config = lambda *a, **k: dict(good)
+            "publish_dir": "catalog", "data_dir": str(other)}
+    calls: list[str] = []
+    stubs = {
+        "load_config": lambda *a, **k: dict(good),
+        "aws_session": lambda *a, **k: calls.append("session") or object(),
+        "remote_index": lambda *a, **k: calls.append("index") or {},
+        "upload_all": lambda s, b, ups: calls.append("upload") or [],
+        "create_only_all": lambda s, b, ups: calls.append("create") or [],
+    }
+    saved = {k: getattr(upload_data, k) for k in stubs}
+    argv = sys.argv
+    for k, v in stubs.items():
+        setattr(upload_data, k, v)
     try:
         def run(*args):
+            calls.clear()
             sys.argv = ["upload_data.py", *args]
-            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-                return upload_data.main()
-        check(run("--confirm", "--data-dir", "") == 1, "an empty --data-dir is refused")
-        check(run("--confirm", "--create-only", "--force") == 1,
-              "--create-only with --force is refused")
+            out = io.StringIO()
+            with redirect_stdout(out), redirect_stderr(out):
+                code = upload_data.main()
+            return code, out.getvalue()
+
+        code, out = run("--confirm", "--data-dir", str(staged))
+        check(code == 0 and "upload" in calls, f"the stubbed upload succeeds ({code}, {calls})")
+        code, out = run("--confirm", "--data-dir", "")
+        check(code == 1 and not calls and "--data-dir is empty" in out,
+              f"an empty --data-dir is refused, not replaced by data_dir ({code}, {calls})")
+        code, out = run("--confirm", "--create-only", "--force", "--data-dir", str(staged))
+        check(code == 1 and "create" not in calls and "upload" not in calls and "contradict" in out,
+              f"--create-only with --force is refused ({code}, {calls})")
         write(staged / ".promotion-incomplete", "")
-        check(run("--confirm") == 1, "a publish dir left mid-promotion is refused")
+        code, out = run("--confirm", "--data-dir", str(staged))
+        check(code == 1 and not calls and ".promotion-incomplete" in out,
+              f"a publish dir left mid-promotion is refused ({code}, {calls})")
     finally:
-        upload_data.load_config, sys.argv = real_load, argv
+        for k, v in saved.items():
+            setattr(upload_data, k, v)
+        sys.argv = argv
 
 if errors:
     print("\n".join(f"error  {e}" for e in errors))
