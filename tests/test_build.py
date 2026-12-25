@@ -178,21 +178,40 @@ with tempfile.TemporaryDirectory(prefix="nbac 'test ") as tmp:
     raises(lambda: bd.build_year(con, zdiff, 2030, "R1", "20301015", out),
            "changed definitions in the .shp.xml stop the build")
     # Tiles: features reach tippecanoe oldest first, so newer fires draw on
-    # top. build_pmtiles checks the order it wrote; 2029 lies east of 2030,
-    # so a spatial order would put it after.
+    # top. Three years of 60 fires scattered over the same 2,000 km square:
+    # any spatial order (an R-tree sorts along a Hilbert curve) breaks YEAR
+    # order, so an indexed FlatGeobuf fails write_tile_source's check.
+    base = out / nbac.POLY / nbac.year_parquet_rel(2030)
+    shifted = [out / nbac.POLY / nbac.year_parquet_rel(y) for y in (2029, 2031)]
+    for f in shifted:
+        f.parent.mkdir(parents=True, exist_ok=True)
+    con.execute("SELECT setseed(0.42)")
+    scattered = t / "scattered.parquet"
+    con.execute(f"""COPY (SELECT * REPLACE (ST_Translate(geometry, random() * 2e6, random() * 2e6)
+                                     AS geometry)
+                    FROM read_parquet({bd.lit(base)}, hive_partitioning = false), range(20))
+                 TO {bd.lit(scattered)} (FORMAT parquet)""")
+    for y, f in ((2029, shifted[0]), (2030, t / "y2030.parquet"), (2031, shifted[1])):
+        con.execute(f"COPY (SELECT * REPLACE ({y} AS YEAR, ST_Translate(geometry, random() * 1e4, 0) "
+                    f"AS geometry) FROM read_parquet({bd.lit(scattered)})) TO {bd.lit(f)} (FORMAT parquet)")
+    files = [shifted[0], t / "y2030.parquet", shifted[1]]
+    fgb = t / "tiles.fgb"
+    bd.write_tile_source(con, files, fgb)
+    got = [r[0] for r in con.execute(f"SELECT YEAR FROM ST_Read({bd.lit(fgb)})").fetchall()]
+    check(got == sorted(got) and len(got) == 180, "the tile source holds every fire, oldest first")
     if shutil.which("tippecanoe"):
-        (t / "y29").mkdir()
-        z29 = year_zip(t / "y29", 2029, "R3_20301015", "NBAC_2029_R3_20301015")
-        bd.build_year(con, z29, 2029, "R3", "20301015", out)
-        con.execute(f"COPY (SELECT * REPLACE (ST_Translate(geometry, 2000000, 0) AS geometry) "
-                    f"FROM read_parquet({bd.lit(out / nbac.POLY / nbac.year_parquet_rel(2029))}, "
-                    f"hive_partitioning = false)) TO {bd.lit(t / 'y29.parquet')} (FORMAT parquet)")
-        (t / "y29.parquet").replace(out / nbac.POLY / nbac.year_parquet_rel(2029))
-        rep_t = bd.build_pmtiles(con, out, [2029, 2030])
-        check(rep_t["years"] == [2029, 2030] and (out / nbac.POLY / f"{nbac.POLY}.pmtiles").exists(),
-              "the PMTiles build in YEAR order")
+        saved = t / "real2030.parquet"
+        shutil.copy(base, saved)
+        shutil.copy(t / "y2030.parquet", base)
+        rep_t = bd.build_pmtiles(con, out, [2029, 2030, 2031])
+        saved.replace(base)
+        check(rep_t["years"] == [2029, 2030, 2031] and (out / nbac.POLY / f"{nbac.POLY}.pmtiles").exists(),
+              "the PMTiles build")
     else:
-        print("skip  tippecanoe not installed: the PMTiles order check")
+        print("skip  tippecanoe not installed: the PMTiles build")
+    for f in shifted:
+        f.unlink()
+
     check(bd.same_as_epsg3978(ESRI_PRJ), "ESRI's Canada_Lambert_Conformal_Conic is EPSG:3978")
     check(not bd.same_as_epsg3978(rasterio.crs.CRS.from_epsg(3347).to_wkt()),
           "another Lambert projection (EPSG:3347) is not")

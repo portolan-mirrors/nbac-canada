@@ -319,12 +319,12 @@ def build_year(con, zpath: Path, year: int, release: str, vdate: str, out: Path)
     }
 
 
-def build_pmtiles(con, out: Path, years: list[int]) -> dict:
-    """One PMTiles for every year, older fires first so newer ones draw on top."""
-    files = [out / nbac.POLY / nbac.year_parquet_rel(y) for y in years]
-    for f in files:
-        check(f.exists(), f"{f}: missing; every year's GeoParquet is needed for the tiles")
-    fgb = out / nbac.POLY / "tiles.fgb"
+def write_tile_source(con, files: list[Path], fgb: Path) -> None:
+    """The tiles' input: every year in WGS 84, oldest first, as FlatGeobuf.
+    Tippecanoe keeps the file's order (--preserve-input-order), so newer
+    fires draw on top. With a spatial index GDAL would write the features in
+    R-tree order instead, so the file is written without one and its order
+    checked."""
     cols = ", ".join(f"strftime({c}, '%Y-%m-%d') AS {c}" if c.endswith("DATE") else c
                      for c in nbac.TILE_COLUMNS)
     src = "[" + ", ".join(lit(f) for f in files) + "]"
@@ -336,11 +336,18 @@ def build_pmtiles(con, out: Path, years: list[int]) -> dict:
               ORDER BY YEAR, NFIREID, ADMIN_NAME, SIZE_HA)
         TO {lit(fgb)} (FORMAT gdal, DRIVER 'FlatGeobuf', SRS 'EPSG:4326',
                        LAYER_CREATION_OPTIONS 'SPATIAL_INDEX=NO')""")
-    # Tippecanoe keeps the file's order (--preserve-input-order). With a
-    # spatial index GDAL would write the features in R-tree order instead.
     order = con.execute(f"SELECT bool_and(d >= 0) FROM (SELECT YEAR - lag(YEAR) OVER () AS d "
                         f"FROM ST_Read({lit(fgb)}))").fetchone()[0]
     check(order is not False, f"{fgb.name}: features are not in YEAR order")
+
+
+def build_pmtiles(con, out: Path, years: list[int]) -> dict:
+    """One PMTiles for every year, older fires first so newer ones draw on top."""
+    files = [out / nbac.POLY / nbac.year_parquet_rel(y) for y in years]
+    for f in files:
+        check(f.exists(), f"{f}: missing; every year's GeoParquet is needed for the tiles")
+    fgb = out / nbac.POLY / "tiles.fgb"
+    write_tile_source(con, files, fgb)
     dest = out / nbac.POLY / f"{nbac.POLY}.pmtiles"
     try:
         subprocess.run(["tippecanoe", "-o", str(dest), "--force", "-q", *nbac.TIPPECANOE,
